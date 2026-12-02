@@ -1,0 +1,37 @@
+﻿brand,model,year,mileage_km,fuel,transmission,fiscal_power_cv,drivetrain,price_dt
+Volkswagen,Passat,2017,400000,Essence,Manuelle,7,Traction,40000
+Fiat,Fiorino,2020,96500,Diesel,Manuelle,5,Traction,38000
+Chevrolet,Malibu,2011,140000,Essence,Automatique,12,Traction,23000
+Peugeot,3008,2017,170000,Essence,Automatique,9,Traction,50000
+Audi,Q3 Sportback,2022,120000,Hybride rechargeable essence,Automatique,8,Traction,118000
+Kia,Picanto,2019,170000,Essence,Manuelle,4,Traction,30000
+Hyundai,Tucson,2022,59500,Hybride rechargeable essence,Automatique,10,Intégrale,97000
+Renault,Captur,2016,177000,Essence,Manuelle,6,Traction,40000
+Volkswagen,Golf 8,2021,85000,Hybride rechargeable essence,Automatique,8,Traction,90000
+Bmw,Serie 3,2016,167000,Essence,Automatique,7,Propulsion,62000
+Jeep,Compass,2021,140000,Essence,Manuelle,8,Traction,78500
+Dacia,Duster,2021,188000,Diesel,Manuelle,5,Traction,53000
+Peugeot,3008,2022,129000,Diesel,Manuelle,7,Traction,70000
+Mercedes Benz,Classe C,2022,37000,Hybride léger essence,Automatique,11,Propulsion,175000
+Nissan,Qashqai,2021,91000,Hybride essence,Automatique,6,Traction,78000
+Bmw,Serie 3,2001,291000,Diesel,Automatique,7,Intégrale,28000
+Bmw,Serie 3,2024,36000,Hybride rechargeable essence,Automatique,10,Propulsion,139500
+Ssangyong,Actyon Sports,2019,256000,Diesel,Manuelle,7,Intégrale,42500
+Bmw,Serie 3,2012,218000,Essence,Automatique,7,Propulsion,45000
+Mg,3 Hybride,2025,20000,Hybride essence,Automatique,5,Traction,73000
+Mercedes Benz,Classe E,2017,169000,Essence,Automatique,10,Propulsion,98000
+Kia,Sportage,2020,141000,Essence,Automatique,8,Traction,69000
+Great Wall,C30,2017,164000,Essence,Manuelle,6,Traction,33500
+Hyundai,I20,2024,111900,Essence,Automatique,5,Traction,59000
+Hyundai,Tucson,2022,117213,Hybride rechargeable essence,Automatique,10,Traction,109900
+Audi,Q2,2019,100000,Essence,Automatique,6,Traction,80000
+Peugeot,3008,2021,128000,Essence,Automatique,9,Traction,74000
+Volkswagen,Passat,2010,188000,Essence,Manuelle,7,Traction,35000
+Bmw,Serie 1 5P,2016,44900,Essence,Automatique,7,Propulsion,76000
+Peugeot,Landtrek Double Cabine,2021,152000,Diesel,Manuelle,4,Propulsion,58000
+Volkswagen,Tiguan,2010,287000,Diesel,Manuelle,8,Traction,39900
+Renault,Megane,2010,290000,Essence,Manuelle,7,Traction,26000
+Mercedes Benz,Classe S,2008,169000,Essence,Automatique,15,Traction,45000
+Hyundai,I20,2023,140000,Essence,Manuelle,5,Traction,46000
+Volvo,Xc40,2024,31000,Hybride léger essence,Automatique,9,Traction,165000
+Ssangyong,Tivoli,2018,175000,Essence,Automatique,8,Traction,42000
