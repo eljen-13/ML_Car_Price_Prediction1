@@ -1,37 +1,501 @@
 ﻿brand,model,year,mileage_km,fuel,transmission,fiscal_power_cv,drivetrain,price_dt,source_url,collection_date
-Volkswagen,Passat,2017,400000,Essence,Manuelle,7,Traction,40000,https://www.automobile.tn/fr/occasion/volkswagen/passat/132287,2026-12-02
-Fiat,Fiorino,2020,96500,Diesel,Manuelle,5,Traction,38000,https://www.automobile.tn/fr/occasion/fiat/fiorino/132286,2026-12-02
-Chevrolet,Malibu,2011,140000,Essence,Automatique,12,Traction,23000,https://www.automobile.tn/fr/occasion/chevrolet/malibu/132285,2026-12-02
-Peugeot,3008,2017,170000,Essence,Automatique,9,Traction,50000,https://www.automobile.tn/fr/occasion/peugeot/3008/123090,2026-12-02
-Audi,Q3 Sportback,2022,120000,Hybride rechargeable essence,Automatique,8,Traction,118000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/132282,2026-12-02
-Kia,Picanto,2019,170000,Essence,Manuelle,4,Traction,30000,https://www.automobile.tn/fr/occasion/kia/picanto/132281,2026-12-02
-Hyundai,Tucson,2022,59500,Hybride rechargeable essence,Automatique,10,Intégrale,97000,https://www.automobile.tn/fr/occasion/hyundai/tucson/132279,2026-12-02
-Renault,Captur,2016,177000,Essence,Manuelle,6,Traction,40000,https://www.automobile.tn/fr/occasion/renault/captur/132277,2026-12-02
-Volkswagen,Golf 8,2021,85000,Hybride rechargeable essence,Automatique,8,Traction,90000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/130820,2026-12-02
-Bmw,Serie 3,2016,167000,Essence,Automatique,7,Propulsion,62000,https://www.automobile.tn/fr/occasion/bmw/serie-3/132275,2026-12-02
-Jeep,Compass,2021,140000,Essence,Manuelle,8,Traction,78500,https://www.automobile.tn/fr/occasion/jeep/compass/132274,2026-12-02
-Dacia,Duster,2021,188000,Diesel,Manuelle,5,Traction,53000,https://www.automobile.tn/fr/occasion/dacia/duster/132273,2026-12-02
-Peugeot,3008,2022,129000,Diesel,Manuelle,7,Traction,70000,https://www.automobile.tn/fr/occasion/peugeot/3008/132303,2026-12-02
-Mercedes Benz,Classe C,2022,37000,Hybride léger essence,Automatique,11,Propulsion,175000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/132008,2026-12-02
-Nissan,Qashqai,2021,91000,Hybride essence,Automatique,6,Traction,78000,https://www.automobile.tn/fr/occasion/nissan/qashqai/132301,2026-12-02
-Bmw,Serie 3,2001,291000,Diesel,Automatique,7,Intégrale,28000,https://www.automobile.tn/fr/occasion/bmw/serie-3/132299,2026-12-02
-Bmw,Serie 3,2024,36000,Hybride rechargeable essence,Automatique,10,Propulsion,139500,https://www.automobile.tn/fr/occasion/bmw/serie-3/132295,2026-12-02
-Ssangyong,Actyon Sports,2019,256000,Diesel,Manuelle,7,Intégrale,42500,https://www.automobile.tn/fr/occasion/ssangyong/actyon-sports/132233,2026-12-02
-Bmw,Serie 3,2012,218000,Essence,Automatique,7,Propulsion,45000,https://www.automobile.tn/fr/occasion/bmw/serie-3/132293,2026-12-02
-Mg,3 Hybride,2025,20000,Hybride essence,Automatique,5,Traction,73000,https://www.automobile.tn/fr/occasion/mg/3-hybride/127468,2026-12-02
-Mercedes Benz,Classe E,2017,169000,Essence,Automatique,10,Propulsion,98000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/131722,2026-12-02
-Kia,Sportage,2020,141000,Essence,Automatique,8,Traction,69000,https://www.automobile.tn/fr/occasion/kia/sportage/129435,2026-12-02
-Great Wall,C30,2017,164000,Essence,Manuelle,6,Traction,33500,https://www.automobile.tn/fr/occasion/great-wall/c30/131201,2026-12-02
-Hyundai,I20,2024,111900,Essence,Automatique,5,Traction,59000,https://www.automobile.tn/fr/occasion/hyundai/i20/132222,2026-12-02
-Hyundai,Tucson,2022,117213,Hybride rechargeable essence,Automatique,10,Traction,109900,https://www.automobile.tn/fr/occasion/hyundai/tucson/128633,2026-12-02
-Audi,Q2,2019,100000,Essence,Automatique,6,Traction,80000,https://www.automobile.tn/fr/occasion/audi/q2/132328,2026-12-02
-Peugeot,3008,2021,128000,Essence,Automatique,9,Traction,74000,https://www.automobile.tn/fr/occasion/peugeot/3008/132325,2026-12-02
-Volkswagen,Passat,2010,188000,Essence,Manuelle,7,Traction,35000,https://www.automobile.tn/fr/occasion/volkswagen/passat/132324,2026-12-02
-Bmw,Serie 1 5P,2016,44900,Essence,Automatique,7,Propulsion,76000,https://www.automobile.tn/fr/occasion/bmw/serie-1-5p/132297,2026-12-02
-Peugeot,Landtrek Double Cabine,2021,152000,Diesel,Manuelle,4,Propulsion,58000,https://www.automobile.tn/fr/occasion/peugeot/landtrek-double-cabine/132321,2026-12-02
-Volkswagen,Tiguan,2010,287000,Diesel,Manuelle,8,Traction,39900,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/132318,2026-12-02
-Renault,Megane,2010,290000,Essence,Manuelle,7,Traction,26000,https://www.automobile.tn/fr/occasion/renault/megane/132311,2026-12-02
-Mercedes Benz,Classe S,2008,169000,Essence,Automatique,15,Traction,45000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-s/131190,2026-12-02
-Hyundai,I20,2023,140000,Essence,Manuelle,5,Traction,46000,https://www.automobile.tn/fr/occasion/hyundai/i20/132306,2026-12-02
-Volvo,Xc40,2024,31000,Hybride léger essence,Automatique,9,Traction,165000,https://www.automobile.tn/fr/occasion/volvo/xc40/129092,2026-12-02
-Ssangyong,Tivoli,2018,175000,Essence,Automatique,8,Traction,42000,https://www.automobile.tn/fr/occasion/ssangyong/tivoli/131183,2026-12-02
+Volkswagen,T Cross,2024,120000,Essence,Manuelle,6.0,Traction,65000,https://www.automobile.tn/fr/occasion/volkswagen/t-cross/131924,2026-12-02
+Kia,Rio 5P,2023,103000,Essence,Manuelle,5.0,Traction,52000,https://www.automobile.tn/fr/occasion/kia/rio-5p/131798,2026-12-02
+Hyundai,I20,2024,70000,Essence,Manuelle,4.0,Traction,56000,https://www.automobile.tn/fr/occasion/hyundai/i20/131284,2026-12-02
+Land Rover,Range Rover Sport,2013,75000,Diesel,Automatique,15.0,Intégrale,118000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/125944,2026-12-02
+Volkswagen,Tiguan,2018,103000,Essence,Automatique,14.0,Traction,119000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/128111,2026-12-02
+Hyundai,Grand I10 Sedan,2023,103000,Essence,Manuelle,5.0,Traction,42800,https://www.automobile.tn/fr/occasion/hyundai/grand-i10-sedan/131576,2026-12-02
+Mercedes Benz,Amg Gt,2020,45000,Hybride léger essence,Automatique,26.0,Intégrale,430000,https://www.automobile.tn/fr/occasion/mercedes-benz/amg-gt/128656,2026-12-02
+Mercedes Benz,Classe B,2008,189000,Diesel,Manuelle,6.0,Traction,40000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-b/133024,2026-12-02
+Mercedes Benz,Classe E,2005,229000,Diesel,Manuelle,9.0,Propulsion,46000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/133023,2026-12-02
+Byd,Sealion 7,2025,2000,Electrique,Automatique,5.0,Propulsion,149999,https://www.automobile.tn/fr/occasion/byd/sealion-7/128281,2026-12-02
+Porsche,Cayenne Coupe,2022,59000,Hybride rechargeable essence,Automatique,22.0,Intégrale,270000,https://www.automobile.tn/fr/occasion/porsche/cayenne-coupe/128423,2026-12-02
+Porsche,Cayenne,2022,83000,Hybride rechargeable essence,Automatique,22.0,Intégrale,235000,https://www.automobile.tn/fr/occasion/porsche/cayenne/130452,2026-12-02
+Mg,Ehs,2022,98000,Hybride rechargeable essence,Automatique,8.0,Traction,85000,https://www.automobile.tn/fr/occasion/mg/ehs/133022,2026-12-02
+Mercedes Benz,Cla,2025,21300,Hybride rechargeable essence,Automatique,9.0,Traction,149000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132879,2026-12-02
+Land Rover,Range Rover Evoque,2023,79000,Diesel,Automatique,9.0,Intégrale,177000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/133021,2026-12-02
+Bmw,Serie 4 Gran Coupe,2019,111000,Essence,Automatique,7.0,Propulsion,90000,https://www.automobile.tn/fr/occasion/bmw/serie-4-gran-coupe/130691,2026-12-02
+Land Rover,Range Rover Sport,2015,130000,Diesel,Automatique,19.0,Intégrale,145000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/132261,2026-12-02
+Mercedes Benz,Cla,2025,18000,Essence,Automatique,9.0,Traction,160000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132357,2026-12-02
+Bmw,Ix1,2026,1600,Electrique,Automatique,7.0,Intégrale,168000,https://www.automobile.tn/fr/occasion/bmw/ix1/129938,2026-12-02
+Bmw,I4,2022,69000,Electrique,Automatique,7.0,Traction,150000,https://www.automobile.tn/fr/occasion/bmw/i4/129940,2026-12-02
+Land Rover,Range Rover Sport,2015,80000,Essence,Automatique,43.0,Intégrale,145000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/120116,2026-12-02
+Kia,Sportage,2017,217000,Essence,Automatique,8.0,Traction,58000,https://www.automobile.tn/fr/occasion/kia/sportage/131573,2026-12-02
+Bmw,X5,2016,226000,Diesel,Automatique,13.0,Traction,105000,https://www.automobile.tn/fr/occasion/bmw/x5/114736,2026-12-02
+Mercedes Benz,Classe A Berline,2021,71000,Essence,Automatique,7.0,Traction,90000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a-berline/132259,2026-12-02
+Porsche,Taycan,2024,11000,Electrique,Automatique,12.0,Intégrale,395000,https://www.automobile.tn/fr/occasion/porsche/taycan/132816,2026-12-02
+Audi,Q3,2022,63000,Essence,Automatique,9.0,Traction,115000,https://www.automobile.tn/fr/occasion/audi/q3/132814,2026-12-02
+Kia,Sportage,2022,101000,Essence,Automatique,10.0,Traction,88000,https://www.automobile.tn/fr/occasion/kia/sportage/132813,2026-12-02
+Ssangyong,Actyon Sports,2019,154000,Diesel,Manuelle,7.0,Propulsion,55000,https://www.automobile.tn/fr/occasion/ssangyong/actyon-sports/128565,2026-12-02
+Mercedes Benz,Eqa,2022,46000,Electrique,Automatique,6.0,Traction,125000,https://www.automobile.tn/fr/occasion/mercedes-benz/eqa/121675,2026-12-02
+Mercedes Benz,Classe E,2017,171000,Essence,Automatique,9.0,Propulsion,98000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/126373,2026-12-02
+Bmw,Ix1,2026,1600,Electrique,Automatique,7.0,Traction,165000,https://www.automobile.tn/fr/occasion/bmw/ix1/129632,2026-12-02
+Audi,A3 Sportback,2022,70000,Hybride rechargeable essence,Automatique,8.0,Traction,110000,https://www.automobile.tn/fr/occasion/audi/a3-sportback/130752,2026-12-02
+Toyota,Land Cruiser,2011,175000,Essence,Automatique,22.0,Intégrale,238000,https://www.automobile.tn/fr/occasion/toyota/land-cruiser/128569,2026-12-02
+Mercedes Benz,Classe A,2025,18000,Essence,Automatique,9.0,Traction,163000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/130818,2026-12-02
+Great Wall,H6,2020,175000,Essence,Automatique,9.0,Traction,58000,https://www.automobile.tn/fr/occasion/great-wall/h6/129528,2026-12-02
+Jaguar,Xf,2021,124000,Essence,Automatique,16.0,Traction,95000,https://www.automobile.tn/fr/occasion/jaguar/xf/132358,2026-12-02
+Bmw,I4,2022,69000,Electrique,Automatique,7.0,Traction,150000,https://www.automobile.tn/fr/occasion/bmw/i4/129633,2026-12-02
+Ford,Mustang,2016,36000,Essence,Automatique,33.0,Traction,195000,https://www.automobile.tn/fr/occasion/ford/mustang/121074,2026-12-02
+Ford,Ranger Raptor,2021,92000,Diesel,Automatique,7.0,Intégrale,170000,https://www.automobile.tn/fr/occasion/ford/ranger-raptor/132263,2026-12-02
+Mercedes Benz,Classe C,2022,52000,Hybride léger essence,Automatique,9.0,Propulsion,145000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/132262,2026-12-02
+Audi,E Tron,2020,73000,Electrique,Automatique,12.0,Traction,95000,https://www.automobile.tn/fr/occasion/audi/e-tron/123898,2026-12-02
+Peugeot,208,2021,29000,Essence,Manuelle,5.0,Traction,43000,https://www.automobile.tn/fr/occasion/peugeot/208/128871,2026-12-02
+Volkswagen,Golf 8,2023,74000,Essence,Automatique,8.0,Traction,95000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/121848,2026-12-02
+Mercedes Benz,Classe X,2018,170000,Diesel,Manuelle,8.0,Intégrale,112000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-x/118168,2026-12-02
+Mercedes Benz,Gle,2018,44000,Essence,Automatique,24.0,Intégrale,195000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle/132633,2026-12-02
+Kia,Seltos,2021,145000,Essence,Automatique,8.0,Traction,78000,https://www.automobile.tn/fr/occasion/kia/seltos/132632,2026-12-02
+Hyundai,I20,2023,120000,Essence,Manuelle,5.0,Traction,48000,https://www.automobile.tn/fr/occasion/hyundai/i20/132620,2026-12-02
+Suzuki,Ciaz,2022,140000,Essence,Manuelle,6.0,Traction,38500,https://www.automobile.tn/fr/occasion/suzuki/ciaz/132468,2026-12-02
+Volkswagen,Golf 7,2020,132000,Essence,Automatique,6.0,Traction,67000,https://www.automobile.tn/fr/occasion/volkswagen/golf-7/119033,2026-12-02
+Skoda,Fabia,2023,115000,Essence,Manuelle,4.0,Traction,44500,https://www.automobile.tn/fr/occasion/skoda/fabia/132793,2026-12-02
+Skoda,Fabia,2022,160000,Essence,Manuelle,4.0,Traction,45000,https://www.automobile.tn/fr/occasion/skoda/fabia/130502,2026-12-02
+Kia,Rio 5P,2023,100000,Essence,Manuelle,5.0,Traction,49000,https://www.automobile.tn/fr/occasion/kia/rio-5p/131087,2026-12-02
+Bmw,X5,2020,112000,Diesel,Automatique,14.0,Intégrale,250000,https://www.automobile.tn/fr/occasion/bmw/x5/107786,2026-12-02
+Volkswagen,Polo,2013,235000,Essence,Manuelle,5.0,Traction,36500,https://www.automobile.tn/fr/occasion/volkswagen/polo/131180,2026-12-02
+Volkswagen,Amarok,2024,69000,Diesel,Automatique,7.0,Intégrale,143000,https://www.automobile.tn/fr/occasion/volkswagen/amarok/132335,2026-12-02
+Audi,A4,2016,220000,Essence,Automatique,8.0,Traction,65000,https://www.automobile.tn/fr/occasion/audi/a4/120689,2026-12-02
+Kia,Sportage,2024,130000,Diesel,Automatique,7.0,Traction,123000,https://www.automobile.tn/fr/occasion/kia/sportage/130396,2026-12-02
+Mercedes Benz,Gle,2025,37000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,284000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle/132829,2026-12-02
+Kia,Picanto,2023,100000,Essence,Automatique,4.0,Traction,39500,https://www.automobile.tn/fr/occasion/kia/picanto/133020,2026-12-02
+Mg,Zs,2021,125000,Essence,Manuelle,7.0,Traction,53000,https://www.automobile.tn/fr/occasion/mg/zs/133019,2026-12-02
+Mercedes Benz,250,2011,536158,Diesel,Automatique,11.0,Traction,42000,https://www.automobile.tn/fr/occasion/mercedes-benz/250/132964,2026-12-02
+Iveco,Daily,2019,430000,Diesel,Manuelle,8.0,Traction,65000,https://www.automobile.tn/fr/occasion/iveco/daily/131759,2026-12-02
+Chevrolet,Sonic,2021,93000,Essence,Manuelle,5.0,Traction,40000,https://www.automobile.tn/fr/occasion/chevrolet/sonic/124882,2026-12-02
+Audi,A5 Sportback,2019,109000,Essence,Automatique,8.0,Traction,85000,https://www.automobile.tn/fr/occasion/audi/a5-sportback/130120,2026-12-02
+Volkswagen,Passat,2022,260000,Essence,Automatique,8.0,Traction,74000,https://www.automobile.tn/fr/occasion/volkswagen/passat/132788,2026-12-02
+Mercedes Benz,Cls,2016,66000,Diesel,Automatique,11.0,Traction,124000,https://www.automobile.tn/fr/occasion/mercedes-benz/cls/132201,2026-12-02
+Audi,A6,2021,87000,Essence,Automatique,11.0,Traction,119000,https://www.automobile.tn/fr/occasion/audi/a6/131393,2026-12-02
+Land Rover,Range Rover Sport,2018,105000,Hybride rechargeable essence,Automatique,19.0,Intégrale,185000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/126346,2026-12-02
+Porsche,Panamera,2016,76000,Essence,Automatique,21.0,Traction,160000,https://www.automobile.tn/fr/occasion/porsche/panamera/132789,2026-12-02
+Bmw,Serie 5,2021,94000,Essence,Automatique,10.0,Propulsion,124000,https://www.automobile.tn/fr/occasion/bmw/serie-5/132290,2026-12-02
+Toyota,Rav 4,2023,20000,Hybride essence,Automatique,9.0,Traction,149000,https://www.automobile.tn/fr/occasion/toyota/rav-4/131848,2026-12-02
+Bmw,Serie 4 Gran Coupe,2018,160000,Essence,Automatique,7.0,Propulsion,75000,https://www.automobile.tn/fr/occasion/bmw/serie-4-gran-coupe/131136,2026-12-02
+Land Rover,Range Rover Sport,2019,117000,Hybride rechargeable essence,Automatique,19.0,Intégrale,154000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/132691,2026-12-02
+Honda,City,2017,120000,Essence,Automatique,7.0,Traction,40000,https://www.automobile.tn/fr/occasion/honda/city/132586,2026-12-02
+Bmw,X5,2025,13000,Hybride rechargeable essence,Automatique,20.0,Intégrale,375000,https://www.automobile.tn/fr/occasion/bmw/x5/132457,2026-12-02
+Porsche,Cayenne,2011,240000,Essence,Automatique,21.0,Traction,70000,https://www.automobile.tn/fr/occasion/porsche/cayenne/130307,2026-12-02
+Kia,Sportage,2022,52000,Hybride rechargeable essence,Automatique,10.0,Intégrale,130000,https://www.automobile.tn/fr/occasion/kia/sportage/133018,2026-12-02
+Porsche,Panamera,2013,90000,Essence,Automatique,20.0,Traction,125000,https://www.automobile.tn/fr/occasion/porsche/panamera/133017,2026-12-02
+Kia,Rio 5P,2021,82000,Essence,Manuelle,5.0,Traction,51000,https://www.automobile.tn/fr/occasion/kia/rio-5p/133016,2026-12-02
+Bmw,Xm,2026,40000,Hybride rechargeable essence,Automatique,16.0,Propulsion,615000,https://www.automobile.tn/fr/occasion/bmw/xm/133015,2026-12-02
+Land Rover,Range Rover Sport,2021,50000,Hybride rechargeable essence,Automatique,19.0,Intégrale,198000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/132805,2026-12-02
+Mercedes Benz,Gla,2021,90000,Hybride rechargeable essence,Automatique,8.0,Traction,118000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/131696,2026-12-02
+Land Rover,Discovery Sport,2021,61000,Diesel,Automatique,9.0,Intégrale,165000,https://www.automobile.tn/fr/occasion/land-rover/discovery-sport/130863,2026-12-02
+Seat,Arona,2023,35000,Essence,Automatique,6.0,Traction,76000,https://www.automobile.tn/fr/occasion/seat/arona/132713,2026-12-02
+Porsche,Cayenne,2013,178000,Essence,Automatique,8.0,Intégrale,95000,https://www.automobile.tn/fr/occasion/porsche/cayenne/132340,2026-12-02
+Kia,Seltos,2025,19000,Essence,Automatique,8.0,Traction,106000,https://www.automobile.tn/fr/occasion/kia/seltos/132309,2026-12-02
+Dacia,Sandero Stepway,2018,152000,Essence,Manuelle,5.0,Traction,45000,https://www.automobile.tn/fr/occasion/dacia/sandero-stepway/132030,2026-12-02
+Skoda,Fabia,2022,100000,Essence,Manuelle,4.0,Traction,41500,https://www.automobile.tn/fr/occasion/skoda/fabia/131945,2026-12-02
+Great Wall,Jolion,2021,25066,Essence,Automatique,9.0,Traction,71000,https://www.automobile.tn/fr/occasion/great-wall/jolion/132767,2026-12-02
+Skoda,Superb,2022,92000,Essence,Automatique,8.0,Traction,70000,https://www.automobile.tn/fr/occasion/skoda/superb/133014,2026-12-02
+Citroen,C Elysee,2014,139000,Essence,Manuelle,5.0,Traction,23000,https://www.automobile.tn/fr/occasion/citroen/c-elysee/131304,2026-12-02
+Volkswagen,T Cross,2023,36000,Essence,Manuelle,6.0,Traction,63000,https://www.automobile.tn/fr/occasion/volkswagen/t-cross/133013,2026-12-02
+Mazda,2 Sedan,2016,240000,Essence,Manuelle,6.0,Traction,28000,https://www.automobile.tn/fr/occasion/mazda/2-sedan/129226,2026-12-02
+Bmw,X1,2015,158000,Essence,Manuelle,9.0,Propulsion,58000,https://www.automobile.tn/fr/occasion/bmw/x1/125498,2026-12-02
+Volkswagen,Amarok,2017,150000,Diesel,Automatique,7.0,Intégrale,106000,https://www.automobile.tn/fr/occasion/volkswagen/amarok/125598,2026-12-02
+Peugeot,2008,2017,191000,Essence,Automatique,5.0,Traction,31000,https://www.automobile.tn/fr/occasion/peugeot/2008/133012,2026-12-02
+Isuzu,D Max Dc,2013,119000,Diesel,Automatique,8.0,Intégrale,105000,https://www.automobile.tn/fr/occasion/isuzu/d-max-dc/133011,2026-12-02
+Bmw,Serie 1 5P,2016,150000,Essence,Automatique,7.0,Propulsion,55000,https://www.automobile.tn/fr/occasion/bmw/serie-1-5p/130454,2026-12-02
+Kia,Sportage,2010,275000,Diesel,Automatique,10.0,Intégrale,41000,https://www.automobile.tn/fr/occasion/kia/sportage/133010,2026-12-02
+Volkswagen,Passat,2020,171000,Essence,Manuelle,8.0,Traction,57900,https://www.automobile.tn/fr/occasion/volkswagen/passat/133009,2026-12-02
+Renault,Clio,2025,7000,Essence,Manuelle,6.0,Traction,63900,https://www.automobile.tn/fr/occasion/renault/clio/131467,2026-12-02
+Chery,Tiggo 2,2020,80000,Essence,Manuelle,6.0,Traction,41000,https://www.automobile.tn/fr/occasion/chery/tiggo-2/133008,2026-12-02
+Great Wall,M4,2020,103000,Essence,Manuelle,6.0,Traction,40300,https://www.automobile.tn/fr/occasion/great-wall/m4/132757,2026-12-02
+Volkswagen,Amarok,2015,120000,Diesel,Manuelle,7.0,Propulsion,69500,https://www.automobile.tn/fr/occasion/volkswagen/amarok/132566,2026-12-02
+Bmw,Serie 3,2010,182000,Essence,Automatique,7.0,Propulsion,39500,https://www.automobile.tn/fr/occasion/bmw/serie-3/133007,2026-12-02
+Mercedes Benz,Classe E,2016,161000,Diesel,Automatique,10.0,Traction,105000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/132818,2026-12-02
+Mercedes Benz,Classe C,2016,222000,Essence,Automatique,8.0,Traction,70000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/132848,2026-12-02
+Hyundai,Tucson,2023,195000,Essence,Automatique,10.0,Traction,90000,https://www.automobile.tn/fr/occasion/hyundai/tucson/132847,2026-12-02
+Fiat,Panda,2018,125000,Essence,Manuelle,5.0,Intégrale,32000,https://www.automobile.tn/fr/occasion/fiat/panda/131980,2026-12-02
+Kia,Sportage,2022,68000,Essence,Automatique,10.0,Traction,105000,https://www.automobile.tn/fr/occasion/kia/sportage/131972,2026-12-02
+Mazda,3,2014,196000,Essence,Manuelle,6.0,Traction,39000,https://www.automobile.tn/fr/occasion/mazda/3/110751,2026-12-02
+Mitsubishi,L200 Sportero,2022,62000,Diesel,Automatique,8.0,Intégrale,135000,https://www.automobile.tn/fr/occasion/mitsubishi/l200-sportero/124771,2026-12-02
+Opel,Mokka,2022,68000,Essence,Automatique,7.0,Traction,69000,https://www.automobile.tn/fr/occasion/opel/mokka/128536,2026-12-02
+Bmw,Serie 4 Gran Coupe,2015,183000,Essence,Automatique,10.0,Propulsion,71000,https://www.automobile.tn/fr/occasion/bmw/serie-4-gran-coupe/133006,2026-12-02
+Mercedes Benz,Cls,2005,165000,Essence,Automatique,19.0,Propulsion,68000,https://www.automobile.tn/fr/occasion/mercedes-benz/cls/133005,2026-12-02
+Chery,Qq,2021,82700,Essence,Manuelle,4.0,Traction,24500,https://www.automobile.tn/fr/occasion/chery/qq/133004,2026-12-02
+Land Rover,Range Rover Evoque,2021,60000,Hybride rechargeable essence,Automatique,11.0,Intégrale,138000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/132621,2026-12-02
+Bmw,X2,2022,98000,Essence,Automatique,8.0,Traction,112000,https://www.automobile.tn/fr/occasion/bmw/x2/131968,2026-12-02
+Mercedes Benz,Cla,2019,110000,Essence,Automatique,8.0,Traction,112000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/131852,2026-12-02
+Fiat,500,2023,22000,Hybride léger essence,Manuelle,4.0,Traction,48000,https://www.automobile.tn/fr/occasion/fiat/500/131322,2026-12-02
+Mercedes Benz,Cla,2025,22000,Hybride rechargeable essence,Automatique,9.0,Traction,146000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/131100,2026-12-02
+Porsche,Panamera,2010,78000,Essence,Automatique,21.0,Traction,129000,https://www.automobile.tn/fr/occasion/porsche/panamera/123223,2026-12-02
+Jaguar,Xf,2022,110000,Hybride léger diesel,Automatique,10.0,Traction,125000,https://www.automobile.tn/fr/occasion/jaguar/xf/123207,2026-12-02
+Mercedes Benz,Classe C,2019,157000,Essence,Automatique,8.0,Propulsion,122000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/116476,2026-12-02
+Porsche,Cayenne,2012,195000,Essence,Automatique,21.0,Propulsion,98000,https://www.automobile.tn/fr/occasion/porsche/cayenne/107279,2026-12-02
+Land Rover,Range Rover Evoque,2017,165000,Diesel,Automatique,10.0,Intégrale,87000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/106073,2026-12-02
+Mercedes Benz,Classe S,2010,165000,Essence,Automatique,18.0,Traction,94000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-s/103089,2026-12-02
+Bmw,X3,2022,93000,Hybride rechargeable essence,Automatique,10.0,Intégrale,154000,https://www.automobile.tn/fr/occasion/bmw/x3/129580,2026-12-02
+Mercedes Benz,Classe C,2023,50000,Hybride rechargeable essence,Automatique,11.0,Intégrale,165000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/133003,2026-12-02
+Kia,Cerato,2014,207000,Essence,Manuelle,7.0,Traction,36000,https://www.automobile.tn/fr/occasion/kia/cerato/128919,2026-12-02
+Audi,Q3 Sportback,2021,87000,Hybride rechargeable essence,Automatique,8.0,Intégrale,125000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/133002,2026-12-02
+Hyundai,Tucson,2023,31582,Essence,Automatique,10.0,Propulsion,110000,https://www.automobile.tn/fr/occasion/hyundai/tucson/133001,2026-12-02
+Volkswagen,Golf 8,2022,110000,Hybride rechargeable essence,Automatique,8.0,Traction,75000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/133000,2026-12-02
+Seat,Ibiza,2023,187000,Essence,Manuelle,6.0,Traction,49500,https://www.automobile.tn/fr/occasion/seat/ibiza/132999,2026-12-02
+Volkswagen,T Roc,2025,8500,Essence,Manuelle,6.0,Traction,98000,https://www.automobile.tn/fr/occasion/volkswagen/t-roc/129719,2026-12-02
+Bmw,Serie 3,2024,37500,Hybride rechargeable essence,Automatique,9.0,Intégrale,139000,https://www.automobile.tn/fr/occasion/bmw/serie-3/127787,2026-12-02
+Volkswagen,Golf 8,2021,67000,Hybride rechargeable essence,Automatique,8.0,Traction,90500,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/131823,2026-12-02
+Land Rover,Range Rover Sport,2014,230000,Diesel,Automatique,19.0,Intégrale,118000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/129899,2026-12-02
+Audi,Q3 Sportback,2026,12000,Essence,Automatique,8.0,Intégrale,210000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/132482,2026-12-02
+Renault,Clio,2021,130000,Essence,Manuelle,5.0,Traction,39500,https://www.automobile.tn/fr/occasion/renault/clio/128149,2026-12-02
+Volkswagen,Taigo,2023,81000,Essence,Automatique,8.0,Propulsion,99000,https://www.automobile.tn/fr/occasion/volkswagen/taigo/130587,2026-12-02
+Volkswagen,Tiguan,2022,88000,Hybride rechargeable essence,Automatique,8.0,Traction,118000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/129903,2026-12-02
+Great Wall,Jolion,2023,61000,Essence,Automatique,9.0,Traction,75000,https://www.automobile.tn/fr/occasion/great-wall/jolion/132480,2026-12-02
+Dacia,Sandero,2023,114000,Essence,Manuelle,5.0,Traction,53000,https://www.automobile.tn/fr/occasion/dacia/sandero/130277,2026-12-02
+Peugeot,3008,2023,61000,Hybride rechargeable essence,Automatique,10.0,Propulsion,79900,https://www.automobile.tn/fr/occasion/peugeot/3008/130943,2026-12-02
+Renault,Megane,2020,220000,Essence,Automatique,7.0,Traction,45000,https://www.automobile.tn/fr/occasion/renault/megane/129603,2026-12-02
+Mercedes Benz,Gla,2021,140000,Essence,Automatique,7.0,Traction,125000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/131491,2026-12-02
+Audi,A3 Sportback,2024,64000,Hybride rechargeable essence,Automatique,8.0,Intégrale,122000,https://www.automobile.tn/fr/occasion/audi/a3-sportback/130935,2026-12-02
+Audi,A5 Berline,2026,0,Hybride rechargeable essence,Automatique,12.0,Intégrale,185000,https://www.automobile.tn/fr/occasion/audi/a5-berline/131438,2026-12-02
+Mercedes Benz,Classe A,2018,67000,Essence,Automatique,7.0,Propulsion,95000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/129007,2026-12-02
+Cupra,Formentor,2022,92000,Hybride rechargeable essence,Automatique,8.0,Traction,105000,https://www.automobile.tn/fr/occasion/cupra/formentor/129305,2026-12-02
+Audi,A6,2019,165000,Diesel,Automatique,12.0,Propulsion,128000,https://www.automobile.tn/fr/occasion/audi/a6/132799,2026-12-02
+Dfsk,Glory 500,2025,8000,Essence,Manuelle,7.0,Traction,63000,https://www.automobile.tn/fr/occasion/dfsk/glory-500/130855,2026-12-02
+Opel,Mokka,2022,77000,Essence,Automatique,7.0,Traction,74000,https://www.automobile.tn/fr/occasion/opel/mokka/131900,2026-12-02
+Jeep,Renegade,2021,130000,Essence,Manuelle,8.0,Traction,54000,https://www.automobile.tn/fr/occasion/jeep/renegade/132483,2026-12-02
+Mg,Rx5,2025,46000,Essence,Automatique,10.0,Traction,105000,https://www.automobile.tn/fr/occasion/mg/rx5/131096,2026-12-02
+Dacia,Sandero,2024,82000,Essence,Manuelle,5.0,Traction,42000,https://www.automobile.tn/fr/occasion/dacia/sandero/132150,2026-12-02
+Mercedes Benz,Eqe Berline,2023,35000,Electrique,Automatique,8.0,Propulsion,185000,https://www.automobile.tn/fr/occasion/mercedes-benz/eqe-berline/125637,2026-12-02
+Smart,Forfour,2021,12000,Electrique,Automatique,4.0,Propulsion,45000,https://www.automobile.tn/fr/occasion/smart/forfour/125127,2026-12-02
+Land Rover,Discovery Sport,2022,125000,Hybride rechargeable essence,Automatique,11.0,Intégrale,125000,https://www.automobile.tn/fr/occasion/land-rover/discovery-sport/130903,2026-12-02
+Bmw,X3,2021,120000,Hybride rechargeable essence,Automatique,10.0,Intégrale,165000,https://www.automobile.tn/fr/occasion/bmw/x3/128005,2026-12-02
+Volkswagen,T Roc,2023,80000,Essence,Automatique,8.0,Intégrale,130000,https://www.automobile.tn/fr/occasion/volkswagen/t-roc/131016,2026-12-02
+Great Wall,H6,2022,90000,Essence,Automatique,8.0,Traction,93000,https://www.automobile.tn/fr/occasion/great-wall/h6/122543,2026-12-02
+Porsche,Cayenne,2014,270000,Essence,Automatique,21.0,Intégrale,135000,https://www.automobile.tn/fr/occasion/porsche/cayenne/131716,2026-12-02
+Volkswagen,Tiguan,2021,97000,Hybride rechargeable essence,Automatique,8.0,Traction,119000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/127713,2026-12-02
+Renault,Clio,2021,85000,Hybride essence,Automatique,5.0,Propulsion,58000,https://www.automobile.tn/fr/occasion/renault/clio/132704,2026-12-02
+Porsche,Macan,2015,195000,Diesel,Automatique,16.0,Intégrale,135000,https://www.automobile.tn/fr/occasion/porsche/macan/131399,2026-12-02
+Mercedes Benz,Classe C,2023,50000,Hybride léger essence,Automatique,12.0,Traction,165000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/130856,2026-12-02
+Mercedes Benz,Gla,2019,50000,Essence,Automatique,7.0,Traction,95000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/132481,2026-12-02
+Suzuki,Ciaz,2020,119000,Essence,Automatique,6.0,Traction,45000,https://www.automobile.tn/fr/occasion/suzuki/ciaz/132487,2026-12-02
+Volkswagen,Tiguan,2022,97000,Hybride rechargeable essence,Automatique,8.0,Traction,105000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/132486,2026-12-02
+Mercedes Benz,Cla,2022,105000,Hybride rechargeable essence,Automatique,8.0,Traction,119000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132485,2026-12-02
+Bmw,X6,2010,260000,Diesel,Automatique,15.0,Intégrale,69000,https://www.automobile.tn/fr/occasion/bmw/x6/132484,2026-12-02
+Mercedes Benz,220,1974,90000,Diesel,Manuelle,8.0,Traction,75000,https://www.automobile.tn/fr/occasion/mercedes-benz/220/129897,2026-12-02
+Land Rover,Range Rover Evoque,2012,312000,Diesel,Automatique,9.0,Intégrale,58000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/131979,2026-12-02
+Ssangyong,Xlv,2017,180000,Essence,Automatique,8.0,Intégrale,35800,https://www.automobile.tn/fr/occasion/ssangyong/xlv/132982,2026-12-02
+Suzuki,Celerio,2023,50000,Essence,Manuelle,4.0,Intégrale,33500,https://www.automobile.tn/fr/occasion/suzuki/celerio/132981,2026-12-02
+Mercedes Benz,Cla,2025,22583,Hybride rechargeable essence,Automatique,9.0,Traction,170000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132998,2026-12-02
+Kia,Picanto,2024,72000,Essence,Automatique,4.0,Traction,46500,https://www.automobile.tn/fr/occasion/kia/picanto/132361,2026-12-02
+Seat,Ibiza,2023,97000,Essence,Manuelle,6.0,Traction,49000,https://www.automobile.tn/fr/occasion/seat/ibiza/132069,2026-12-02
+Jeep,Renegade,2020,100000,Essence,Manuelle,8.0,Traction,65000,https://www.automobile.tn/fr/occasion/jeep/renegade/131957,2026-12-02
+Peugeot,508,2014,153000,Essence,Automatique,7.0,Traction,38000,https://www.automobile.tn/fr/occasion/peugeot/508/131936,2026-12-02
+Audi,A5 Sportback,2018,159000,Essence,Automatique,8.0,Traction,79500,https://www.automobile.tn/fr/occasion/audi/a5-sportback/132040,2026-12-02
+Peugeot,Partner,2020,280000,Diesel,Manuelle,5.0,Traction,35500,https://www.automobile.tn/fr/occasion/peugeot/partner/132977,2026-12-02
+Hyundai,I10,2024,89000,Essence,Manuelle,5.0,Traction,45500,https://www.automobile.tn/fr/occasion/hyundai/i10/132974,2026-12-02
+Peugeot,208,2021,158000,Diesel,Manuelle,5.0,Traction,44800,https://www.automobile.tn/fr/occasion/peugeot/208/132965,2026-12-02
+Seat,Ateca,2023,120000,Essence,Automatique,8.0,Traction,75000,https://www.automobile.tn/fr/occasion/seat/ateca/132925,2026-12-02
+Kia,Rio 5P,2023,155000,Essence,Manuelle,5.0,Traction,44500,https://www.automobile.tn/fr/occasion/kia/rio-5p/132918,2026-12-02
+Kia,Rio 5P,2023,130000,Essence,Manuelle,5.0,Traction,46000,https://www.automobile.tn/fr/occasion/kia/rio-5p/132778,2026-12-02
+Peugeot,307,2007,215000,Essence,Manuelle,6.0,Traction,23500,https://www.automobile.tn/fr/occasion/peugeot/307/132766,2026-12-02
+Hyundai,I20,2023,110000,Essence,Automatique,5.0,Traction,56000,https://www.automobile.tn/fr/occasion/hyundai/i20/132753,2026-12-02
+Mahindra,Kuv 100,2021,70000,Essence,Manuelle,5.0,Traction,28500,https://www.automobile.tn/fr/occasion/mahindra/kuv-100/132700,2026-12-02
+Hyundai,Accent,2022,162000,Essence,Automatique,6.0,Traction,49500,https://www.automobile.tn/fr/occasion/hyundai/accent/132694,2026-12-02
+Smart,Forfour,2016,89000,Essence,Manuelle,4.0,Traction,26500,https://www.automobile.tn/fr/occasion/smart/forfour/132693,2026-12-02
+Peugeot,208,2016,120000,Essence,Manuelle,5.0,Traction,31500,https://www.automobile.tn/fr/occasion/peugeot/208/132688,2026-12-02
+Kia,Picanto,2024,90000,Essence,Automatique,4.0,Traction,43800,https://www.automobile.tn/fr/occasion/kia/picanto/132683,2026-12-02
+Audi,Q2,2019,111000,Essence,Automatique,6.0,Traction,76500,https://www.automobile.tn/fr/occasion/audi/q2/132588,2026-12-02
+Toyota,Corolla 5P,2021,138000,Essence,Automatique,6.0,Traction,61500,https://www.automobile.tn/fr/occasion/toyota/corolla-5p/132459,2026-12-02
+Audi,A6 Allroad,2007,367000,Diesel,Automatique,11.0,Traction,36000,https://www.automobile.tn/fr/occasion/audi/a6-allroad/132441,2026-12-02
+Hyundai,Grand I10,2021,97000,Essence,Manuelle,4.0,Traction,38500,https://www.automobile.tn/fr/occasion/hyundai/grand-i10/132292,2026-12-02
+Land Rover,Range Rover Evoque,2019,121000,Diesel,Automatique,11.0,Intégrale,142000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/132211,2026-12-02
+Peugeot,Landtrek Double Cabine,2024,53000,Diesel,Manuelle,6.0,Intégrale,83000,https://www.automobile.tn/fr/occasion/peugeot/landtrek-double-cabine/132053,2026-12-02
+Peugeot,3008,2019,149000,Essence,Automatique,7.0,Traction,59000,https://www.automobile.tn/fr/occasion/peugeot/3008/132044,2026-12-02
+Kia,Stonic,2023,122000,Essence,Manuelle,5.0,Traction,60000,https://www.automobile.tn/fr/occasion/kia/stonic/131991,2026-12-02
+Audi,Q2,2017,140000,Essence,Automatique,6.0,Traction,68000,https://www.automobile.tn/fr/occasion/audi/q2/131883,2026-12-02
+Ford,Ranger,2023,61000,Diesel,Automatique,7.0,Intégrale,135000,https://www.automobile.tn/fr/occasion/ford/ranger/131744,2026-12-02
+Volkswagen,Golf 6,2010,291000,Essence,Manuelle,7.0,Traction,38000,https://www.automobile.tn/fr/occasion/volkswagen/golf-6/131743,2026-12-02
+Mazda,Cx 9,2012,304000,Essence,Automatique,20.0,Intégrale,33000,https://www.automobile.tn/fr/occasion/mazda/cx-9/131658,2026-12-02
+Mercedes Benz,Classe A Berline,2021,55000,Hybride rechargeable essence,Automatique,6.0,Traction,115000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a-berline/131626,2026-12-02
+Mercedes Benz,Cla,2023,140000,Hybride rechargeable essence,Automatique,8.0,Traction,105000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/131624,2026-12-02
+Hyundai,Tucson,2022,99000,Hybride essence,Automatique,10.0,Traction,102000,https://www.automobile.tn/fr/occasion/hyundai/tucson/131530,2026-12-02
+Mercedes Benz,Cla,2025,12000,Hybride rechargeable essence,Automatique,9.0,Traction,162000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/131492,2026-12-02
+Bmw,Serie 3,2013,151000,Essence,Automatique,7.0,Propulsion,49500,https://www.automobile.tn/fr/occasion/bmw/serie-3/131486,2026-12-02
+Peugeot,2008,2022,94000,Diesel,Manuelle,6.0,Traction,59000,https://www.automobile.tn/fr/occasion/peugeot/2008/131429,2026-12-02
+Peugeot,2008,2019,53000,Essence,Manuelle,5.0,Traction,47500,https://www.automobile.tn/fr/occasion/peugeot/2008/131428,2026-12-02
+Audi,Q2,2020,92000,Essence,Automatique,6.0,Traction,76000,https://www.automobile.tn/fr/occasion/audi/q2/131129,2026-12-02
+Peugeot,508,2011,320000,Diesel,Manuelle,6.0,Traction,36000,https://www.automobile.tn/fr/occasion/peugeot/508/130836,2026-12-02
+Mini,3 Portes,2016,113000,Essence,Manuelle,5.0,Traction,46800,https://www.automobile.tn/fr/occasion/mini/3-portes/130805,2026-12-02
+Fiat,500,2019,108000,Essence,Manuelle,4.0,Traction,38800,https://www.automobile.tn/fr/occasion/fiat/500/130770,2026-12-02
+Volkswagen,Golf 6,2010,256000,Essence,Manuelle,5.0,Traction,37500,https://www.automobile.tn/fr/occasion/volkswagen/golf-6/130637,2026-12-02
+Mitsubishi,Attrage,2024,85000,Essence,Manuelle,4.0,Traction,41000,https://www.automobile.tn/fr/occasion/mitsubishi/attrage/130549,2026-12-02
+Mercedes Benz,Classe E,2017,246000,Essence,Automatique,9.0,Traction,85000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/130292,2026-12-02
+Ford,Ranger,2023,25000,Diesel,Automatique,7.0,Intégrale,150000,https://www.automobile.tn/fr/occasion/ford/ranger/130143,2026-12-02
+Chery,Tiggo 2,2019,89000,Essence,Manuelle,6.0,Traction,42500,https://www.automobile.tn/fr/occasion/chery/tiggo-2/129687,2026-12-02
+Mercedes Benz,Cla,2024,26000,Essence,Automatique,9.0,Traction,165000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/129662,2026-12-02
+Land Rover,Range Rover Sport,2014,192000,Diesel,Automatique,19.0,Traction,120000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/129510,2026-12-02
+Chery,Tiggo 3X,2021,35000,Essence,Automatique,6.0,Traction,56000,https://www.automobile.tn/fr/occasion/chery/tiggo-3x/129177,2026-12-02
+Bmw,X3,2018,171000,Diesel,Automatique,16.0,Intégrale,105000,https://www.automobile.tn/fr/occasion/bmw/x3/128672,2026-12-02
+Alfa Romeo,Giulietta,2011,202000,Essence,Manuelle,7.0,Traction,29800,https://www.automobile.tn/fr/occasion/alfa-romeo/giulietta/128271,2026-12-02
+Fiat,500,2018,78000,Essence,Manuelle,4.0,Traction,37000,https://www.automobile.tn/fr/occasion/fiat/500/127850,2026-12-02
+Kia,Sportage,2019,128000,Essence,Automatique,8.0,Traction,77000,https://www.automobile.tn/fr/occasion/kia/sportage/127416,2026-12-02
+Land Rover,Range Rover Velar,2019,51000,Essence,Automatique,16.0,Intégrale,190000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-velar/126985,2026-12-02
+Nissan,Qashqai,2015,197000,Essence,Manuelle,6.0,Traction,45500,https://www.automobile.tn/fr/occasion/nissan/qashqai/125219,2026-12-02
+Kia,Sportage,2023,91000,Essence,Automatique,10.0,Traction,109000,https://www.automobile.tn/fr/occasion/kia/sportage/124737,2026-12-02
+Land Rover,Range Rover Evoque,2021,32000,Hybride rechargeable essence,Automatique,11.0,Intégrale,158000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/124619,2026-12-02
+Ford,Ranger Raptor,2022,100000,Diesel,Automatique,7.0,Intégrale,180000,https://www.automobile.tn/fr/occasion/ford/ranger-raptor/124338,2026-12-02
+Honda,Cr V,2014,143000,Diesel,Manuelle,6.0,Traction,54000,https://www.automobile.tn/fr/occasion/honda/cr-v/124194,2026-12-02
+Jeep,Renegade,2018,102000,Essence,Automatique,8.0,Traction,54000,https://www.automobile.tn/fr/occasion/jeep/renegade/121934,2026-12-02
+Land Rover,Range Rover Sport,2019,103000,Hybride rechargeable essence,Automatique,17.0,Intégrale,190000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/118106,2026-12-02
+Land Rover,Range Rover Sport,2015,196000,Essence,Automatique,43.0,Intégrale,150000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/116363,2026-12-02
+Audi,E Tron,2020,72000,Electrique,Automatique,12.0,Intégrale,135000,https://www.automobile.tn/fr/occasion/audi/e-tron/114924,2026-12-02
+Kia,Rio 5P,2021,68000,Essence,Manuelle,5.0,Traction,52000,https://www.automobile.tn/fr/occasion/kia/rio-5p/132915,2026-12-02
+Cupra,Leon,2024,30608,Hybride rechargeable essence,Automatique,8.0,Traction,100000,https://www.automobile.tn/fr/occasion/cupra/leon/132997,2026-12-02
+Renault,Clio,2018,156000,Essence,Manuelle,4.0,Traction,37000,https://www.automobile.tn/fr/occasion/renault/clio/132978,2026-12-02
+Great Wall,Jolion,2024,57878,Essence,Automatique,9.0,Traction,78000,https://www.automobile.tn/fr/occasion/great-wall/jolion/132996,2026-12-02
+Mercedes Benz,Cla,2023,75458,Hybride rechargeable essence,Automatique,9.0,Propulsion,145000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132995,2026-12-02
+Bmw,Serie 3,2023,59000,Essence,Automatique,10.0,Propulsion,137000,https://www.automobile.tn/fr/occasion/bmw/serie-3/132538,2026-12-02
+Mercedes Benz,Cla,2013,26000,Hybride rechargeable essence,Automatique,9.0,Traction,155000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/132994,2026-12-02
+Nissan,Juke,2014,198523,Diesel,Manuelle,5.0,Traction,46000,https://www.automobile.tn/fr/occasion/nissan/juke/132880,2026-12-02
+Mercedes Benz,Classe E,2025,11918,Hybride rechargeable essence,Automatique,11.0,Traction,229000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/132878,2026-12-02
+Mercedes Benz,Glc Coupe,2026,5668,Hybride rechargeable essence,Automatique,11.0,Intégrale,275000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/132875,2026-12-02
+Mercedes Benz,Glc Coupe,2026,8245,Hybride rechargeable essence,Automatique,11.0,Intégrale,275000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/132874,2026-12-02
+Mercedes Benz,Gla,2022,46521,Hybride rechargeable essence,Automatique,8.0,Traction,136000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/132873,2026-12-02
+Hyundai,Tucson,2025,27842,Hybride rechargeable essence,Automatique,8.0,Intégrale,144000,https://www.automobile.tn/fr/occasion/hyundai/tucson/132872,2026-12-02
+Mercedes Benz,Classe E,2025,10000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,235000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/132027,2026-12-02
+Byd,Seal,2025,22500,Hybride rechargeable essence,Automatique,9.0,Traction,125000,https://www.automobile.tn/fr/occasion/byd/seal/131741,2026-12-02
+Mercedes Benz,Gle Coupe,2026,5000,Hybride rechargeable essence,Automatique,34.0,Intégrale,470000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle-coupe/131567,2026-12-02
+Mercedes Benz,Gle,2026,3500,Hybride rechargeable essence,Automatique,15.0,Intégrale,395000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle/131504,2026-12-02
+Porsche,Macan,2025,24150,Electrique,Automatique,9.0,Propulsion,285000,https://www.automobile.tn/fr/occasion/porsche/macan/131435,2026-12-02
+Chevrolet,Captiva,2022,40430,Essence,Automatique,9.0,Traction,78000,https://www.automobile.tn/fr/occasion/chevrolet/captiva/131426,2026-12-02
+Mazda,3,2014,166032,Essence,Automatique,6.0,Traction,43000,https://www.automobile.tn/fr/occasion/mazda/3/131425,2026-12-02
+Bmw,Serie 3,2013,168039,Essence,Automatique,7.0,Propulsion,46000,https://www.automobile.tn/fr/occasion/bmw/serie-3/131424,2026-12-02
+Hyundai,I10,2024,72937,Essence,Manuelle,4.0,Traction,46000,https://www.automobile.tn/fr/occasion/hyundai/i10/131423,2026-12-02
+Mercedes Benz,Glc,2023,45238,Hybride rechargeable essence,Automatique,11.0,Intégrale,199000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc/131410,2026-12-02
+Mercedes Benz,Glc,2026,15820,Hybride rechargeable essence,Automatique,11.0,Intégrale,240000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc/131394,2026-12-02
+Mercedes Benz,Gle Coupe,2025,17447,Hybride rechargeable essence,Automatique,15.0,Intégrale,328000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle-coupe/131075,2026-12-02
+Land Rover,Discovery Sport,2018,141425,Diesel,Automatique,15.0,Intégrale,102000,https://www.automobile.tn/fr/occasion/land-rover/discovery-sport/131071,2026-12-02
+Volkswagen,Golf 8,2022,113399,Hybride rechargeable essence,Automatique,8.0,Traction,92000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/131068,2026-12-02
+Volkswagen,Tiguan,2023,62965,Hybride rechargeable essence,Automatique,8.0,Propulsion,120000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/130636,2026-12-02
+Mercedes Benz,Classe C,2023,52600,Hybride rechargeable essence,Automatique,11.0,Intégrale,176000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/130627,2026-12-02
+Mercedes Benz,Glc Coupe,2021,79790,Hybride rechargeable essence,Automatique,12.0,Intégrale,167000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/130595,2026-12-02
+Volkswagen,Golf 8,2022,103600,Hybride rechargeable essence,Automatique,8.0,Traction,93000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/130420,2026-12-02
+Chevrolet,Captiva,2022,87452,Essence,Automatique,9.0,Traction,63000,https://www.automobile.tn/fr/occasion/chevrolet/captiva/130108,2026-12-02
+Mercedes Benz,Classe A,2019,178747,Essence,Automatique,7.0,Traction,73000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/130062,2026-12-02
+Toyota,Rav 4,2026,11960,Hybride essence,Automatique,10.0,Intégrale,182000,https://www.automobile.tn/fr/occasion/toyota/rav-4/130058,2026-12-02
+Mercedes Benz,Cle Coupe,2025,18650,Hybride rechargeable essence,Automatique,11.0,Propulsion,208000,https://www.automobile.tn/fr/occasion/mercedes-benz/cle-coupe/129648,2026-12-02
+Toyota,Rav 4,2026,0,Hybride essence,Automatique,11.0,Intégrale,225000,https://www.automobile.tn/fr/occasion/toyota/rav-4/129228,2026-12-02
+Ssangyong,Rexton,2015,277580,Diesel,Automatique,10.0,Intégrale,55000,https://www.automobile.tn/fr/occasion/ssangyong/rexton/128966,2026-12-02
+Hyundai,Tucson,2020,157230,Hybride léger diesel,Automatique,7.0,Traction,72000,https://www.automobile.tn/fr/occasion/hyundai/tucson/128965,2026-12-02
+Audi,A6,2015,184529,Essence,Automatique,10.0,Traction,65000,https://www.automobile.tn/fr/occasion/audi/a6/128964,2026-12-02
+Mercedes Benz,Gla,2025,11565,Hybride rechargeable essence,Automatique,9.0,Traction,172000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/128861,2026-12-02
+Toyota,C Hr,2025,59070,Hybride rechargeable essence,Automatique,8.0,Traction,128000,https://www.automobile.tn/fr/occasion/toyota/c-hr/128848,2026-12-02
+Kia,Sportage,2024,65119,Hybride léger diesel,Automatique,7.0,Traction,125000,https://www.automobile.tn/fr/occasion/kia/sportage/128847,2026-12-02
+Mercedes Benz,Classe A,2023,36854,Hybride rechargeable essence,Automatique,9.0,Traction,130000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/128846,2026-12-02
+Mercedes Benz,Cla,2021,38509,Hybride rechargeable essence,Automatique,8.0,Traction,128000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/128845,2026-12-02
+Bmw,Serie 3,2023,17403,Hybride rechargeable essence,Automatique,9.0,Traction,146000,https://www.automobile.tn/fr/occasion/bmw/serie-3/126629,2026-12-02
+Peugeot,208,2021,171000,Diesel,Manuelle,5.0,Traction,51000,https://www.automobile.tn/fr/occasion/peugeot/208/126627,2026-12-02
+Mercedes Benz,Cla,2024,14086,Hybride rechargeable essence,Automatique,9.0,Traction,150000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/126625,2026-12-02
+Mercedes Benz,Eqa,2021,40693,Electrique,Automatique,6.0,Traction,120000,https://www.automobile.tn/fr/occasion/mercedes-benz/eqa/125685,2026-12-02
+Mercedes Benz,Classe C,2022,97782,Hybride léger essence,Automatique,9.0,Propulsion,146000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/125679,2026-12-02
+Mercedes Benz,Classe A,2013,168664,Essence,Automatique,6.0,Traction,63000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/125429,2026-12-02
+Land Rover,Defender,2025,26500,Hybride rechargeable essence,Automatique,15.0,Intégrale,360000,https://www.automobile.tn/fr/occasion/land-rover/defender/125163,2026-12-02
+Mercedes Benz,Glc,2026,9000,Electrique,Automatique,6.0,Traction,320000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc/125154,2026-12-02
+Mercedes Benz,Glb,2026,8000,Electrique,Automatique,6.0,Traction,245000,https://www.automobile.tn/fr/occasion/mercedes-benz/glb/125028,2026-12-02
+Volkswagen,Golf 8,2021,139502,Hybride rechargeable essence,Automatique,8.0,Traction,87000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/124931,2026-12-02
+Land Rover,Range Rover Sport,2025,16700,Hybride rechargeable essence,Automatique,28.0,Intégrale,400000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/124725,2026-12-02
+Audi,Q3 Sportback,2026,0,Hybride rechargeable essence,Automatique,9.0,Traction,238000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/122823,2026-12-02
+Land Rover,Range Rover Evoque,2021,30235,Hybride rechargeable essence,Automatique,11.0,Intégrale,175000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/122689,2026-12-02
+Volkswagen,Multivan,2022,60762,Essence,Automatique,11.0,Traction,290000,https://www.automobile.tn/fr/occasion/volkswagen/multivan/122647,2026-12-02
+Mercedes Benz,Classe E,2025,12500,Hybride rechargeable essence,Automatique,11.0,Propulsion,235000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/122570,2026-12-02
+Mercedes Benz,Cle Coupe,2024,20000,Hybride rechargeable essence,Automatique,12.0,Propulsion,225000,https://www.automobile.tn/fr/occasion/mercedes-benz/cle-coupe/122569,2026-12-02
+Mercedes Benz,Cla,2025,3588,Hybride rechargeable essence,Automatique,8.0,Traction,230000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/120575,2026-12-02
+Hyundai,Palisade,2021,35774,Diesel,Automatique,12.0,Intégrale,250000,https://www.automobile.tn/fr/occasion/hyundai/palisade/118403,2026-12-02
+Porsche,Macan,2017,56300,Essence,Automatique,15.0,Intégrale,185000,https://www.automobile.tn/fr/occasion/porsche/macan/117151,2026-12-02
+Audi,Q3 Sportback,2020,116520,Hybride léger essence,Automatique,8.0,Traction,120000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/113345,2026-12-02
+Toyota,Land Cruiser,2007,216544,Diesel,Automatique,17.0,Traction,129000,https://www.automobile.tn/fr/occasion/toyota/land-cruiser/113342,2026-12-02
+Mercedes Benz,Gla,2024,10730,Hybride rechargeable essence,Automatique,8.0,Traction,165000,https://www.automobile.tn/fr/occasion/mercedes-benz/gla/107925,2026-12-02
+Bmw,X3,2006,186000,Diesel,Automatique,13.0,Intégrale,49990,https://www.automobile.tn/fr/occasion/bmw/x3/107922,2026-12-02
+Renault,Clio,2017,160000,Essence,Manuelle,5.0,Traction,40000,https://www.automobile.tn/fr/occasion/renault/clio/132993,2026-12-02
+Suzuki,Swift,2023,71000,Essence,Automatique,5.0,Traction,39500,https://www.automobile.tn/fr/occasion/suzuki/swift/132971,2026-12-02
+Volkswagen,Polo,2019,109000,Essence,Manuelle,4.0,Traction,39800,https://www.automobile.tn/fr/occasion/volkswagen/polo/132970,2026-12-02
+Suzuki,Dzire,2023,86000,Essence,Manuelle,5.0,Traction,38500,https://www.automobile.tn/fr/occasion/suzuki/dzire/132969,2026-12-02
+Volkswagen,Golf 7,2020,98000,Essence,Automatique,20.0,Intégrale,138000,https://www.automobile.tn/fr/occasion/volkswagen/golf-7/132772,2026-12-02
+Volkswagen,Golf 8,2022,189000,Hybride rechargeable essence,Automatique,8.0,Traction,88000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/132771,2026-12-02
+Volkswagen,Golf 8,2025,38000,Hybride rechargeable essence,Automatique,9.0,Traction,138000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/132625,2026-12-02
+Mercedes Benz,Classe C,2022,98000,Hybride rechargeable essence,Automatique,11.0,Propulsion,148000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/132624,2026-12-02
+Mercedes Benz,Glc Coupe,2023,38000,Hybride rechargeable essence,Automatique,11.0,Intégrale,268000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/131675,2026-12-02
+Mercedes Benz,Gle Coupe,2025,30000,Hybride rechargeable essence,Automatique,34.0,Intégrale,425000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle-coupe/131642,2026-12-02
+Land Rover,Range Rover Sport,2014,120000,Essence,Automatique,24.0,Intégrale,120000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/131583,2026-12-02
+Mercedes Benz,Gle,2022,117000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,185000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle/131474,2026-12-02
+Mercedes Benz,Glc Coupe,2026,19000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,265000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/131473,2026-12-02
+Mercedes Benz,Gle Coupe,2022,65000,Hybride rechargeable essence,Automatique,12.0,Intégrale,245000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle-coupe/130642,2026-12-02
+Volkswagen,Tayron,2026,17000,Hybride rechargeable essence,Automatique,9.0,Traction,169000,https://www.automobile.tn/fr/occasion/volkswagen/tayron/130641,2026-12-02
+Mercedes Benz,Classe E,2024,5700,Hybride rechargeable diesel,Automatique,11.0,Intégrale,248000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/126698,2026-12-02
+Peugeot,2008,2019,95000,Essence,Manuelle,4.0,Traction,37800,https://www.automobile.tn/fr/occasion/peugeot/2008/132775,2026-12-02
+Volkswagen,Virtus,2023,94000,Essence,Automatique,7.0,Traction,56000,https://www.automobile.tn/fr/occasion/volkswagen/virtus/132506,2026-12-02
+Bmw,Serie 4 Gran Coupe,2015,185000,Essence,Automatique,10.0,Propulsion,69900,https://www.automobile.tn/fr/occasion/bmw/serie-4-gran-coupe/132975,2026-12-02
+Toyota,Yaris,2017,28000,Essence,Manuelle,4.0,Traction,41000,https://www.automobile.tn/fr/occasion/toyota/yaris/132967,2026-12-02
+Audi,A4,2013,234000,Essence,Automatique,7.0,Traction,34500,https://www.automobile.tn/fr/occasion/audi/a4/132935,2026-12-02
+Hyundai,Grand I10,2018,194000,Essence,Automatique,5.0,Traction,36000,https://www.automobile.tn/fr/occasion/hyundai/grand-i10/132614,2026-12-02
+Seat,Leon,2023,134000,Essence,Automatique,8.0,Traction,79900,https://www.automobile.tn/fr/occasion/seat/leon/132604,2026-12-02
+Ford,Ecosport,2019,114000,Essence,Automatique,7.0,Traction,46500,https://www.automobile.tn/fr/occasion/ford/ecosport/132531,2026-12-02
+Great Wall,M4,2024,105000,Essence,Manuelle,6.0,Traction,42000,https://www.automobile.tn/fr/occasion/great-wall/m4/132320,2026-12-02
+Volkswagen,Virtus,2024,113000,Essence,Manuelle,6.0,Traction,49900,https://www.automobile.tn/fr/occasion/volkswagen/virtus/132319,2026-12-02
+Toyota,Agya,2023,99000,Essence,Manuelle,5.0,Traction,35500,https://www.automobile.tn/fr/occasion/toyota/agya/132317,2026-12-02
+Kia,Picanto,2024,90000,Essence,Manuelle,5.0,Traction,44000,https://www.automobile.tn/fr/occasion/kia/picanto/132316,2026-12-02
+Peugeot,3008,2022,71000,Hybride rechargeable essence,Automatique,10.0,Traction,92000,https://www.automobile.tn/fr/occasion/peugeot/3008/132315,2026-12-02
+Peugeot,508,2016,98000,Essence,Automatique,9.0,Traction,42000,https://www.automobile.tn/fr/occasion/peugeot/508/132314,2026-12-02
+Fiat,500,2019,67000,Essence,Manuelle,4.0,Traction,54900,https://www.automobile.tn/fr/occasion/fiat/500/132313,2026-12-02
+Suzuki,Swift,2023,119000,Essence,Automatique,5.0,Traction,42000,https://www.automobile.tn/fr/occasion/suzuki/swift/132310,2026-12-02
+Jeep,Renegade,2017,160000,Essence,Automatique,8.0,Traction,59000,https://www.automobile.tn/fr/occasion/jeep/renegade/132231,2026-12-02
+Mercedes Benz,Classe E,2013,288000,Diesel,Automatique,8.0,Propulsion,63000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/132228,2026-12-02
+Renault,Clio,2024,88000,Essence,Manuelle,6.0,Traction,52000,https://www.automobile.tn/fr/occasion/renault/clio/132227,2026-12-02
+Volkswagen,Golf 8,2021,96000,Hybride rechargeable essence,Automatique,8.0,Traction,79900,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/132164,2026-12-02
+Kia,Stonic,2024,33000,Hybride léger essence,Manuelle,6.0,Traction,70000,https://www.automobile.tn/fr/occasion/kia/stonic/132163,2026-12-02
+Jeep,Wrangler Unlimited,2022,41000,Hybride rechargeable essence,Automatique,17.0,Intégrale,190000,https://www.automobile.tn/fr/occasion/jeep/wrangler-unlimited/132136,2026-12-02
+Kia,Ev9,2024,31000,Electrique,Automatique,10.0,Intégrale,190000,https://www.automobile.tn/fr/occasion/kia/ev9/132135,2026-12-02
+Renault,Fluence,2014,147000,Diesel,Manuelle,6.0,Traction,39500,https://www.automobile.tn/fr/occasion/renault/fluence/132133,2026-12-02
+Nissan,Leaf,2022,79000,Electrique,Automatique,6.0,Traction,58000,https://www.automobile.tn/fr/occasion/nissan/leaf/132125,2026-12-02
+Peugeot,208,2025,30000,Essence,Manuelle,4.0,Traction,50000,https://www.automobile.tn/fr/occasion/peugeot/208/132124,2026-12-02
+Peugeot,3008,2021,164000,Essence,Automatique,7.0,Traction,65000,https://www.automobile.tn/fr/occasion/peugeot/3008/132122,2026-12-02
+Volkswagen,Virtus,2023,106000,Essence,Manuelle,6.0,Traction,51000,https://www.automobile.tn/fr/occasion/volkswagen/virtus/132121,2026-12-02
+Kia,Rio 5P,2023,92000,Essence,Manuelle,5.0,Traction,48000,https://www.automobile.tn/fr/occasion/kia/rio-5p/132120,2026-12-02
+Kia,Picanto,2024,90000,Essence,Automatique,4.0,Traction,45500,https://www.automobile.tn/fr/occasion/kia/picanto/132117,2026-12-02
+Ford,Fiesta,2011,316000,Essence,Manuelle,5.0,Traction,24900,https://www.automobile.tn/fr/occasion/ford/fiesta/132116,2026-12-02
+Citroen,C3,2024,81000,Essence,Manuelle,4.0,Traction,35500,https://www.automobile.tn/fr/occasion/citroen/c3/132093,2026-12-02
+Geely,Gx3,2021,58000,Essence,Manuelle,6.0,Traction,44900,https://www.automobile.tn/fr/occasion/geely/gx3/132041,2026-12-02
+Jeep,Compass,2023,67000,Essence,Automatique,8.0,Traction,99000,https://www.automobile.tn/fr/occasion/jeep/compass/131922,2026-12-02
+Toyota,Rav 4,2024,14000,Hybride essence,Automatique,9.0,Traction,165000,https://www.automobile.tn/fr/occasion/toyota/rav-4/131921,2026-12-02
+Renault,Clio,2022,175000,Essence,Manuelle,5.0,Traction,36500,https://www.automobile.tn/fr/occasion/renault/clio/131919,2026-12-02
+Audi,Q5,2010,300000,Diesel,Automatique,10.0,Intégrale,54000,https://www.automobile.tn/fr/occasion/audi/q5/131892,2026-12-02
+Toyota,Prado,2009,265000,Diesel,Automatique,11.0,Intégrale,97000,https://www.automobile.tn/fr/occasion/toyota/prado/131889,2026-12-02
+Bmw,Serie 5,2016,287000,Essence,Automatique,9.0,Propulsion,62000,https://www.automobile.tn/fr/occasion/bmw/serie-5/131887,2026-12-02
+Mahindra,Kuv 100,2024,41000,Essence,Manuelle,5.0,Traction,36000,https://www.automobile.tn/fr/occasion/mahindra/kuv-100/131882,2026-12-02
+Porsche,Cayenne,2012,236000,Essence,Automatique,19.0,Intégrale,109500,https://www.automobile.tn/fr/occasion/porsche/cayenne/131846,2026-12-02
+Kia,Sportage,2018,166000,Essence,Automatique,8.0,Traction,64000,https://www.automobile.tn/fr/occasion/kia/sportage/131748,2026-12-02
+Mercedes Benz,Ml,2011,280000,Essence,Automatique,19.0,Intégrale,59500,https://www.automobile.tn/fr/occasion/mercedes-benz/ml/131727,2026-12-02
+Toyota,Land Cruiser,2013,266000,Essence,Automatique,20.0,Intégrale,190000,https://www.automobile.tn/fr/occasion/toyota/land-cruiser/131717,2026-12-02
+Kia,Picanto,2024,86000,Essence,Manuelle,5.0,Traction,44000,https://www.automobile.tn/fr/occasion/kia/picanto/131687,2026-12-02
+Mg,Ehs,2022,60000,Hybride rechargeable essence,Automatique,8.0,Traction,82000,https://www.automobile.tn/fr/occasion/mg/ehs/131686,2026-12-02
+Nissan,Juke,2024,27000,Essence,Automatique,6.0,Traction,78000,https://www.automobile.tn/fr/occasion/nissan/juke/131662,2026-12-02
+Audi,A1,2016,201000,Essence,Manuelle,6.0,Traction,43500,https://www.automobile.tn/fr/occasion/audi/a1/131660,2026-12-02
+Opel,Astra,2003,310000,Diesel,Manuelle,5.0,Traction,17900,https://www.automobile.tn/fr/occasion/opel/astra/131529,2026-12-02
+Mercedes Benz,Classe E,2010,320000,Diesel,Automatique,10.0,Propulsion,49000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/131527,2026-12-02
+Mahindra,Kuv 100,2023,93000,Essence,Manuelle,5.0,Traction,35000,https://www.automobile.tn/fr/occasion/mahindra/kuv-100/131505,2026-12-02
+Ford,Transit,2024,21000,Diesel,Manuelle,7.0,Traction,78000,https://www.automobile.tn/fr/occasion/ford/transit/131503,2026-12-02
+Mercedes Benz,Classe E,2011,219000,Diesel,Automatique,9.0,Propulsion,49000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/131484,2026-12-02
+Renault,Megane,2022,167000,Diesel,Manuelle,6.0,Traction,63000,https://www.automobile.tn/fr/occasion/renault/megane/131463,2026-12-02
+Bmw,Serie 5,2014,45000,Diesel,Manuelle,10.0,Propulsion,82000,https://www.automobile.tn/fr/occasion/bmw/serie-5/131461,2026-12-02
+Mercedes Benz,Cla,2020,77000,Essence,Automatique,7.0,Traction,99000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/131374,2026-12-02
+Audi,A5 Sportback,2020,121000,Essence,Automatique,8.0,Traction,99000,https://www.automobile.tn/fr/occasion/audi/a5-sportback/131363,2026-12-02
+Seat,Arona,2024,96000,Essence,Automatique,6.0,Traction,79000,https://www.automobile.tn/fr/occasion/seat/arona/131336,2026-12-02
+Volkswagen,Passat,2019,263000,Diesel,Automatique,5.0,Traction,68000,https://www.automobile.tn/fr/occasion/volkswagen/passat/131323,2026-12-02
+Chery,Tiggo 7,2025,16000,Essence,Automatique,9.0,Traction,112000,https://www.automobile.tn/fr/occasion/chery/tiggo-7/131320,2026-12-02
+Audi,Q5,2021,152000,Hybride rechargeable essence,Automatique,16.0,Intégrale,125000,https://www.automobile.tn/fr/occasion/audi/q5/131317,2026-12-02
+Land Rover,Range Rover Sport,2014,140000,Diesel,Automatique,19.0,Intégrale,118000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/131273,2026-12-02
+Volkswagen,Passat,2006,447000,Diesel,Manuelle,6.0,Traction,33500,https://www.automobile.tn/fr/occasion/volkswagen/passat/131270,2026-12-02
+Mercedes Benz,Glc,2021,110000,Hybride rechargeable essence,Automatique,12.0,Intégrale,155000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc/131269,2026-12-02
+Volvo,S80,2010,205000,Essence,Manuelle,9.0,Traction,29500,https://www.automobile.tn/fr/occasion/volvo/s80/131267,2026-12-02
+Peugeot,508,2017,197000,Diesel,Automatique,6.0,Traction,49500,https://www.automobile.tn/fr/occasion/peugeot/508/131126,2026-12-02
+Chevrolet,Sonic 4P,2021,154000,Essence,Automatique,6.0,Traction,35900,https://www.automobile.tn/fr/occasion/chevrolet/sonic-4p/131047,2026-12-02
+Land Rover,Range Rover Evoque,2018,257000,Diesel,Automatique,10.0,Intégrale,78000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/131045,2026-12-02
+Volkswagen,Golf 7,2020,171000,Essence,Automatique,6.0,Traction,65000,https://www.automobile.tn/fr/occasion/volkswagen/golf-7/131044,2026-12-02
+Volkswagen,Passat Cc,2012,301000,Diesel,Manuelle,8.0,Traction,37900,https://www.automobile.tn/fr/occasion/volkswagen/passat-cc/131011,2026-12-02
+Bmw,X3,2020,124000,Diesel,Automatique,7.0,Propulsion,136500,https://www.automobile.tn/fr/occasion/bmw/x3/131002,2026-12-02
+Kia,Rio 5P,2018,254000,Essence,Manuelle,5.0,Traction,39900,https://www.automobile.tn/fr/occasion/kia/rio-5p/130968,2026-12-02
+Nissan,Altima,2015,150000,Essence,Automatique,11.0,Traction,34000,https://www.automobile.tn/fr/occasion/nissan/altima/130965,2026-12-02
+Mercedes Benz,Eqs Berline,2022,53000,Electrique,Automatique,8.0,Propulsion,250000,https://www.automobile.tn/fr/occasion/mercedes-benz/eqs-berline/130964,2026-12-02
+Volkswagen,Golf 6,2011,246000,Diesel,Manuelle,5.0,Traction,37500,https://www.automobile.tn/fr/occasion/volkswagen/golf-6/130923,2026-12-02
+Nissan,Juke,2022,90000,Essence,Automatique,6.0,Traction,65000,https://www.automobile.tn/fr/occasion/nissan/juke/130920,2026-12-02
+Jeep,Renegade,2018,239000,Essence,Manuelle,6.0,Traction,46000,https://www.automobile.tn/fr/occasion/jeep/renegade/130902,2026-12-02
+Nissan,Qashqai,2015,190000,Essence,Automatique,6.0,Traction,46500,https://www.automobile.tn/fr/occasion/nissan/qashqai/130784,2026-12-02
+Hyundai,I20,2022,175000,Essence,Manuelle,5.0,Traction,45500,https://www.automobile.tn/fr/occasion/hyundai/i20/130741,2026-12-02
+Bmw,Serie 5,2015,231000,Diesel,Automatique,10.0,Propulsion,69500,https://www.automobile.tn/fr/occasion/bmw/serie-5/130732,2026-12-02
+Renault,Kangoo,2021,157000,Diesel,Manuelle,5.0,Traction,65000,https://www.automobile.tn/fr/occasion/renault/kangoo/130731,2026-12-02
+Volkswagen,Polo,2024,117000,Essence,Manuelle,5.0,Traction,65000,https://www.automobile.tn/fr/occasion/volkswagen/polo/130688,2026-12-02
+Volkswagen,Tiguan,2012,217000,Essence,Manuelle,11.0,Traction,39900,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/130620,2026-12-02
+Kia,Sportage,2021,86000,Hybride léger diesel,Automatique,7.0,Traction,78000,https://www.automobile.tn/fr/occasion/kia/sportage/130562,2026-12-02
+Mitsubishi,Attrage,2022,112000,Essence,Manuelle,4.0,Traction,35500,https://www.automobile.tn/fr/occasion/mitsubishi/attrage/130561,2026-12-02
+Mercedes Benz,Classe S,2009,214000,Hybride essence,Automatique,18.0,Propulsion,87500,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-s/130522,2026-12-02
+Volkswagen,Tiguan,2014,30000,Essence,Automatique,12.0,Intégrale,69000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/130252,2026-12-02
+Mercedes Benz,Glc,2023,34000,Hybride rechargeable essence,Automatique,11.0,Intégrale,249000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc/130178,2026-12-02
+Chevrolet,Camaro,2020,91000,Essence,Automatique,17.0,Propulsion,170000,https://www.automobile.tn/fr/occasion/chevrolet/camaro/130175,2026-12-02
+Land Rover,Range Rover Sport,2015,196000,Essence,Automatique,43.0,Intégrale,150000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/130173,2026-12-02
+Toyota,Rav 4,2023,49000,Hybride essence,Automatique,9.0,Traction,129900,https://www.automobile.tn/fr/occasion/toyota/rav-4/130153,2026-12-02
+Mercedes Benz,Classe A,2013,204000,Diesel,Automatique,7.0,Traction,54900,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-a/130130,2026-12-02
+Honda,Cr V,2023,50000,Hybride essence,Automatique,7.0,Traction,130000,https://www.automobile.tn/fr/occasion/honda/cr-v/130061,2026-12-02
+Mg,5,2020,133000,Essence,Automatique,7.0,Traction,47000,https://www.automobile.tn/fr/occasion/mg/5/130049,2026-12-02
+Kia,Rio,2018,119000,Essence,Manuelle,5.0,Traction,39900,https://www.automobile.tn/fr/occasion/kia/rio/130045,2026-12-02
+Mercedes Benz,Classe C,2012,347000,Diesel,Automatique,9.0,Propulsion,48000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/129946,2026-12-02
+Volkswagen,Golf 8,2022,143000,Essence,Manuelle,6.0,Traction,70000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/129932,2026-12-02
+Bmw,Serie 3,2013,149000,Essence,Automatique,7.0,Propulsion,49500,https://www.automobile.tn/fr/occasion/bmw/serie-3/129908,2026-12-02
+Mercedes Benz,Classe E,2021,68000,Hybride rechargeable essence,Automatique,12.0,Intégrale,170000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/129741,2026-12-02
+Dacia,Dokker Van,2020,199000,Diesel,Manuelle,6.0,Traction,32000,https://www.automobile.tn/fr/occasion/dacia/dokker-van/129740,2026-12-02
+Mercedes Benz,Glc Coupe,2022,102000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,170000,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/129556,2026-12-02
+Volkswagen,Golf 7,2017,202000,Essence,Manuelle,6.0,Traction,56000,https://www.automobile.tn/fr/occasion/volkswagen/golf-7/129555,2026-12-02
+Bmw,Serie 5,2022,105000,Hybride léger diesel,Automatique,10.0,Propulsion,169500,https://www.automobile.tn/fr/occasion/bmw/serie-5/129533,2026-12-02
+Ssangyong,Stavic,2017,352000,Diesel,Manuelle,10.0,Traction,57000,https://www.automobile.tn/fr/occasion/ssangyong/stavic/129521,2026-12-02
+Alfa Romeo,Giulietta,2021,99000,Essence,Manuelle,7.0,Traction,43000,https://www.automobile.tn/fr/occasion/alfa-romeo/giulietta/129504,2026-12-02
+Great Wall,M4,2021,79000,Essence,Manuelle,6.0,Traction,37900,https://www.automobile.tn/fr/occasion/great-wall/m4/129237,2026-12-02
+Audi,Q5,2023,81000,Hybride léger essence,Automatique,16.0,Intégrale,155000,https://www.automobile.tn/fr/occasion/audi/q5/129215,2026-12-02
+Dongfeng,Shine,2026,3000,Essence,Manuelle,6.0,Traction,63000,https://www.automobile.tn/fr/occasion/dongfeng/shine/129125,2026-12-02
+Volkswagen,Golf 8,2022,96000,Hybride rechargeable essence,Automatique,8.0,Traction,105000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/129122,2026-12-02
+Hyundai,I30 Fastback,2023,23000,Essence,Automatique,7.0,Traction,79000,https://www.automobile.tn/fr/occasion/hyundai/i30-fastback/129118,2026-12-02
+Renault,Megane,2014,248000,Essence,Automatique,7.0,Traction,34000,https://www.automobile.tn/fr/occasion/renault/megane/129025,2026-12-02
+Mercedes Benz,Classe C Coupe,2012,257000,Essence,Automatique,9.0,Propulsion,53900,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c-coupe/129015,2026-12-02
+Mercedes Benz,Classe C,2023,64000,Hybride léger essence,Automatique,9.0,Propulsion,160000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/128967,2026-12-02
+Smart,Forfour,2016,89000,Essence,Manuelle,4.0,Propulsion,26500,https://www.automobile.tn/fr/occasion/smart/forfour/128960,2026-12-02
+Audi,A5 Berline,2026,3000,Hybride rechargeable essence,Automatique,15.0,Intégrale,185000,https://www.automobile.tn/fr/occasion/audi/a5-berline/128712,2026-12-02
+Kia,Sportage,2019,145000,Diesel,Automatique,7.0,Traction,83000,https://www.automobile.tn/fr/occasion/kia/sportage/128708,2026-12-02
+Audi,A1,2011,238000,Essence,Manuelle,5.0,Traction,33500,https://www.automobile.tn/fr/occasion/audi/a1/128705,2026-12-02
+Volkswagen,Golf 8,2021,161000,Essence,Manuelle,7.0,Traction,75000,https://www.automobile.tn/fr/occasion/volkswagen/golf-8/128667,2026-12-02
+Mercedes Benz,Classe C,2009,361000,Essence,Automatique,9.0,Propulsion,38000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/128555,2026-12-02
+Kia,Rio 5P,2020,110000,Essence,Manuelle,5.0,Traction,50000,https://www.automobile.tn/fr/occasion/kia/rio-5p/128483,2026-12-02
+Volkswagen,Passat Cc,2012,225000,Essence,Automatique,9.0,Traction,42500,https://www.automobile.tn/fr/occasion/volkswagen/passat-cc/128395,2026-12-02
+Fiat,500X,2020,119000,Essence,Manuelle,6.0,Traction,54900,https://www.automobile.tn/fr/occasion/fiat/500x/128366,2026-12-02
+Bmw,Serie 1 5P,2013,217000,Essence,Automatique,7.0,Propulsion,45500,https://www.automobile.tn/fr/occasion/bmw/serie-1-5p/127988,2026-12-02
+Alfa Romeo,Giulietta,2011,233000,Diesel,Manuelle,5.0,Traction,32000,https://www.automobile.tn/fr/occasion/alfa-romeo/giulietta/127827,2026-12-02
+Ford,Fusion,2021,80000,Essence,Automatique,9.0,Traction,58500,https://www.automobile.tn/fr/occasion/ford/fusion/127701,2026-12-02
+Peugeot,2008,2017,130000,Essence,Manuelle,5.0,Traction,34500,https://www.automobile.tn/fr/occasion/peugeot/2008/127452,2026-12-02
+Mercedes Benz,Classe C,2008,452000,Diesel,Automatique,10.0,Propulsion,43000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/127443,2026-12-02
+Mg,One,2024,45000,Essence,Automatique,10.0,Traction,109295,https://www.automobile.tn/fr/occasion/mg/one/127439,2026-12-02
+Honda,Cr V,2023,84000,Hybride essence,Automatique,7.0,Traction,129000,https://www.automobile.tn/fr/occasion/honda/cr-v/127297,2026-12-02
+Ford,Focus,2011,309000,Essence,Manuelle,6.0,Traction,27000,https://www.automobile.tn/fr/occasion/ford/focus/127286,2026-12-02
+Volkswagen,Caddy Combi,2024,54000,Essence,Manuelle,6.0,Traction,89000,https://www.automobile.tn/fr/occasion/volkswagen/caddy-combi/127285,2026-12-02
+Toyota,Land Cruiser 76,2021,40000,Diesel,Manuelle,11.0,Intégrale,200000,https://www.automobile.tn/fr/occasion/toyota/land-cruiser-76/126853,2026-12-02
+Peugeot,208,2016,127000,Essence,Manuelle,5.0,Traction,29900,https://www.automobile.tn/fr/occasion/peugeot/208/126756,2026-12-02
+Audi,Q3 Sportback,2021,113000,Essence,Automatique,9.0,Traction,109000,https://www.automobile.tn/fr/occasion/audi/q3-sportback/126753,2026-12-02
+Citroen,C3,2017,154000,Essence,Manuelle,4.0,Traction,31500,https://www.automobile.tn/fr/occasion/citroen/c3/126469,2026-12-02
+Land Rover,Range Rover Evoque,2019,71000,Hybride léger diesel,Automatique,9.0,Intégrale,125000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/126464,2026-12-02
+Mercedes Benz,Classe E,2020,55000,Hybride rechargeable essence,Automatique,12.0,Intégrale,177000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/126446,2026-12-02
+Bmw,Serie 1 3P,2013,194000,Essence,Manuelle,7.0,Propulsion,39900,https://www.automobile.tn/fr/occasion/bmw/serie-1-3p/126297,2026-12-02
+Mercedes Benz,Glc Coupe,2017,128000,Diesel,Automatique,9.0,Intégrale,109500,https://www.automobile.tn/fr/occasion/mercedes-benz/glc-coupe/125261,2026-12-02
+Mg,Hs,2021,154000,Essence,Automatique,10.0,Traction,61900,https://www.automobile.tn/fr/occasion/mg/hs/125220,2026-12-02
+Great Wall,Jolion,2024,9000,Essence,Automatique,9.0,Traction,92000,https://www.automobile.tn/fr/occasion/great-wall/jolion/125178,2026-12-02
+Mercedes Benz,Cla,2017,111000,Essence,Automatique,12.0,Intégrale,69000,https://www.automobile.tn/fr/occasion/mercedes-benz/cla/125049,2026-12-02
+Mahindra,Xuv 300,2023,51000,Essence,Manuelle,6.0,Traction,48900,https://www.automobile.tn/fr/occasion/mahindra/xuv-300/124954,2026-12-02
+Audi,Q5,2009,144000,Essence,Automatique,13.0,Intégrale,49500,https://www.automobile.tn/fr/occasion/audi/q5/124946,2026-12-02
+Byd,Tang Ev,2024,27000,Electrique,Automatique,9.0,Intégrale,209500,https://www.automobile.tn/fr/occasion/byd/tang-ev/124876,2026-12-02
+Volkswagen,Id.4,2025,0,Electrique,Automatique,5.0,Intégrale,125000,https://www.automobile.tn/fr/occasion/volkswagen/id.4/124788,2026-12-02
+Peugeot,308,2012,233000,Essence,Manuelle,6.0,Traction,27000,https://www.automobile.tn/fr/occasion/peugeot/308/123891,2026-12-02
+Mercedes Benz,Classe C,2014,258000,Essence,Automatique,9.0,Propulsion,65000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/123635,2026-12-02
+Mercedes Benz,Glb,2022,104000,Essence,Automatique,9.0,Traction,150000,https://www.automobile.tn/fr/occasion/mercedes-benz/glb/122709,2026-12-02
+Ford,Fusion,2016,225000,Essence,Manuelle,9.0,Traction,36000,https://www.automobile.tn/fr/occasion/ford/fusion/121951,2026-12-02
+Volkswagen,Golf 7,2020,155000,Essence,Automatique,6.0,Traction,79900,https://www.automobile.tn/fr/occasion/volkswagen/golf-7/121725,2026-12-02
+Citroen,Jumper,2022,158000,Diesel,Manuelle,7.0,Traction,69900,https://www.automobile.tn/fr/occasion/citroen/jumper/121252,2026-12-02
+Bmw,X5,2010,211000,Essence,Automatique,19.0,Intégrale,75000,https://www.automobile.tn/fr/occasion/bmw/x5/120455,2026-12-02
+Wallyscar,719,2023,67000,Essence,Manuelle,7.0,Traction,29000,https://www.automobile.tn/fr/occasion/wallyscar/719/120448,2026-12-02
+Mercedes Benz,Classe Gl,2016,94000,Diesel,Automatique,16.0,Intégrale,180000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-gl/120099,2026-12-02
+Audi,A3,2014,194000,Essence,Manuelle,5.0,Traction,48500,https://www.automobile.tn/fr/occasion/audi/a3/119815,2026-12-02
+Mercedes Benz,Gle Coupe,2017,87000,Essence,Automatique,23.0,Intégrale,260000,https://www.automobile.tn/fr/occasion/mercedes-benz/gle-coupe/119476,2026-12-02
+Mercedes Benz,Classe C,2022,91000,Hybride léger essence,Automatique,9.0,Propulsion,188000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/118721,2026-12-02
+Land Rover,Range Rover Evoque,2021,29000,Hybride léger essence,Automatique,7.0,Traction,205000,https://www.automobile.tn/fr/occasion/land-rover/range-rover-evoque/118222,2026-12-02
+Bmw,Serie 1 5P,2018,114000,Essence,Manuelle,7.0,Traction,79000,https://www.automobile.tn/fr/occasion/bmw/serie-1-5p/117840,2026-12-02
+Audi,Q5,2013,258000,Diesel,Automatique,10.0,Intégrale,72000,https://www.automobile.tn/fr/occasion/audi/q5/117836,2026-12-02
+Audi,E Tron Sportback,2020,32000,Electrique,Automatique,12.0,Intégrale,159000,https://www.automobile.tn/fr/occasion/audi/e-tron-sportback/116935,2026-12-02
+Audi,Q5,2008,370000,Diesel,Automatique,15.0,Intégrale,60000,https://www.automobile.tn/fr/occasion/audi/q5/116932,2026-12-02
+Mazda,Cx 5,2014,300000,Essence,Automatique,9.0,Intégrale,45000,https://www.automobile.tn/fr/occasion/mazda/cx-5/116866,2026-12-02
+Peugeot,Boxer,2021,133000,Diesel,Manuelle,7.0,Traction,70000,https://www.automobile.tn/fr/occasion/peugeot/boxer/116783,2026-12-02
+Audi,E Tron,2019,55000,Electrique,Automatique,12.0,Intégrale,140000,https://www.automobile.tn/fr/occasion/audi/e-tron/116779,2026-12-02
+Mercedes Benz,Classe C,2020,55000,Essence,Automatique,8.0,Propulsion,139000,https://www.automobile.tn/fr/occasion/mercedes-benz/classe-c/116753,2026-12-02
+Jeep,Renegade,2020,105000,Essence,Manuelle,8.0,Traction,65000,https://www.automobile.tn/fr/occasion/jeep/renegade/116751,2026-12-02
+Mercedes Benz,Eqb,2023,9000,Electrique,Automatique,8.0,Traction,185000,https://www.automobile.tn/fr/occasion/mercedes-benz/eqb/116194,2026-12-02
+Volkswagen,Tiguan,2013,220000,Diesel,Automatique,9.0,Intégrale,64000,https://www.automobile.tn/fr/occasion/volkswagen/tiguan/116117,2026-12-02
+Kia,Stonic,2021,56000,Hybride léger essence,Automatique,6.0,Traction,79000,https://www.automobile.tn/fr/occasion/kia/stonic/116030,2026-12-02
+Bmw,X5,2016,70000,Essence,Automatique,,Traction,297000,https://www.automobile.tn/fr/occasion/bmw/x5/115858,2026-12-02
+Toyota,Prado,2014,97000,Essence,Manuelle,11.0,Traction,178000,https://www.automobile.tn/fr/occasion/toyota/prado/115103,2026-12-02
+Kia,Stonic,2021,91000,Hybride léger essence,Manuelle,6.0,Traction,69000,https://www.automobile.tn/fr/occasion/kia/stonic/115045,2026-12-02
+Hyundai,Veloster,2017,158000,Essence,Automatique,8.0,Traction,42000,https://www.automobile.tn/fr/occasion/hyundai/veloster/114972,2026-12-02
+Peugeot,Rifter,2020,195000,Diesel,Manuelle,5.0,Traction,82000,https://www.automobile.tn/fr/occasion/peugeot/rifter/114359,2026-12-02

@@ -1,37 +1,498 @@
 ﻿brand,model,year,mileage_km,fuel,transmission,fiscal_power_cv,drivetrain,price_dt
-Volkswagen,Passat,2017,400000,Essence,Manuelle,7,Traction,40000
-Fiat,Fiorino,2020,96500,Diesel,Manuelle,5,Traction,38000
-Chevrolet,Malibu,2011,140000,Essence,Automatique,12,Traction,23000
-Peugeot,3008,2017,170000,Essence,Automatique,9,Traction,50000
-Audi,Q3 Sportback,2022,120000,Hybride rechargeable essence,Automatique,8,Traction,118000
-Kia,Picanto,2019,170000,Essence,Manuelle,4,Traction,30000
-Hyundai,Tucson,2022,59500,Hybride rechargeable essence,Automatique,10,Intégrale,97000
-Renault,Captur,2016,177000,Essence,Manuelle,6,Traction,40000
-Volkswagen,Golf 8,2021,85000,Hybride rechargeable essence,Automatique,8,Traction,90000
-Bmw,Serie 3,2016,167000,Essence,Automatique,7,Propulsion,62000
-Jeep,Compass,2021,140000,Essence,Manuelle,8,Traction,78500
-Dacia,Duster,2021,188000,Diesel,Manuelle,5,Traction,53000
-Peugeot,3008,2022,129000,Diesel,Manuelle,7,Traction,70000
-Mercedes Benz,Classe C,2022,37000,Hybride léger essence,Automatique,11,Propulsion,175000
-Nissan,Qashqai,2021,91000,Hybride essence,Automatique,6,Traction,78000
-Bmw,Serie 3,2001,291000,Diesel,Automatique,7,Intégrale,28000
-Bmw,Serie 3,2024,36000,Hybride rechargeable essence,Automatique,10,Propulsion,139500
-Ssangyong,Actyon Sports,2019,256000,Diesel,Manuelle,7,Intégrale,42500
-Bmw,Serie 3,2012,218000,Essence,Automatique,7,Propulsion,45000
-Mg,3 Hybride,2025,20000,Hybride essence,Automatique,5,Traction,73000
-Mercedes Benz,Classe E,2017,169000,Essence,Automatique,10,Propulsion,98000
-Kia,Sportage,2020,141000,Essence,Automatique,8,Traction,69000
-Great Wall,C30,2017,164000,Essence,Manuelle,6,Traction,33500
-Hyundai,I20,2024,111900,Essence,Automatique,5,Traction,59000
-Hyundai,Tucson,2022,117213,Hybride rechargeable essence,Automatique,10,Traction,109900
-Audi,Q2,2019,100000,Essence,Automatique,6,Traction,80000
-Peugeot,3008,2021,128000,Essence,Automatique,9,Traction,74000
-Volkswagen,Passat,2010,188000,Essence,Manuelle,7,Traction,35000
-Bmw,Serie 1 5P,2016,44900,Essence,Automatique,7,Propulsion,76000
-Peugeot,Landtrek Double Cabine,2021,152000,Diesel,Manuelle,4,Propulsion,58000
-Volkswagen,Tiguan,2010,287000,Diesel,Manuelle,8,Traction,39900
-Renault,Megane,2010,290000,Essence,Manuelle,7,Traction,26000
-Mercedes Benz,Classe S,2008,169000,Essence,Automatique,15,Traction,45000
-Hyundai,I20,2023,140000,Essence,Manuelle,5,Traction,46000
-Volvo,Xc40,2024,31000,Hybride léger essence,Automatique,9,Traction,165000
-Ssangyong,Tivoli,2018,175000,Essence,Automatique,8,Traction,42000
+Volkswagen,T Cross,2024,120000,Essence,Manuelle,6.0,Traction,65000
+Kia,Rio 5P,2023,103000,Essence,Manuelle,5.0,Traction,52000
+Hyundai,I20,2024,70000,Essence,Manuelle,4.0,Traction,56000
+Land Rover,Range Rover Sport,2013,75000,Diesel,Automatique,15.0,Intégrale,118000
+Volkswagen,Tiguan,2018,103000,Essence,Automatique,14.0,Traction,119000
+Hyundai,Grand I10 Sedan,2023,103000,Essence,Manuelle,5.0,Traction,42800
+Mercedes Benz,Amg Gt,2020,45000,Hybride léger essence,Automatique,26.0,Intégrale,430000
+Mercedes Benz,Classe B,2008,189000,Diesel,Manuelle,6.0,Traction,40000
+Mercedes Benz,Classe E,2005,229000,Diesel,Manuelle,9.0,Propulsion,46000
+Byd,Sealion 7,2025,2000,Electrique,Automatique,5.0,Propulsion,149999
+Porsche,Cayenne Coupe,2022,59000,Hybride rechargeable essence,Automatique,22.0,Intégrale,270000
+Porsche,Cayenne,2022,83000,Hybride rechargeable essence,Automatique,22.0,Intégrale,235000
+Mg,Ehs,2022,98000,Hybride rechargeable essence,Automatique,8.0,Traction,85000
+Mercedes Benz,Cla,2025,21300,Hybride rechargeable essence,Automatique,9.0,Traction,149000
+Land Rover,Range Rover Evoque,2023,79000,Diesel,Automatique,9.0,Intégrale,177000
+Bmw,Serie 4 Gran Coupe,2019,111000,Essence,Automatique,7.0,Propulsion,90000
+Land Rover,Range Rover Sport,2015,130000,Diesel,Automatique,19.0,Intégrale,145000
+Mercedes Benz,Cla,2025,18000,Essence,Automatique,9.0,Traction,160000
+Bmw,Ix1,2026,1600,Electrique,Automatique,7.0,Intégrale,168000
+Bmw,I4,2022,69000,Electrique,Automatique,7.0,Traction,150000
+Land Rover,Range Rover Sport,2015,80000,Essence,Automatique,43.0,Intégrale,145000
+Kia,Sportage,2017,217000,Essence,Automatique,8.0,Traction,58000
+Bmw,X5,2016,226000,Diesel,Automatique,13.0,Traction,105000
+Mercedes Benz,Classe A Berline,2021,71000,Essence,Automatique,7.0,Traction,90000
+Porsche,Taycan,2024,11000,Electrique,Automatique,12.0,Intégrale,395000
+Audi,Q3,2022,63000,Essence,Automatique,9.0,Traction,115000
+Kia,Sportage,2022,101000,Essence,Automatique,10.0,Traction,88000
+Ssangyong,Actyon Sports,2019,154000,Diesel,Manuelle,7.0,Propulsion,55000
+Mercedes Benz,Eqa,2022,46000,Electrique,Automatique,6.0,Traction,125000
+Mercedes Benz,Classe E,2017,171000,Essence,Automatique,9.0,Propulsion,98000
+Bmw,Ix1,2026,1600,Electrique,Automatique,7.0,Traction,165000
+Audi,A3 Sportback,2022,70000,Hybride rechargeable essence,Automatique,8.0,Traction,110000
+Toyota,Land Cruiser,2011,175000,Essence,Automatique,22.0,Intégrale,238000
+Mercedes Benz,Classe A,2025,18000,Essence,Automatique,9.0,Traction,163000
+Great Wall,H6,2020,175000,Essence,Automatique,9.0,Traction,58000
+Jaguar,Xf,2021,124000,Essence,Automatique,16.0,Traction,95000
+Ford,Mustang,2016,36000,Essence,Automatique,33.0,Traction,195000
+Ford,Ranger Raptor,2021,92000,Diesel,Automatique,7.0,Intégrale,170000
+Mercedes Benz,Classe C,2022,52000,Hybride léger essence,Automatique,9.0,Propulsion,145000
+Audi,E Tron,2020,73000,Electrique,Automatique,12.0,Traction,95000
+Peugeot,208,2021,29000,Essence,Manuelle,5.0,Traction,43000
+Volkswagen,Golf 8,2023,74000,Essence,Automatique,8.0,Traction,95000
+Mercedes Benz,Classe X,2018,170000,Diesel,Manuelle,8.0,Intégrale,112000
+Mercedes Benz,Gle,2018,44000,Essence,Automatique,24.0,Intégrale,195000
+Kia,Seltos,2021,145000,Essence,Automatique,8.0,Traction,78000
+Hyundai,I20,2023,120000,Essence,Manuelle,5.0,Traction,48000
+Suzuki,Ciaz,2022,140000,Essence,Manuelle,6.0,Traction,38500
+Volkswagen,Golf 7,2020,132000,Essence,Automatique,6.0,Traction,67000
+Skoda,Fabia,2023,115000,Essence,Manuelle,4.0,Traction,44500
+Skoda,Fabia,2022,160000,Essence,Manuelle,4.0,Traction,45000
+Kia,Rio 5P,2023,100000,Essence,Manuelle,5.0,Traction,49000
+Bmw,X5,2020,112000,Diesel,Automatique,14.0,Intégrale,250000
+Volkswagen,Polo,2013,235000,Essence,Manuelle,5.0,Traction,36500
+Volkswagen,Amarok,2024,69000,Diesel,Automatique,7.0,Intégrale,143000
+Audi,A4,2016,220000,Essence,Automatique,8.0,Traction,65000
+Kia,Sportage,2024,130000,Diesel,Automatique,7.0,Traction,123000
+Mercedes Benz,Gle,2025,37000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,284000
+Kia,Picanto,2023,100000,Essence,Automatique,4.0,Traction,39500
+Mg,Zs,2021,125000,Essence,Manuelle,7.0,Traction,53000
+Mercedes Benz,250,2011,536158,Diesel,Automatique,11.0,Traction,42000
+Iveco,Daily,2019,430000,Diesel,Manuelle,8.0,Traction,65000
+Chevrolet,Sonic,2021,93000,Essence,Manuelle,5.0,Traction,40000
+Audi,A5 Sportback,2019,109000,Essence,Automatique,8.0,Traction,85000
+Volkswagen,Passat,2022,260000,Essence,Automatique,8.0,Traction,74000
+Mercedes Benz,Cls,2016,66000,Diesel,Automatique,11.0,Traction,124000
+Audi,A6,2021,87000,Essence,Automatique,11.0,Traction,119000
+Land Rover,Range Rover Sport,2018,105000,Hybride rechargeable essence,Automatique,19.0,Intégrale,185000
+Porsche,Panamera,2016,76000,Essence,Automatique,21.0,Traction,160000
+Bmw,Serie 5,2021,94000,Essence,Automatique,10.0,Propulsion,124000
+Toyota,Rav 4,2023,20000,Hybride essence,Automatique,9.0,Traction,149000
+Bmw,Serie 4 Gran Coupe,2018,160000,Essence,Automatique,7.0,Propulsion,75000
+Land Rover,Range Rover Sport,2019,117000,Hybride rechargeable essence,Automatique,19.0,Intégrale,154000
+Honda,City,2017,120000,Essence,Automatique,7.0,Traction,40000
+Bmw,X5,2025,13000,Hybride rechargeable essence,Automatique,20.0,Intégrale,375000
+Porsche,Cayenne,2011,240000,Essence,Automatique,21.0,Traction,70000
+Kia,Sportage,2022,52000,Hybride rechargeable essence,Automatique,10.0,Intégrale,130000
+Porsche,Panamera,2013,90000,Essence,Automatique,20.0,Traction,125000
+Kia,Rio 5P,2021,82000,Essence,Manuelle,5.0,Traction,51000
+Bmw,Xm,2026,40000,Hybride rechargeable essence,Automatique,16.0,Propulsion,615000
+Land Rover,Range Rover Sport,2021,50000,Hybride rechargeable essence,Automatique,19.0,Intégrale,198000
+Mercedes Benz,Gla,2021,90000,Hybride rechargeable essence,Automatique,8.0,Traction,118000
+Land Rover,Discovery Sport,2021,61000,Diesel,Automatique,9.0,Intégrale,165000
+Seat,Arona,2023,35000,Essence,Automatique,6.0,Traction,76000
+Porsche,Cayenne,2013,178000,Essence,Automatique,8.0,Intégrale,95000
+Kia,Seltos,2025,19000,Essence,Automatique,8.0,Traction,106000
+Dacia,Sandero Stepway,2018,152000,Essence,Manuelle,5.0,Traction,45000
+Skoda,Fabia,2022,100000,Essence,Manuelle,4.0,Traction,41500
+Great Wall,Jolion,2021,25066,Essence,Automatique,9.0,Traction,71000
+Skoda,Superb,2022,92000,Essence,Automatique,8.0,Traction,70000
+Citroen,C Elysee,2014,139000,Essence,Manuelle,5.0,Traction,23000
+Volkswagen,T Cross,2023,36000,Essence,Manuelle,6.0,Traction,63000
+Mazda,2 Sedan,2016,240000,Essence,Manuelle,6.0,Traction,28000
+Bmw,X1,2015,158000,Essence,Manuelle,9.0,Propulsion,58000
+Volkswagen,Amarok,2017,150000,Diesel,Automatique,7.0,Intégrale,106000
+Peugeot,2008,2017,191000,Essence,Automatique,5.0,Traction,31000
+Isuzu,D Max Dc,2013,119000,Diesel,Automatique,8.0,Intégrale,105000
+Bmw,Serie 1 5P,2016,150000,Essence,Automatique,7.0,Propulsion,55000
+Kia,Sportage,2010,275000,Diesel,Automatique,10.0,Intégrale,41000
+Volkswagen,Passat,2020,171000,Essence,Manuelle,8.0,Traction,57900
+Renault,Clio,2025,7000,Essence,Manuelle,6.0,Traction,63900
+Chery,Tiggo 2,2020,80000,Essence,Manuelle,6.0,Traction,41000
+Great Wall,M4,2020,103000,Essence,Manuelle,6.0,Traction,40300
+Volkswagen,Amarok,2015,120000,Diesel,Manuelle,7.0,Propulsion,69500
+Bmw,Serie 3,2010,182000,Essence,Automatique,7.0,Propulsion,39500
+Mercedes Benz,Classe E,2016,161000,Diesel,Automatique,10.0,Traction,105000
+Mercedes Benz,Classe C,2016,222000,Essence,Automatique,8.0,Traction,70000
+Hyundai,Tucson,2023,195000,Essence,Automatique,10.0,Traction,90000
+Fiat,Panda,2018,125000,Essence,Manuelle,5.0,Intégrale,32000
+Kia,Sportage,2022,68000,Essence,Automatique,10.0,Traction,105000
+Mazda,3,2014,196000,Essence,Manuelle,6.0,Traction,39000
+Mitsubishi,L200 Sportero,2022,62000,Diesel,Automatique,8.0,Intégrale,135000
+Opel,Mokka,2022,68000,Essence,Automatique,7.0,Traction,69000
+Bmw,Serie 4 Gran Coupe,2015,183000,Essence,Automatique,10.0,Propulsion,71000
+Mercedes Benz,Cls,2005,165000,Essence,Automatique,19.0,Propulsion,68000
+Chery,Qq,2021,82700,Essence,Manuelle,4.0,Traction,24500
+Land Rover,Range Rover Evoque,2021,60000,Hybride rechargeable essence,Automatique,11.0,Intégrale,138000
+Bmw,X2,2022,98000,Essence,Automatique,8.0,Traction,112000
+Mercedes Benz,Cla,2019,110000,Essence,Automatique,8.0,Traction,112000
+Fiat,500,2023,22000,Hybride léger essence,Manuelle,4.0,Traction,48000
+Mercedes Benz,Cla,2025,22000,Hybride rechargeable essence,Automatique,9.0,Traction,146000
+Porsche,Panamera,2010,78000,Essence,Automatique,21.0,Traction,129000
+Jaguar,Xf,2022,110000,Hybride léger diesel,Automatique,10.0,Traction,125000
+Mercedes Benz,Classe C,2019,157000,Essence,Automatique,8.0,Propulsion,122000
+Porsche,Cayenne,2012,195000,Essence,Automatique,21.0,Propulsion,98000
+Land Rover,Range Rover Evoque,2017,165000,Diesel,Automatique,10.0,Intégrale,87000
+Mercedes Benz,Classe S,2010,165000,Essence,Automatique,18.0,Traction,94000
+Bmw,X3,2022,93000,Hybride rechargeable essence,Automatique,10.0,Intégrale,154000
+Mercedes Benz,Classe C,2023,50000,Hybride rechargeable essence,Automatique,11.0,Intégrale,165000
+Kia,Cerato,2014,207000,Essence,Manuelle,7.0,Traction,36000
+Audi,Q3 Sportback,2021,87000,Hybride rechargeable essence,Automatique,8.0,Intégrale,125000
+Hyundai,Tucson,2023,31582,Essence,Automatique,10.0,Propulsion,110000
+Volkswagen,Golf 8,2022,110000,Hybride rechargeable essence,Automatique,8.0,Traction,75000
+Seat,Ibiza,2023,187000,Essence,Manuelle,6.0,Traction,49500
+Volkswagen,T Roc,2025,8500,Essence,Manuelle,6.0,Traction,98000
+Bmw,Serie 3,2024,37500,Hybride rechargeable essence,Automatique,9.0,Intégrale,139000
+Volkswagen,Golf 8,2021,67000,Hybride rechargeable essence,Automatique,8.0,Traction,90500
+Land Rover,Range Rover Sport,2014,230000,Diesel,Automatique,19.0,Intégrale,118000
+Audi,Q3 Sportback,2026,12000,Essence,Automatique,8.0,Intégrale,210000
+Renault,Clio,2021,130000,Essence,Manuelle,5.0,Traction,39500
+Volkswagen,Taigo,2023,81000,Essence,Automatique,8.0,Propulsion,99000
+Volkswagen,Tiguan,2022,88000,Hybride rechargeable essence,Automatique,8.0,Traction,118000
+Great Wall,Jolion,2023,61000,Essence,Automatique,9.0,Traction,75000
+Dacia,Sandero,2023,114000,Essence,Manuelle,5.0,Traction,53000
+Peugeot,3008,2023,61000,Hybride rechargeable essence,Automatique,10.0,Propulsion,79900
+Renault,Megane,2020,220000,Essence,Automatique,7.0,Traction,45000
+Mercedes Benz,Gla,2021,140000,Essence,Automatique,7.0,Traction,125000
+Audi,A3 Sportback,2024,64000,Hybride rechargeable essence,Automatique,8.0,Intégrale,122000
+Audi,A5 Berline,2026,0,Hybride rechargeable essence,Automatique,12.0,Intégrale,185000
+Mercedes Benz,Classe A,2018,67000,Essence,Automatique,7.0,Propulsion,95000
+Cupra,Formentor,2022,92000,Hybride rechargeable essence,Automatique,8.0,Traction,105000
+Audi,A6,2019,165000,Diesel,Automatique,12.0,Propulsion,128000
+Dfsk,Glory 500,2025,8000,Essence,Manuelle,7.0,Traction,63000
+Opel,Mokka,2022,77000,Essence,Automatique,7.0,Traction,74000
+Jeep,Renegade,2021,130000,Essence,Manuelle,8.0,Traction,54000
+Mg,Rx5,2025,46000,Essence,Automatique,10.0,Traction,105000
+Dacia,Sandero,2024,82000,Essence,Manuelle,5.0,Traction,42000
+Mercedes Benz,Eqe Berline,2023,35000,Electrique,Automatique,8.0,Propulsion,185000
+Smart,Forfour,2021,12000,Electrique,Automatique,4.0,Propulsion,45000
+Land Rover,Discovery Sport,2022,125000,Hybride rechargeable essence,Automatique,11.0,Intégrale,125000
+Bmw,X3,2021,120000,Hybride rechargeable essence,Automatique,10.0,Intégrale,165000
+Volkswagen,T Roc,2023,80000,Essence,Automatique,8.0,Intégrale,130000
+Great Wall,H6,2022,90000,Essence,Automatique,8.0,Traction,93000
+Porsche,Cayenne,2014,270000,Essence,Automatique,21.0,Intégrale,135000
+Volkswagen,Tiguan,2021,97000,Hybride rechargeable essence,Automatique,8.0,Traction,119000
+Renault,Clio,2021,85000,Hybride essence,Automatique,5.0,Propulsion,58000
+Porsche,Macan,2015,195000,Diesel,Automatique,16.0,Intégrale,135000
+Mercedes Benz,Classe C,2023,50000,Hybride léger essence,Automatique,12.0,Traction,165000
+Mercedes Benz,Gla,2019,50000,Essence,Automatique,7.0,Traction,95000
+Suzuki,Ciaz,2020,119000,Essence,Automatique,6.0,Traction,45000
+Volkswagen,Tiguan,2022,97000,Hybride rechargeable essence,Automatique,8.0,Traction,105000
+Mercedes Benz,Cla,2022,105000,Hybride rechargeable essence,Automatique,8.0,Traction,119000
+Bmw,X6,2010,260000,Diesel,Automatique,15.0,Intégrale,69000
+Mercedes Benz,220,1974,90000,Diesel,Manuelle,8.0,Traction,75000
+Land Rover,Range Rover Evoque,2012,312000,Diesel,Automatique,9.0,Intégrale,58000
+Ssangyong,Xlv,2017,180000,Essence,Automatique,8.0,Intégrale,35800
+Suzuki,Celerio,2023,50000,Essence,Manuelle,4.0,Intégrale,33500
+Mercedes Benz,Cla,2025,22583,Hybride rechargeable essence,Automatique,9.0,Traction,170000
+Kia,Picanto,2024,72000,Essence,Automatique,4.0,Traction,46500
+Seat,Ibiza,2023,97000,Essence,Manuelle,6.0,Traction,49000
+Jeep,Renegade,2020,100000,Essence,Manuelle,8.0,Traction,65000
+Peugeot,508,2014,153000,Essence,Automatique,7.0,Traction,38000
+Audi,A5 Sportback,2018,159000,Essence,Automatique,8.0,Traction,79500
+Peugeot,Partner,2020,280000,Diesel,Manuelle,5.0,Traction,35500
+Hyundai,I10,2024,89000,Essence,Manuelle,5.0,Traction,45500
+Peugeot,208,2021,158000,Diesel,Manuelle,5.0,Traction,44800
+Seat,Ateca,2023,120000,Essence,Automatique,8.0,Traction,75000
+Kia,Rio 5P,2023,155000,Essence,Manuelle,5.0,Traction,44500
+Kia,Rio 5P,2023,130000,Essence,Manuelle,5.0,Traction,46000
+Peugeot,307,2007,215000,Essence,Manuelle,6.0,Traction,23500
+Hyundai,I20,2023,110000,Essence,Automatique,5.0,Traction,56000
+Mahindra,Kuv 100,2021,70000,Essence,Manuelle,5.0,Traction,28500
+Hyundai,Accent,2022,162000,Essence,Automatique,6.0,Traction,49500
+Smart,Forfour,2016,89000,Essence,Manuelle,4.0,Traction,26500
+Peugeot,208,2016,120000,Essence,Manuelle,5.0,Traction,31500
+Kia,Picanto,2024,90000,Essence,Automatique,4.0,Traction,43800
+Audi,Q2,2019,111000,Essence,Automatique,6.0,Traction,76500
+Toyota,Corolla 5P,2021,138000,Essence,Automatique,6.0,Traction,61500
+Audi,A6 Allroad,2007,367000,Diesel,Automatique,11.0,Traction,36000
+Hyundai,Grand I10,2021,97000,Essence,Manuelle,4.0,Traction,38500
+Land Rover,Range Rover Evoque,2019,121000,Diesel,Automatique,11.0,Intégrale,142000
+Peugeot,Landtrek Double Cabine,2024,53000,Diesel,Manuelle,6.0,Intégrale,83000
+Peugeot,3008,2019,149000,Essence,Automatique,7.0,Traction,59000
+Kia,Stonic,2023,122000,Essence,Manuelle,5.0,Traction,60000
+Audi,Q2,2017,140000,Essence,Automatique,6.0,Traction,68000
+Ford,Ranger,2023,61000,Diesel,Automatique,7.0,Intégrale,135000
+Volkswagen,Golf 6,2010,291000,Essence,Manuelle,7.0,Traction,38000
+Mazda,Cx 9,2012,304000,Essence,Automatique,20.0,Intégrale,33000
+Mercedes Benz,Classe A Berline,2021,55000,Hybride rechargeable essence,Automatique,6.0,Traction,115000
+Mercedes Benz,Cla,2023,140000,Hybride rechargeable essence,Automatique,8.0,Traction,105000
+Hyundai,Tucson,2022,99000,Hybride essence,Automatique,10.0,Traction,102000
+Mercedes Benz,Cla,2025,12000,Hybride rechargeable essence,Automatique,9.0,Traction,162000
+Bmw,Serie 3,2013,151000,Essence,Automatique,7.0,Propulsion,49500
+Peugeot,2008,2022,94000,Diesel,Manuelle,6.0,Traction,59000
+Peugeot,2008,2019,53000,Essence,Manuelle,5.0,Traction,47500
+Audi,Q2,2020,92000,Essence,Automatique,6.0,Traction,76000
+Peugeot,508,2011,320000,Diesel,Manuelle,6.0,Traction,36000
+Mini,3 Portes,2016,113000,Essence,Manuelle,5.0,Traction,46800
+Fiat,500,2019,108000,Essence,Manuelle,4.0,Traction,38800
+Volkswagen,Golf 6,2010,256000,Essence,Manuelle,5.0,Traction,37500
+Mitsubishi,Attrage,2024,85000,Essence,Manuelle,4.0,Traction,41000
+Mercedes Benz,Classe E,2017,246000,Essence,Automatique,9.0,Traction,85000
+Ford,Ranger,2023,25000,Diesel,Automatique,7.0,Intégrale,150000
+Chery,Tiggo 2,2019,89000,Essence,Manuelle,6.0,Traction,42500
+Mercedes Benz,Cla,2024,26000,Essence,Automatique,9.0,Traction,165000
+Land Rover,Range Rover Sport,2014,192000,Diesel,Automatique,19.0,Traction,120000
+Chery,Tiggo 3X,2021,35000,Essence,Automatique,6.0,Traction,56000
+Bmw,X3,2018,171000,Diesel,Automatique,16.0,Intégrale,105000
+Alfa Romeo,Giulietta,2011,202000,Essence,Manuelle,7.0,Traction,29800
+Fiat,500,2018,78000,Essence,Manuelle,4.0,Traction,37000
+Kia,Sportage,2019,128000,Essence,Automatique,8.0,Traction,77000
+Land Rover,Range Rover Velar,2019,51000,Essence,Automatique,16.0,Intégrale,190000
+Nissan,Qashqai,2015,197000,Essence,Manuelle,6.0,Traction,45500
+Kia,Sportage,2023,91000,Essence,Automatique,10.0,Traction,109000
+Land Rover,Range Rover Evoque,2021,32000,Hybride rechargeable essence,Automatique,11.0,Intégrale,158000
+Ford,Ranger Raptor,2022,100000,Diesel,Automatique,7.0,Intégrale,180000
+Honda,Cr V,2014,143000,Diesel,Manuelle,6.0,Traction,54000
+Jeep,Renegade,2018,102000,Essence,Automatique,8.0,Traction,54000
+Land Rover,Range Rover Sport,2019,103000,Hybride rechargeable essence,Automatique,17.0,Intégrale,190000
+Land Rover,Range Rover Sport,2015,196000,Essence,Automatique,43.0,Intégrale,150000
+Audi,E Tron,2020,72000,Electrique,Automatique,12.0,Intégrale,135000
+Kia,Rio 5P,2021,68000,Essence,Manuelle,5.0,Traction,52000
+Cupra,Leon,2024,30608,Hybride rechargeable essence,Automatique,8.0,Traction,100000
+Renault,Clio,2018,156000,Essence,Manuelle,4.0,Traction,37000
+Great Wall,Jolion,2024,57878,Essence,Automatique,9.0,Traction,78000
+Mercedes Benz,Cla,2023,75458,Hybride rechargeable essence,Automatique,9.0,Propulsion,145000
+Bmw,Serie 3,2023,59000,Essence,Automatique,10.0,Propulsion,137000
+Mercedes Benz,Cla,2013,26000,Hybride rechargeable essence,Automatique,9.0,Traction,155000
+Nissan,Juke,2014,198523,Diesel,Manuelle,5.0,Traction,46000
+Mercedes Benz,Classe E,2025,11918,Hybride rechargeable essence,Automatique,11.0,Traction,229000
+Mercedes Benz,Glc Coupe,2026,5668,Hybride rechargeable essence,Automatique,11.0,Intégrale,275000
+Mercedes Benz,Glc Coupe,2026,8245,Hybride rechargeable essence,Automatique,11.0,Intégrale,275000
+Mercedes Benz,Gla,2022,46521,Hybride rechargeable essence,Automatique,8.0,Traction,136000
+Hyundai,Tucson,2025,27842,Hybride rechargeable essence,Automatique,8.0,Intégrale,144000
+Mercedes Benz,Classe E,2025,10000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,235000
+Byd,Seal,2025,22500,Hybride rechargeable essence,Automatique,9.0,Traction,125000
+Mercedes Benz,Gle Coupe,2026,5000,Hybride rechargeable essence,Automatique,34.0,Intégrale,470000
+Mercedes Benz,Gle,2026,3500,Hybride rechargeable essence,Automatique,15.0,Intégrale,395000
+Porsche,Macan,2025,24150,Electrique,Automatique,9.0,Propulsion,285000
+Chevrolet,Captiva,2022,40430,Essence,Automatique,9.0,Traction,78000
+Mazda,3,2014,166032,Essence,Automatique,6.0,Traction,43000
+Bmw,Serie 3,2013,168039,Essence,Automatique,7.0,Propulsion,46000
+Hyundai,I10,2024,72937,Essence,Manuelle,4.0,Traction,46000
+Mercedes Benz,Glc,2023,45238,Hybride rechargeable essence,Automatique,11.0,Intégrale,199000
+Mercedes Benz,Glc,2026,15820,Hybride rechargeable essence,Automatique,11.0,Intégrale,240000
+Mercedes Benz,Gle Coupe,2025,17447,Hybride rechargeable essence,Automatique,15.0,Intégrale,328000
+Land Rover,Discovery Sport,2018,141425,Diesel,Automatique,15.0,Intégrale,102000
+Volkswagen,Golf 8,2022,113399,Hybride rechargeable essence,Automatique,8.0,Traction,92000
+Volkswagen,Tiguan,2023,62965,Hybride rechargeable essence,Automatique,8.0,Propulsion,120000
+Mercedes Benz,Classe C,2023,52600,Hybride rechargeable essence,Automatique,11.0,Intégrale,176000
+Mercedes Benz,Glc Coupe,2021,79790,Hybride rechargeable essence,Automatique,12.0,Intégrale,167000
+Volkswagen,Golf 8,2022,103600,Hybride rechargeable essence,Automatique,8.0,Traction,93000
+Chevrolet,Captiva,2022,87452,Essence,Automatique,9.0,Traction,63000
+Mercedes Benz,Classe A,2019,178747,Essence,Automatique,7.0,Traction,73000
+Toyota,Rav 4,2026,11960,Hybride essence,Automatique,10.0,Intégrale,182000
+Mercedes Benz,Cle Coupe,2025,18650,Hybride rechargeable essence,Automatique,11.0,Propulsion,208000
+Toyota,Rav 4,2026,0,Hybride essence,Automatique,11.0,Intégrale,225000
+Ssangyong,Rexton,2015,277580,Diesel,Automatique,10.0,Intégrale,55000
+Hyundai,Tucson,2020,157230,Hybride léger diesel,Automatique,7.0,Traction,72000
+Audi,A6,2015,184529,Essence,Automatique,10.0,Traction,65000
+Mercedes Benz,Gla,2025,11565,Hybride rechargeable essence,Automatique,9.0,Traction,172000
+Toyota,C Hr,2025,59070,Hybride rechargeable essence,Automatique,8.0,Traction,128000
+Kia,Sportage,2024,65119,Hybride léger diesel,Automatique,7.0,Traction,125000
+Mercedes Benz,Classe A,2023,36854,Hybride rechargeable essence,Automatique,9.0,Traction,130000
+Mercedes Benz,Cla,2021,38509,Hybride rechargeable essence,Automatique,8.0,Traction,128000
+Bmw,Serie 3,2023,17403,Hybride rechargeable essence,Automatique,9.0,Traction,146000
+Peugeot,208,2021,171000,Diesel,Manuelle,5.0,Traction,51000
+Mercedes Benz,Cla,2024,14086,Hybride rechargeable essence,Automatique,9.0,Traction,150000
+Mercedes Benz,Eqa,2021,40693,Electrique,Automatique,6.0,Traction,120000
+Mercedes Benz,Classe C,2022,97782,Hybride léger essence,Automatique,9.0,Propulsion,146000
+Mercedes Benz,Classe A,2013,168664,Essence,Automatique,6.0,Traction,63000
+Land Rover,Defender,2025,26500,Hybride rechargeable essence,Automatique,15.0,Intégrale,360000
+Mercedes Benz,Glc,2026,9000,Electrique,Automatique,6.0,Traction,320000
+Mercedes Benz,Glb,2026,8000,Electrique,Automatique,6.0,Traction,245000
+Volkswagen,Golf 8,2021,139502,Hybride rechargeable essence,Automatique,8.0,Traction,87000
+Land Rover,Range Rover Sport,2025,16700,Hybride rechargeable essence,Automatique,28.0,Intégrale,400000
+Audi,Q3 Sportback,2026,0,Hybride rechargeable essence,Automatique,9.0,Traction,238000
+Land Rover,Range Rover Evoque,2021,30235,Hybride rechargeable essence,Automatique,11.0,Intégrale,175000
+Volkswagen,Multivan,2022,60762,Essence,Automatique,11.0,Traction,290000
+Mercedes Benz,Classe E,2025,12500,Hybride rechargeable essence,Automatique,11.0,Propulsion,235000
+Mercedes Benz,Cle Coupe,2024,20000,Hybride rechargeable essence,Automatique,12.0,Propulsion,225000
+Mercedes Benz,Cla,2025,3588,Hybride rechargeable essence,Automatique,8.0,Traction,230000
+Hyundai,Palisade,2021,35774,Diesel,Automatique,12.0,Intégrale,250000
+Porsche,Macan,2017,56300,Essence,Automatique,15.0,Intégrale,185000
+Audi,Q3 Sportback,2020,116520,Hybride léger essence,Automatique,8.0,Traction,120000
+Toyota,Land Cruiser,2007,216544,Diesel,Automatique,17.0,Traction,129000
+Mercedes Benz,Gla,2024,10730,Hybride rechargeable essence,Automatique,8.0,Traction,165000
+Bmw,X3,2006,186000,Diesel,Automatique,13.0,Intégrale,49990
+Renault,Clio,2017,160000,Essence,Manuelle,5.0,Traction,40000
+Suzuki,Swift,2023,71000,Essence,Automatique,5.0,Traction,39500
+Volkswagen,Polo,2019,109000,Essence,Manuelle,4.0,Traction,39800
+Suzuki,Dzire,2023,86000,Essence,Manuelle,5.0,Traction,38500
+Volkswagen,Golf 7,2020,98000,Essence,Automatique,20.0,Intégrale,138000
+Volkswagen,Golf 8,2022,189000,Hybride rechargeable essence,Automatique,8.0,Traction,88000
+Volkswagen,Golf 8,2025,38000,Hybride rechargeable essence,Automatique,9.0,Traction,138000
+Mercedes Benz,Classe C,2022,98000,Hybride rechargeable essence,Automatique,11.0,Propulsion,148000
+Mercedes Benz,Glc Coupe,2023,38000,Hybride rechargeable essence,Automatique,11.0,Intégrale,268000
+Mercedes Benz,Gle Coupe,2025,30000,Hybride rechargeable essence,Automatique,34.0,Intégrale,425000
+Land Rover,Range Rover Sport,2014,120000,Essence,Automatique,24.0,Intégrale,120000
+Mercedes Benz,Gle,2022,117000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,185000
+Mercedes Benz,Glc Coupe,2026,19000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,265000
+Mercedes Benz,Gle Coupe,2022,65000,Hybride rechargeable essence,Automatique,12.0,Intégrale,245000
+Volkswagen,Tayron,2026,17000,Hybride rechargeable essence,Automatique,9.0,Traction,169000
+Mercedes Benz,Classe E,2024,5700,Hybride rechargeable diesel,Automatique,11.0,Intégrale,248000
+Peugeot,2008,2019,95000,Essence,Manuelle,4.0,Traction,37800
+Volkswagen,Virtus,2023,94000,Essence,Automatique,7.0,Traction,56000
+Bmw,Serie 4 Gran Coupe,2015,185000,Essence,Automatique,10.0,Propulsion,69900
+Toyota,Yaris,2017,28000,Essence,Manuelle,4.0,Traction,41000
+Audi,A4,2013,234000,Essence,Automatique,7.0,Traction,34500
+Hyundai,Grand I10,2018,194000,Essence,Automatique,5.0,Traction,36000
+Seat,Leon,2023,134000,Essence,Automatique,8.0,Traction,79900
+Ford,Ecosport,2019,114000,Essence,Automatique,7.0,Traction,46500
+Great Wall,M4,2024,105000,Essence,Manuelle,6.0,Traction,42000
+Volkswagen,Virtus,2024,113000,Essence,Manuelle,6.0,Traction,49900
+Toyota,Agya,2023,99000,Essence,Manuelle,5.0,Traction,35500
+Kia,Picanto,2024,90000,Essence,Manuelle,5.0,Traction,44000
+Peugeot,3008,2022,71000,Hybride rechargeable essence,Automatique,10.0,Traction,92000
+Peugeot,508,2016,98000,Essence,Automatique,9.0,Traction,42000
+Fiat,500,2019,67000,Essence,Manuelle,4.0,Traction,54900
+Suzuki,Swift,2023,119000,Essence,Automatique,5.0,Traction,42000
+Jeep,Renegade,2017,160000,Essence,Automatique,8.0,Traction,59000
+Mercedes Benz,Classe E,2013,288000,Diesel,Automatique,8.0,Propulsion,63000
+Renault,Clio,2024,88000,Essence,Manuelle,6.0,Traction,52000
+Volkswagen,Golf 8,2021,96000,Hybride rechargeable essence,Automatique,8.0,Traction,79900
+Kia,Stonic,2024,33000,Hybride léger essence,Manuelle,6.0,Traction,70000
+Jeep,Wrangler Unlimited,2022,41000,Hybride rechargeable essence,Automatique,17.0,Intégrale,190000
+Kia,Ev9,2024,31000,Electrique,Automatique,10.0,Intégrale,190000
+Renault,Fluence,2014,147000,Diesel,Manuelle,6.0,Traction,39500
+Nissan,Leaf,2022,79000,Electrique,Automatique,6.0,Traction,58000
+Peugeot,208,2025,30000,Essence,Manuelle,4.0,Traction,50000
+Peugeot,3008,2021,164000,Essence,Automatique,7.0,Traction,65000
+Volkswagen,Virtus,2023,106000,Essence,Manuelle,6.0,Traction,51000
+Kia,Rio 5P,2023,92000,Essence,Manuelle,5.0,Traction,48000
+Kia,Picanto,2024,90000,Essence,Automatique,4.0,Traction,45500
+Ford,Fiesta,2011,316000,Essence,Manuelle,5.0,Traction,24900
+Citroen,C3,2024,81000,Essence,Manuelle,4.0,Traction,35500
+Geely,Gx3,2021,58000,Essence,Manuelle,6.0,Traction,44900
+Jeep,Compass,2023,67000,Essence,Automatique,8.0,Traction,99000
+Toyota,Rav 4,2024,14000,Hybride essence,Automatique,9.0,Traction,165000
+Renault,Clio,2022,175000,Essence,Manuelle,5.0,Traction,36500
+Audi,Q5,2010,300000,Diesel,Automatique,10.0,Intégrale,54000
+Toyota,Prado,2009,265000,Diesel,Automatique,11.0,Intégrale,97000
+Bmw,Serie 5,2016,287000,Essence,Automatique,9.0,Propulsion,62000
+Mahindra,Kuv 100,2024,41000,Essence,Manuelle,5.0,Traction,36000
+Porsche,Cayenne,2012,236000,Essence,Automatique,19.0,Intégrale,109500
+Kia,Sportage,2018,166000,Essence,Automatique,8.0,Traction,64000
+Mercedes Benz,Ml,2011,280000,Essence,Automatique,19.0,Intégrale,59500
+Toyota,Land Cruiser,2013,266000,Essence,Automatique,20.0,Intégrale,190000
+Kia,Picanto,2024,86000,Essence,Manuelle,5.0,Traction,44000
+Mg,Ehs,2022,60000,Hybride rechargeable essence,Automatique,8.0,Traction,82000
+Nissan,Juke,2024,27000,Essence,Automatique,6.0,Traction,78000
+Audi,A1,2016,201000,Essence,Manuelle,6.0,Traction,43500
+Opel,Astra,2003,310000,Diesel,Manuelle,5.0,Traction,17900
+Mercedes Benz,Classe E,2010,320000,Diesel,Automatique,10.0,Propulsion,49000
+Mahindra,Kuv 100,2023,93000,Essence,Manuelle,5.0,Traction,35000
+Ford,Transit,2024,21000,Diesel,Manuelle,7.0,Traction,78000
+Mercedes Benz,Classe E,2011,219000,Diesel,Automatique,9.0,Propulsion,49000
+Renault,Megane,2022,167000,Diesel,Manuelle,6.0,Traction,63000
+Bmw,Serie 5,2014,45000,Diesel,Manuelle,10.0,Propulsion,82000
+Mercedes Benz,Cla,2020,77000,Essence,Automatique,7.0,Traction,99000
+Audi,A5 Sportback,2020,121000,Essence,Automatique,8.0,Traction,99000
+Seat,Arona,2024,96000,Essence,Automatique,6.0,Traction,79000
+Volkswagen,Passat,2019,263000,Diesel,Automatique,5.0,Traction,68000
+Chery,Tiggo 7,2025,16000,Essence,Automatique,9.0,Traction,112000
+Audi,Q5,2021,152000,Hybride rechargeable essence,Automatique,16.0,Intégrale,125000
+Land Rover,Range Rover Sport,2014,140000,Diesel,Automatique,19.0,Intégrale,118000
+Volkswagen,Passat,2006,447000,Diesel,Manuelle,6.0,Traction,33500
+Mercedes Benz,Glc,2021,110000,Hybride rechargeable essence,Automatique,12.0,Intégrale,155000
+Volvo,S80,2010,205000,Essence,Manuelle,9.0,Traction,29500
+Peugeot,508,2017,197000,Diesel,Automatique,6.0,Traction,49500
+Chevrolet,Sonic 4P,2021,154000,Essence,Automatique,6.0,Traction,35900
+Land Rover,Range Rover Evoque,2018,257000,Diesel,Automatique,10.0,Intégrale,78000
+Volkswagen,Golf 7,2020,171000,Essence,Automatique,6.0,Traction,65000
+Volkswagen,Passat Cc,2012,301000,Diesel,Manuelle,8.0,Traction,37900
+Bmw,X3,2020,124000,Diesel,Automatique,7.0,Propulsion,136500
+Kia,Rio 5P,2018,254000,Essence,Manuelle,5.0,Traction,39900
+Nissan,Altima,2015,150000,Essence,Automatique,11.0,Traction,34000
+Mercedes Benz,Eqs Berline,2022,53000,Electrique,Automatique,8.0,Propulsion,250000
+Volkswagen,Golf 6,2011,246000,Diesel,Manuelle,5.0,Traction,37500
+Nissan,Juke,2022,90000,Essence,Automatique,6.0,Traction,65000
+Jeep,Renegade,2018,239000,Essence,Manuelle,6.0,Traction,46000
+Nissan,Qashqai,2015,190000,Essence,Automatique,6.0,Traction,46500
+Hyundai,I20,2022,175000,Essence,Manuelle,5.0,Traction,45500
+Bmw,Serie 5,2015,231000,Diesel,Automatique,10.0,Propulsion,69500
+Renault,Kangoo,2021,157000,Diesel,Manuelle,5.0,Traction,65000
+Volkswagen,Polo,2024,117000,Essence,Manuelle,5.0,Traction,65000
+Volkswagen,Tiguan,2012,217000,Essence,Manuelle,11.0,Traction,39900
+Kia,Sportage,2021,86000,Hybride léger diesel,Automatique,7.0,Traction,78000
+Mitsubishi,Attrage,2022,112000,Essence,Manuelle,4.0,Traction,35500
+Mercedes Benz,Classe S,2009,214000,Hybride essence,Automatique,18.0,Propulsion,87500
+Volkswagen,Tiguan,2014,30000,Essence,Automatique,12.0,Intégrale,69000
+Mercedes Benz,Glc,2023,34000,Hybride rechargeable essence,Automatique,11.0,Intégrale,249000
+Chevrolet,Camaro,2020,91000,Essence,Automatique,17.0,Propulsion,170000
+Toyota,Rav 4,2023,49000,Hybride essence,Automatique,9.0,Traction,129900
+Mercedes Benz,Classe A,2013,204000,Diesel,Automatique,7.0,Traction,54900
+Honda,Cr V,2023,50000,Hybride essence,Automatique,7.0,Traction,130000
+Mg,5,2020,133000,Essence,Automatique,7.0,Traction,47000
+Kia,Rio,2018,119000,Essence,Manuelle,5.0,Traction,39900
+Mercedes Benz,Classe C,2012,347000,Diesel,Automatique,9.0,Propulsion,48000
+Volkswagen,Golf 8,2022,143000,Essence,Manuelle,6.0,Traction,70000
+Bmw,Serie 3,2013,149000,Essence,Automatique,7.0,Propulsion,49500
+Mercedes Benz,Classe E,2021,68000,Hybride rechargeable essence,Automatique,12.0,Intégrale,170000
+Dacia,Dokker Van,2020,199000,Diesel,Manuelle,6.0,Traction,32000
+Mercedes Benz,Glc Coupe,2022,102000,Hybride rechargeable diesel,Automatique,11.0,Intégrale,170000
+Volkswagen,Golf 7,2017,202000,Essence,Manuelle,6.0,Traction,56000
+Bmw,Serie 5,2022,105000,Hybride léger diesel,Automatique,10.0,Propulsion,169500
+Ssangyong,Stavic,2017,352000,Diesel,Manuelle,10.0,Traction,57000
+Alfa Romeo,Giulietta,2021,99000,Essence,Manuelle,7.0,Traction,43000
+Great Wall,M4,2021,79000,Essence,Manuelle,6.0,Traction,37900
+Audi,Q5,2023,81000,Hybride léger essence,Automatique,16.0,Intégrale,155000
+Dongfeng,Shine,2026,3000,Essence,Manuelle,6.0,Traction,63000
+Volkswagen,Golf 8,2022,96000,Hybride rechargeable essence,Automatique,8.0,Traction,105000
+Hyundai,I30 Fastback,2023,23000,Essence,Automatique,7.0,Traction,79000
+Renault,Megane,2014,248000,Essence,Automatique,7.0,Traction,34000
+Mercedes Benz,Classe C Coupe,2012,257000,Essence,Automatique,9.0,Propulsion,53900
+Mercedes Benz,Classe C,2023,64000,Hybride léger essence,Automatique,9.0,Propulsion,160000
+Smart,Forfour,2016,89000,Essence,Manuelle,4.0,Propulsion,26500
+Audi,A5 Berline,2026,3000,Hybride rechargeable essence,Automatique,15.0,Intégrale,185000
+Kia,Sportage,2019,145000,Diesel,Automatique,7.0,Traction,83000
+Audi,A1,2011,238000,Essence,Manuelle,5.0,Traction,33500
+Volkswagen,Golf 8,2021,161000,Essence,Manuelle,7.0,Traction,75000
+Mercedes Benz,Classe C,2009,361000,Essence,Automatique,9.0,Propulsion,38000
+Kia,Rio 5P,2020,110000,Essence,Manuelle,5.0,Traction,50000
+Volkswagen,Passat Cc,2012,225000,Essence,Automatique,9.0,Traction,42500
+Fiat,500X,2020,119000,Essence,Manuelle,6.0,Traction,54900
+Bmw,Serie 1 5P,2013,217000,Essence,Automatique,7.0,Propulsion,45500
+Alfa Romeo,Giulietta,2011,233000,Diesel,Manuelle,5.0,Traction,32000
+Ford,Fusion,2021,80000,Essence,Automatique,9.0,Traction,58500
+Peugeot,2008,2017,130000,Essence,Manuelle,5.0,Traction,34500
+Mercedes Benz,Classe C,2008,452000,Diesel,Automatique,10.0,Propulsion,43000
+Mg,One,2024,45000,Essence,Automatique,10.0,Traction,109295
+Honda,Cr V,2023,84000,Hybride essence,Automatique,7.0,Traction,129000
+Ford,Focus,2011,309000,Essence,Manuelle,6.0,Traction,27000
+Volkswagen,Caddy Combi,2024,54000,Essence,Manuelle,6.0,Traction,89000
+Toyota,Land Cruiser 76,2021,40000,Diesel,Manuelle,11.0,Intégrale,200000
+Peugeot,208,2016,127000,Essence,Manuelle,5.0,Traction,29900
+Audi,Q3 Sportback,2021,113000,Essence,Automatique,9.0,Traction,109000
+Citroen,C3,2017,154000,Essence,Manuelle,4.0,Traction,31500
+Land Rover,Range Rover Evoque,2019,71000,Hybride léger diesel,Automatique,9.0,Intégrale,125000
+Mercedes Benz,Classe E,2020,55000,Hybride rechargeable essence,Automatique,12.0,Intégrale,177000
+Bmw,Serie 1 3P,2013,194000,Essence,Manuelle,7.0,Propulsion,39900
+Mercedes Benz,Glc Coupe,2017,128000,Diesel,Automatique,9.0,Intégrale,109500
+Mg,Hs,2021,154000,Essence,Automatique,10.0,Traction,61900
+Great Wall,Jolion,2024,9000,Essence,Automatique,9.0,Traction,92000
+Mercedes Benz,Cla,2017,111000,Essence,Automatique,12.0,Intégrale,69000
+Mahindra,Xuv 300,2023,51000,Essence,Manuelle,6.0,Traction,48900
+Audi,Q5,2009,144000,Essence,Automatique,13.0,Intégrale,49500
+Byd,Tang Ev,2024,27000,Electrique,Automatique,9.0,Intégrale,209500
+Volkswagen,Id.4,2025,0,Electrique,Automatique,5.0,Intégrale,125000
+Peugeot,308,2012,233000,Essence,Manuelle,6.0,Traction,27000
+Mercedes Benz,Classe C,2014,258000,Essence,Automatique,9.0,Propulsion,65000
+Mercedes Benz,Glb,2022,104000,Essence,Automatique,9.0,Traction,150000
+Ford,Fusion,2016,225000,Essence,Manuelle,9.0,Traction,36000
+Volkswagen,Golf 7,2020,155000,Essence,Automatique,6.0,Traction,79900
+Citroen,Jumper,2022,158000,Diesel,Manuelle,7.0,Traction,69900
+Bmw,X5,2010,211000,Essence,Automatique,19.0,Intégrale,75000
+Wallyscar,719,2023,67000,Essence,Manuelle,7.0,Traction,29000
+Mercedes Benz,Classe Gl,2016,94000,Diesel,Automatique,16.0,Intégrale,180000
+Audi,A3,2014,194000,Essence,Manuelle,5.0,Traction,48500
+Mercedes Benz,Gle Coupe,2017,87000,Essence,Automatique,23.0,Intégrale,260000
+Mercedes Benz,Classe C,2022,91000,Hybride léger essence,Automatique,9.0,Propulsion,188000
+Land Rover,Range Rover Evoque,2021,29000,Hybride léger essence,Automatique,7.0,Traction,205000
+Bmw,Serie 1 5P,2018,114000,Essence,Manuelle,7.0,Traction,79000
+Audi,Q5,2013,258000,Diesel,Automatique,10.0,Intégrale,72000
+Audi,E Tron Sportback,2020,32000,Electrique,Automatique,12.0,Intégrale,159000
+Audi,Q5,2008,370000,Diesel,Automatique,15.0,Intégrale,60000
+Mazda,Cx 5,2014,300000,Essence,Automatique,9.0,Intégrale,45000
+Peugeot,Boxer,2021,133000,Diesel,Manuelle,7.0,Traction,70000
+Audi,E Tron,2019,55000,Electrique,Automatique,12.0,Intégrale,140000
+Mercedes Benz,Classe C,2020,55000,Essence,Automatique,8.0,Propulsion,139000
+Jeep,Renegade,2020,105000,Essence,Manuelle,8.0,Traction,65000
+Mercedes Benz,Eqb,2023,9000,Electrique,Automatique,8.0,Traction,185000
+Volkswagen,Tiguan,2013,220000,Diesel,Automatique,9.0,Intégrale,64000
+Kia,Stonic,2021,56000,Hybride léger essence,Automatique,6.0,Traction,79000
+Toyota,Prado,2014,97000,Essence,Manuelle,11.0,Traction,178000
+Kia,Stonic,2021,91000,Hybride léger essence,Manuelle,6.0,Traction,69000
+Hyundai,Veloster,2017,158000,Essence,Automatique,8.0,Traction,42000
+Peugeot,Rifter,2020,195000,Diesel,Manuelle,5.0,Traction,82000

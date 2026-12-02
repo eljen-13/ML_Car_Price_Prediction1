@@ -9,8 +9,8 @@ from urllib.parse import urljoin, urlparse
 from datetime import date
 
 BASE_URL = "https://www.automobile.tn"
-START_URL = BASE_URL + "/fr/occasion/125"
-MAX_PAGES = 3
+START_URL = BASE_URL + "/fr/occasion/1"
+MAX_PAGES = 100
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0"
@@ -43,17 +43,11 @@ def get_soup(url):
 def discover_pages():
     soup = get_soup(START_URL)
     pages = [START_URL]
+    for i in range(2, MAX_PAGES + 1):
+        next_page_url = f"{BASE_URL}/fr/occasion/{i}"
+        pages.append(next_page_url)
 
-    for a in soup.find_all("a", href=True):
-        href = a["href"].split("?")[0].rstrip("/")
-
-        if re.fullmatch(r"/fr/occasion/\d+", href):
-            page_url = urljoin(BASE_URL, href)
-
-            if page_url not in pages:
-                pages.append(page_url)
-
-    return pages[:MAX_PAGES]
+    return pages
 
 
 def scrape_links(page_urls):
@@ -71,8 +65,6 @@ def scrape_links(page_urls):
 
                 if full_url not in all_links:
                     all_links.append(full_url)
-
-        time.sleep(1)
 
     return all_links
 
@@ -140,6 +132,8 @@ def main():
     cars = []
 
     for link in links:
+        if len(cars) >= 500:
+            break
         car = scrape_car(link)
 
         if car:
