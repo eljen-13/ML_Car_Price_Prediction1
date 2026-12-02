@@ -2,7 +2,7 @@
 
 ## État du journal
 
-Ce journal décrit le snapshot courant de 497 lignes et les résultats des artefacts actuels. Les métriques de l'ancien snapshot de 36 lignes et du modèle KNN ont été remplacées dans le rapport courant; le dépôt conserve leur historique Git. Le seuil A1 de 8 775 DT reste celui inscrit dans le code d'évaluation pour les résultats présents. Le seuil indicatif recalculé sur le snapshot actuel (11 700 DT) est signalé, mais n'est pas appliqué rétroactivement.
+Ce journal décrit le snapshot courant de 497 lignes et les artefacts produits depuis l'entraînement seul. Les 125 observations réservées n'ont pas été réévaluées. Le seuil A1 est maintenant configurable dans `evaluation_criteria.json`, calculé à partir de la médiane des 372 prix d'entraînement et toujours en attente d'approbation par l'équipe.
 
 ## Étape A0 : contrôle préliminaire du jeu de données actuel
 - **Date / commit :** 2026-12-02 / snapshot de travail courant
@@ -29,18 +29,18 @@ Ce journal décrit le snapshot courant de 497 lignes et les résultats des artef
 - **Pistes hors cours :** Aucune.
 - **Prochaine étape :** A1 — clarifier la portée du seuil historique et proposer un repère pour un prochain cycle.
 
-## Étape A1 : critères de succès et seuil historique
-- **Date / commit :** 2026-12-02 / critères hérités de l'ancien snapshot
+## Étape A1 : critère de succès provisoire
+- **Date / commit :** 2026-12-02 / critère paramétré dans `evaluation_criteria.json`
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Définir comment interpréter les métriques et distinguer un seuil métier validé d'un repère exploratoire.
-- **Actions :** Comparaison du seuil conservé dans `evaluation.py` avec la distribution actuelle; aucune réévaluation du jeu de test n'a été effectuée pendant cette mise à jour documentaire.
-- **Décisions et justification :** MAE comme erreur principale en DT; comparaison à Dummy et rapport de l'écart-type CV. Le test ne doit pas servir à choisir le seuil ou les hyperparamètres (Ch.2 et Ch.4).
-- **Paramètres :** Seuil présent dans le code : 8 775 DT, correspondant à 15 % de la médiane de l'ancien snapshot (58 500 DT). Sur le snapshot courant, 15 % de la médiane de 78 000 DT donne 11 700 DT.
-- **Résultats :** Aucun critère A1 n'est validé par l'équipe. Le résultat actuel utilise le seuil historique de 8 775 DT. Le seuil de 11 700 DT est un repère à confirmer avant le prochain cycle; les MAE CV (20 264,97 DT) et test (21 209,13 DT) dépassent les deux.
-- **Interprétation :** Le verdict « Améliorer d'abord » demeure sous l'un ou l'autre seuil, mais le seuil actuel doit être validé avant toute nouvelle évaluation. Le chiffre de 11 700 DT n'est pas appliqué rétroactivement.
-- **Risques / problèmes :** Déplacer un seuil après examen des résultats du test introduirait une décision post hoc. Le niveau d'erreur acceptable dépend de l'usage métier.
+- **Objectif :** Définir un critère d'acceptation explicite sans utiliser les cibles du holdout pour régler sa référence.
+- **Actions :** Suppression du seuil historique codé en dur de 8 775 DT; ajout de `evaluation_criteria.json` et d'un chargeur validé dans `evaluation_criteria.py`.
+- **Décisions et justification :** `MAX_RELATIVE_MAE = 0,15` et MAE comparée au seuil calculé sur une référence de prix. La médiane complète de 78 000 DT inclut des prix réservés au test; la médiane de l'entraînement seul est retenue pour respecter l'indépendance du holdout (Ch.2 et Ch.4).
+- **Paramètres :** `REFERENCE_MEDIAN_PRICE_DT = 75 500 DT`; `A1_MAE_THRESHOLD_DT = 0,15 × 75 500 = 11 325 DT`. Statut : provisoire, en attente d'approbation de l'équipe.
+- **Résultats :** La MAE CV enregistrée est 20 264,97 DT; la MAE du holdout historique est 21 209,13 DT. Les deux dépassent le seuil de 11 325 DT.
+- **Interprétation :** Le critère d'acceptation est **non respecté**. Le modèle reste démontrable comme prototype avec avertissements; cela ne signifie pas qu'il est prêt pour un usage commercial.
+- **Risques / problèmes :** Le seuil est une règle définie pour le projet, pas une norme universelle; son acceptation métier reste à confirmer.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A2 — documenter le protocole de validation courant.
+- **Prochaine étape :** Faire approuver le critère avant un nouveau holdout.
 
 ## Étape A2 : stratégie de validation
 - **Date / commit :** 2026-12-02 / snapshot de travail courant
@@ -87,6 +87,7 @@ Ce journal décrit le snapshot courant de 497 lignes et les résultats des artef
   | Random Forest | **20 264,97 ± 2 767,60** | **34 893,89 ± 5 529,67** | **0,76 ± 0,07** |
 
   Le Random Forest est retenu; sa MAE CV est inférieure à la baseline Dummy et aux autres candidats.
+- **Actions complémentaires :** La grille KNN ajoute k=19 et sauvegarde chaque score dans `data/grille_knn.csv`. Meilleur KNN : k=5, MAE 26 227,69 ± 4 533,27 DT; k=19 : MAE 27 301,10 ± 5 046,00 DT. Le nouvel essai ne modifie pas la sélection RF.
 - **Interprétation :** Le RF gagne sur la MAE CV dans ce snapshot; cela ne suffit pas à démontrer sa performance sur le marché futur.
 - **Risques / problèmes :** Les scores restent dépendants du découpage, des annonces collectées et du réglage testé.
 - **Pistes hors cours :** Aucune.
@@ -126,7 +127,7 @@ Ce journal décrit le snapshot courant de 497 lignes et les résultats des artef
 - **Décisions et justification :** Rapport MAE, RMSE, MSE et R² (Ch.4); comparaison au CV/LOO/OOB et au critère A1 (Ch.2).
 - **Paramètres :** Random Forest retenu; 372 entraînement, 125 test; protocole et graine inchangés.
 - **Résultats :** CV MAE 20 264,97 ± 2 767,60 DT, RMSE 34 893,89 ± 5 529,67 DT, R² 0,7617 ± 0,0682. LOO entraînement : MAE 19 737,45 DT, RMSE 34 545,57 DT, R² 0,7778. OOB RF : R² 0,7687. Test : MAE 21 209,13 DT, RMSE 41 788,75 DT, MSE 1 746 299 413,33 DT², R² 0,7427; MAE / prix moyen du test = 19,63 %.
-- **Interprétation :** CV, LOO, OOB et test ont des R² proches. La RMSE test supérieure à la RMSE CV et les erreurs extrêmes montrent que quelques annonces difficiles pénalisent davantage la RMSE. Le verdict enregistré est **Améliorer d'abord**.
+- **Interprétation :** CV, LOO, OOB et le résultat holdout historique ont des R² proches. La RMSE test supérieure à la RMSE CV et les erreurs extrêmes montrent que quelques annonces difficiles pénalisent davantage la RMSE. Le critère A1 actuel n'est pas atteint; le statut de démonstration prototype est distinct.
 - **Risques / problèmes :** Cinq plus grandes erreurs :
 
   | Marque / modèle | Année | Prix réel (DT) | Prix prédit (DT) | Erreur absolue (DT) |
@@ -138,8 +139,22 @@ Ce journal décrit le snapshot courant de 497 lignes et les résultats des artef
   | Audi Q3 Sportback | 2026 | 210 000 | 143 604,90 | 66 395,10 |
 
   Le prix BMW XM dépasse le maximum des cibles d'entraînement (470 000 DT); le Random Forest ne peut pas extrapoler au-delà de sa plage d'apprentissage.
+- **Risques / problèmes :** Le holdout de 125 lignes a déjà été utilisé dans l'évaluation antérieure. Il n'a pas été réévalué après l'ajout de k=19 ou du nouveau seuil.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** B2 — documenter le contrôle sur de nouvelles annonces hors du CSV d'entraînement.
+- **Prochaine étape :** B1 — reclasser les métriques existantes sans recalculer les prédictions.
+
+## Étape B1 : critère A1 et protection du holdout existant
+- **Date / commit :** 2026-12-02 / mise à jour de `evaluation.py`
+- **Phase CRISP-DM :** Evaluation
+- **Objectif :** Séparer acceptation du modèle et démonstration du prototype, sans rescorrer le même jeu test.
+- **Actions :** Ajout de `--classify-saved-baseline`, qui applique le critère aux métriques déjà enregistrées; le mode normal refuse une seconde évaluation si `data/resultats_modeles.csv` existe.
+- **Décisions et justification :** L'acceptation dépend du respect du seuil A1 en CV et sur le holdout; le statut de démonstration est indiqué séparément. La mise à jour n'a recalculé aucune prédiction du test (Ch.2).
+- **Paramètres :** Seuil A1 provisoire : 11 325 DT; référence training-only : 75 500 DT.
+- **Résultats :** `model_acceptance_status = critere_non_respecte`; `prototype_deployment_status = demonstrable_avec_avertissements`. Les nombres MAE/RMSE/R² sauvegardés n'ont pas été modifiés.
+- **Interprétation :** Le script conserve les métriques historiques tout en rendant explicite que le modèle échoue au critère de projet mais peut être présenté comme prototype.
+- **Risques / problèmes :** La médiane absolue des erreurs et le résumé des résidus ne sont pas disponibles pour le holdout historique; les calculer aurait nécessité de le rescorrer. Le code les produira pour un nouveau holdout autorisé.
+- **Pistes hors cours :** Aucune.
+- **Prochaine étape :** Utiliser un holdout neuf avant une prochaine évaluation complète.
 
 ## Étape B2 : contrôle sur annonces récentes
 - **Date / commit :** 2026-12-02 / rapport externe local
@@ -159,9 +174,9 @@ Ce journal décrit le snapshot courant de 497 lignes et les résultats des artef
 - **Phase CRISP-DM :** Deployment
 - **Objectif :** Fournir une fonction locale de prédiction avec validation d'entrée, avertissements et artefacts reproductibles.
 - **Actions :** `deploiement.py` charge le pipeline et la fiche modèle; `test_deploiement.py` vérifie le contrat et les cas d'usage.
-- **Décisions et justification :** Pipeline complet sérialisé; entrée validée; prédiction arrondie au 100 DT; erreur typique issue de la MAE CV; catégories non vues signalées (Ch.1).
-- **Paramètres :** Pipeline RF, 372 lignes d'entraînement, prix d'entraînement de 17 900 à 470 000 DT.
-- **Résultats :** Les cinq tests de déploiement passent : rechargement dans un processus neuf, erreur pour champ manquant, avertissement de marque inconnue, prédiction dans la plage d'entraînement et arrondi au 100 DT. Deux tests hors ligne du rapport d'annonces vérifient le fail-fast si les URLs d'entraînement manquent et la réutilisation des mockups lors d'une répétition. La fonction renvoie `prix_estime_dt`, `erreur_typique_dt`, `avertissements` et `modele`.
+- **Décisions et justification :** Pipeline complet sérialisé; validation des entrées; avertissements pour catégories inconnues et valeurs numériques hors plage; empreinte SHA-256, classe et hyperparamètres vérifiés au chargement; prix arrondi au 100 DT; la MAE CV est présentée comme erreur historique, non comme intervalle garanti (Ch.1).
+- **Paramètres :** Pipeline RF, 372 lignes d'entraînement; plages numériques `year` 1974–2026, `mileage_km` 0–536 158 km, `fiscal_power_cv` 4–43.
+- **Résultats :** Les 12 tests de la suite passent : validations de champs, valeurs négatives/invalides, NaN/infini, catégorie inconnue, avertissements hors plage, arrondi, cohérence fiche/pipeline et rechargement en processus neuf; les tests du rapport d'annonces passent aussi. La fonction renvoie `prix_estime_dt`, `erreur_typique_dt`, `avertissements` et `modele`.
 - **Interprétation :** Le pipeline est techniquement appelable localement, mais le verdict d'évaluation reste **Améliorer d'abord**; les tests de fonction ne valident pas la qualité métier.
 - **Risques / problèmes :** Les catégories jamais vues, les modèles rares, la dérive de marché et l'absence d'extrapolation limitent l'usage.
 - **Pistes hors cours :** Aucune.

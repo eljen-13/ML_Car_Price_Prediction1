@@ -28,7 +28,7 @@ CRISP-DM organise le projet en six phases itératives. Les phases peuvent condui
 
 Définir le besoin, l’utilisateur, l’usage de l’estimation et ce qui constitue une erreur acceptable. Dans ce projet, l’objectif est d’étudier si les caractéristiques disponibles dans les annonces permettent d’estimer leur prix demandé. Le prix demandé n’est pas nécessairement le prix final de transaction.
 
-**À préciser avec l’équipe :** les utilisateurs visés et la tolérance métier à l’erreur de prédiction.
+**À préciser avec l’équipe :** les utilisateurs visés et la tolérance métier à l’erreur de prédiction. Le critère A1 actuel est provisoire et attend une validation métier.
 
 ### 2. Compréhension des données (*Data Understanding*)
 
@@ -60,13 +60,15 @@ Les candidats comparés sont DummyRegressor, régression linéaire et polynomial
 - **RMSE (DT)** : erreur quadratique moyenne ramenée à la même unité; elle pénalise davantage les grandes erreurs.
 - **R²** : part de la variation des prix expliquée par le modèle; ce n’est pas un taux de précision.
 
-Le test hold-out actuel contient 125 annonces; la mesure reste dépendante d’une seule séparation. La section A1 avait proposé 8 775 DT à partir de la médiane de l’ancien snapshot (58 500 DT). Après l’extension des données, 15 % de la médiane actuelle (78 000 DT) correspond à 11 700 DT; ce nouveau repère doit être validé avant une prochaine évaluation et n’a pas remplacé rétroactivement le seuil utilisé pour les résultats présents.
+Le holdout enregistré contient 125 annonces. Il n'est pas réévalué lors de la mise à jour actuelle. Le critère A1 configurable est provisoirement **15 % de la médiane des prix d'entraînement** : 75 500 DT × 15 % = **11 325 DT**. La médiane globale de 78 000 DT inclut des observations réservées au holdout; elle n'est donc pas utilisée pour fixer ce critère. Ce seuil est une règle de projet, pas une norme universelle, et doit être approuvé par l'équipe. La MAE CV (20 264,97 DT) et la MAE du holdout historique (21 209,13 DT) le dépassent : le critère d'acceptation n'est pas respecté.
+
+L'acceptation du modèle est séparée de son statut de démonstration : le modèle ne passe pas A1, mais peut être présenté comme **prototype avec avertissements**. Cela ne signifie pas qu'il est prêt pour un usage commercial.
 
 ### 6. Déploiement (*Deployment*)
 
 Le déploiement rend le modèle appelable localement : pipeline complet sauvegardé, fonction de prédiction, validation des entrées, avertissements sur les modalités inconnues et vérifications de reproductibilité.
 
-`deploiement.py` charge le pipeline sauvegardé, valide les champs et valeurs d’entrée, prévient si une catégorie n’a pas été vue à l’entraînement et renvoie le prix arrondi au 100 DT le plus proche avec la MAE CV comme erreur typique. `test_deploiement.py` vérifie les cas d’entrée et le rechargement dans un nouveau processus. Cette estimation reste indicative, vu la taille et la couverture limitées des données.
+`deploiement.py` charge le pipeline sauvegardé, valide les champs et valeurs d’entrée, avertit pour les catégories inconnues ou les caractéristiques numériques hors des plages vues à l'entraînement, et renvoie le prix arrondi au 100 DT le plus proche avec la MAE CV comme erreur moyenne historique (pas un intervalle garanti). La fiche modèle est vérifiée contre l'empreinte SHA-256 du pipeline et ses hyperparamètres. Cette estimation reste indicative, vu la taille et la couverture limitées des données.
 
 ## Structure du dépôt
 
@@ -78,6 +80,8 @@ Le déploiement rend le modèle appelable localement : pipeline complet sauvegar
 ├── preparation.py                  # Nettoyage et création du jeu préparé
 ├── modelisation.py                 # Comparaison CV, réglage et sauvegarde du pipeline
 ├── evaluation.py                   # Évaluation finale sur le test réservé et figures
+├── evaluation_criteria.json        # Critère A1 configurable, provisoire
+├── evaluation_criteria.py          # Validation et calcul du seuil A1
 ├── deploiement.py                  # Validation des entrées et fonction de prédiction
 ├── test_deploiement.py             # Tests de déploiement
 ├── scrape_and_test_mockups.py      # Évaluation complémentaire sur des annonces récentes
@@ -86,6 +90,7 @@ Le déploiement rend le modèle appelable localement : pipeline complet sauvegar
 ├── data/
 │   ├── dataset_voitures_tunisie.csv # Données brutes collectées
 │   └── dataset_prepare.csv          # Données pour la modélisation
+│   └── grille_knn.csv               # Résultats CV des valeurs k testées
 ├── mockups/                         # Annonces récentes et résultats individuels
 ├── reports/                         # Résultats agrégés sur ces annonces
 ├── models/                          # Pipeline entraîné et fiche modèle
@@ -114,14 +119,14 @@ python analyse.py
 python visualisation.py
 python preparation.py
 python modelisation.py
-python evaluation.py
-python -m unittest -v test_deploiement test_real_listing_report
+python evaluation.py --classify-saved-baseline
+python -m unittest -v
 python deploiement.py
 ```
 
 `main.py` nécessite une connexion Internet et interroge automobile.tn. Il réécrit le fichier brut lorsqu’il collecte des annonces; ne le lancer que si une nouvelle collecte est voulue. Pour travailler sur les CSV déjà présents sans relancer la collecte, commencer par `python analyse.py`, puis exécuter les scripts suivants dans l’ordre.
 
-`evaluation.py` doit être exécuté une seule fois après la sélection du modèle : il réutilise le même split hold-out déterministe et ne possède pas de garde empêchant une nouvelle consultation du test. Les tests et `deploiement.py` nécessitent que `modelisation.py` ait créé le pipeline et la fiche modèle.
+Le holdout actuel a déjà été évalué et son résultat est conservé dans `data/resultats_modeles.csv`. `python evaluation.py --classify-saved-baseline` applique uniquement le critère A1 aux métriques enregistrées, sans recalculer les prédictions. Le mode normal de `evaluation.py` refuse de rescorrer si ce CSV existe. Pour un prochain cycle, définir A1 avant l'évaluation et utiliser un holdout neuf; conserver une copie des résultats historiques. Les tests et `deploiement.py` nécessitent que `modelisation.py` ait créé le pipeline et la fiche modèle.
 
 ### Évaluation complémentaire sur annonces récentes
 
@@ -160,17 +165,17 @@ Le résultat contient `prix_estime_dt` (arrondi au 100 DT), `erreur_typique_dt` 
 - `main.py` : `data/dataset_voitures_tunisie.csv`
 - `preparation.py` : `data/dataset_prepare.csv`
 - `visualisation.py` : graphiques exploratoires `figures/01_distribution_prix.png`, `figures/02_annee_prix.png`, `figures/03_kilometrage_prix.png` et `figures/04_repartition_carburant.png`
-- `modelisation.py` : `data/comparaison_cv.csv`, `data/grille_random_forest.csv`, `data/importance_random_forest.csv`, `models/selected_price_pipeline.joblib` et `models/model_card.json`
-- `evaluation.py` : `data/resultats_modeles.csv`, `data/erreurs_test.csv`, `figures/prix_reel_vs_estime.png`, `figures/erreur_absolue_test.png`, `figures/mae_validation_croisee.png` et `figures/importance_random_forest.png`
+- `modelisation.py` : `data/comparaison_cv.csv`, `data/grille_knn.csv`, `data/grille_random_forest.csv`, `data/importance_random_forest.csv`, `models/selected_price_pipeline.joblib` et `models/model_card.json`
+- `evaluation.py` : pour un holdout neuf autorisé, métriques dont médiane des erreurs absolues, résumé des résidus et performance par tranches définies depuis l'entraînement; le mode de classement du holdout existant ne modifie que les colonnes de verdict
 
 ## État d’avancement
 
 - **A0 — contrôle préliminaire :** le snapshot préparé compte 497 lignes; aucun manque, doublon exact ou violation des contrôles de validité ne subsiste. Les constats IQR sont dans le journal.
-- **A1 — critères de succès :** 8 775 DT est le seuil historique présent dans `evaluation.py`, issu de l’ancien snapshot; le seuil indicatif recalculé sur la médiane actuelle est 11 700 DT et reste à valider par l’équipe.
+- **A1 — critères de succès :** `evaluation_criteria.json` définit provisoirement 15 % × 75 500 DT (médiane de l'entraînement uniquement) = 11 325 DT; approbation de l'équipe requise.
 - **A2 — stratégie de validation :** split 372/125, K-fold à cinq plis et LOO sur l’entraînement, graine 42.
 - **A3 à C — modélisation, évaluation et déploiement :** le Random Forest est retenu (200 arbres, profondeur non limitée, `min_samples_leaf=1`, `max_features=None`). MAE CV **20 264,97 ± 2 767,60 DT**, MAE LOO **19 737,45 DT**, R² OOB **0,7687** et MAE test **21 209,13 DT** sur 125 annonces. Le verdict est **Améliorer d'abord**; l’écart d’entraînement-CV est important et les erreurs restent élevées pour certains véhicules coûteux.
 - **Vérification complémentaire :** cinq nouvelles annonces ont été testées sans réentraînement; les métriques sont enregistrées sous `reports/`. La taille de l'échantillon ne permet pas de conclure à une performance générale.
-- **État de finalisation :** le pipeline et les tests de déploiement fonctionnent, mais le projet n'est pas entièrement terminé selon les critères définis. Le seuil A1 doit être validé; l'heuristique KNN `sqrt(N)` n'est pas présente dans la grille actuelle; la LOO est calculée sur l'entraînement au lieu de tout le jeu préparé; et les erreurs utilisateur de `deploiement.py` sont encore en anglais. Voir les écarts et prochaines étapes dans le rapport.
+- **État de finalisation :** les phases Modeling, Evaluation (sur les métriques holdout existantes) et Deployment sont implémentées et testées. La MAE CV et la MAE holdout dépassent le seuil provisoire : acceptation non atteinte. Le prototype est démontrable avec avertissements; il ne doit pas être présenté comme prêt pour la production ou un usage commercial.
 - **Amélioration prioritaire :** élargir la collecte (le scraper est configuré avec `MAX_PAGES=100`) et documenter les critères A1 avec l’équipe avant un prochain cycle complet.
 
 ## Limites à garder en tête

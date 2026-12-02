@@ -13,6 +13,7 @@ Méthodologie :
 """
 
 import json
+import hashlib
 import platform
 from datetime import date
 from pathlib import Path
@@ -48,6 +49,8 @@ from sklearn.preprocessing import (
     StandardScaler,
 )
 from sklearn.tree import DecisionTreeRegressor
+
+from evaluation_criteria import load_evaluation_criteria
 
 
 # ============================================================
@@ -101,7 +104,7 @@ SCORING = {
 # Hyperparameter grids
 
 KNN_GRID = {
-    "model__n_neighbors": [2, 3, 5, 6, 9, 12],
+    "model__n_neighbors": [2, 3, 5, 6, 9, 12, 19],
 }
 
 TREE_GRID = {
@@ -430,6 +433,36 @@ def save_rf_grid(search):
     )
 
 
+def save_knn_grid(search):
+    """Save each KNN candidate and its training-only CV scores."""
+
+    results = search.cv_results_
+    rows = []
+    for index, parameters in enumerate(results["params"]):
+        rows.append(
+            {
+                "k": int(parameters["model__n_neighbors"]),
+                "rang_mae": int(results["rank_test_mae"][index]),
+                "cv_mae_moyenne_dt": float(
+                    -results["mean_test_mae"][index]
+                ),
+                "cv_mae_ecart_type_dt": float(
+                    results["std_test_mae"][index]
+                ),
+                "cv_rmse_moyenne_dt": float(
+                    -results["mean_test_rmse"][index]
+                ),
+                "cv_r2_moyenne": float(
+                    results["mean_test_r2"][index]
+                ),
+            }
+        )
+    pd.DataFrame(rows).to_csv(
+        DATA_DIR / "grille_knn.csv",
+        index=False,
+    )
+
+
 def save_rf_importance(search) -> pd.DataFrame:
     """
     Aggregate Random Forest feature importance.
@@ -671,6 +704,14 @@ def create_model_card(
 
         "training_rows": int(len(X_train)),
 
+        "numeric_feature_ranges": {
+            column: {
+                "min": float(X_train[column].min()),
+                "max": float(X_train[column].max()),
+            }
+            for column in NUMERIC_FEATURES
+        },
+
         "training_price_range_dt": [
             float(y_train.min()),
             float(y_train.max()),
@@ -684,6 +725,10 @@ def create_model_card(
         },
 
         "selected_model": selected_name,
+
+        "selected_model_class": type(
+            selected_pipeline.named_steps["model"]
+        ).__name__,
 
         "selected_hyperparameters": (
             selected_pipeline.named_steps["model"].get_params(
@@ -756,6 +801,43 @@ def create_model_card(
     }
 
 
+def sha256_file(path: Path) -> str:
+    """Return the SHA-256 digest of a saved artifact."""
+
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_existing_holdout_baseline():
+    """Read the recorded holdout row for history; never recalculate it."""
+
+    results_path = DATA_DIR / "resultats_modeles.csv"
+    if not results_path.is_file():
+        return None
+
+    results = pd.read_csv(results_path)
+    if results.empty or "test_mae_dt" not in results.columns:
+        return None
+
+    row = results.iloc[0].to_dict()
+    serialized = {}
+    for key, value in row.items():
+        if pd.isna(value):
+            serialized[key] = None
+        elif isinstance(value, np.generic):
+            serialized[key] = value.item()
+        else:
+            serialized[key] = value
+    return {
+        "source": "data/resultats_modeles.csv",
+        "not_rescored": True,
+        "metrics_and_protocol": serialized,
+    }
+
+
 # ============================================================
 # 12. MAIN EXECUTION
 # ============================================================
@@ -764,6 +846,7 @@ def main():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    existing_holdout_baseline = load_existing_holdout_baseline()
 
     # --------------------------------------------------------
     # A. Load and inspect dataset
@@ -869,6 +952,7 @@ def main():
         X_train,
         y_train,
     )
+    save_knn_grid(knn_search)
 
     candidates["KNN"] = knn_search.best_estimator_
 
@@ -1061,6 +1145,9 @@ def main():
         importance_df=importance_df,
         loo_metrics=loo_metrics,
     )
+    model_card["model_artifact_sha256"] = sha256_file(model_path)
+    model_card["evaluation_criteria"] = load_evaluation_criteria()
+    model_card["historical_holdout_baseline"] = existing_holdout_baseline
 
     model_card_path = MODELS_DIR / "model_card.json"
 
@@ -1101,6 +1188,7 @@ def main():
     print("- models/selected_price_pipeline.joblib")
     print("- models/model_card.json")
     print("- data/comparaison_cv.csv")
+    print("- data/grille_knn.csv")
     print("- data/grille_random_forest.csv")
     print("- data/importance_random_forest.csv")
 

@@ -15,10 +15,11 @@
 - **Alternatives considérées :** algorithmes et méthodes d'optimisation non couverts par le cours.
 - **Motif :** respecter le périmètre pédagogique et comparer plusieurs familles de régression avec le même protocole (Ch.4).
 
-## ADR-004 — Régler et évaluer la forêt par CV et OOB
-- **Décision :** rechercher les hyperparamètres de la forêt par grille sur CV à cinq plis et rapporter son score OOB; sauvegarder toutes les configurations essayées. La grille courante contient 16 configurations.
+## ADR-004 — Régler les candidats par CV et OOB
+- **Décision :** rechercher les hyperparamètres de KNN, de l'arbre et de la forêt par grille sur CV à cinq plis; sauvegarder les configurations KNN et RF et rapporter le score OOB de la forêt. La grille RF contient 16 configurations; KNN teste k = 2, 3, 5, 6, 9, 12 et 19.
 - **Alternatives considérées :** choisir une configuration manuellement ou selon le test.
 - **Motif :** évaluer de façon reproductible le nombre d'arbres, leur taille et le nombre d'attributs proposés à chaque séparation; le bootstrap et l'OOB sont les concepts de forêt vus au cours (Ch.4). La grille actuelle est plus étroite que les 144 configurations envisagées initialement; ce périmètre réduit doit rester visible lors de l'interprétation.
+- **Résultat KNN :** k=19 obtient une MAE CV de 27 301,10 ± 5 046,00 DT; le meilleur candidat KNN reste k=5 à 26 227,69 ± 4 533,27 DT. La sélection du Random Forest ne change pas.
 
 ## ADR-005 — Préférer un modèle simple lorsque les scores sont proches
 - **Décision :** identifier les candidats dont la MAE CV est à un écart-type du meilleur score, puis retenir la famille la plus simple selon un ordre fixé dans le code.
@@ -26,18 +27,24 @@
 - **Motif :** ne pas surinterpréter les écarts avec cinq plis et un jeu de taille limitée; retenir le Random Forest seulement si les résultats le justifient.
 - **Résultat actuel :** le Random Forest est retenu par la règle implémentée. Sa MAE CV est 20 264,97 ± 2 767,60 DT; les MAE CV des autres candidats sont plus élevées (KNN : 26 227,69 ± 4 533,27 DT; arbre : 26 063,21 ± 1 708,26 DT; régression linéaire : 28 039,68 ± 2 443,60 DT).
 
-## ADR-006 — Déployer le pipeline complet avec ses limites
-- **Décision :** sauvegarder le prétraitement et le modèle ensemble; documenter les catégories observées et la MAE CV; avertir pour les catégories inconnues.
+## ADR-006 — Déployer le pipeline complet avec vérification d'intégrité
+- **Décision :** sauvegarder le prétraitement et le modèle ensemble; documenter les catégories et plages numériques observées; vérifier l'empreinte SHA-256, la classe et les hyperparamètres du pipeline; avertir pour les entrées hors domaine.
 - **Alternatives considérées :** sauvegarder seulement l'estimateur ou produire un point d'accès web.
 - **Motif :** garantir que l'inférence utilise les mêmes transformations qu'à l'entraînement et éviter une interface ou une infrastructure hors du besoin actuel.
-- **Résultat actuel :** `predict_price` expose les clés françaises, renvoie la MAE CV de 20 264,97 DT et arrondit le prix estimé au 100 DT. Les tests de rechargement, validation, catégorie inconnue, plage et arrondi sont exécutés sur le pipeline courant.
+- **Résultat actuel :** `predict_price` expose les clés françaises, renvoie la MAE CV de 20 264,97 DT comme référence historique (pas un intervalle garanti) et arrondit au 100 DT. Les plages numériques d'entraînement sont sauvegardées dans la fiche modèle; les valeurs inhabituelles valides déclenchent un avertissement, pas un rejet.
 - **Réserve :** le pipeline fonctionne localement, mais l'évaluation recommande « Améliorer d'abord »; le code de prédiction ne signifie pas que le modèle est validé pour un usage commercial.
 
-## ADR-007 — Ne pas déplacer rétroactivement le seuil A1
-- **Décision :** conserver dans les résultats présents le seuil de 8 775 DT utilisé par `evaluation.py`; signaler séparément que 15 % de la médiane actuelle (78 000 DT) vaut 11 700 DT.
-- **Alternatives considérées :** remplacer le seuil après consultation des métriques du jeu de test ou conserver l'ancien chiffre sans expliquer son origine.
-- **Motif :** un critère d'acceptation doit être fixé et validé avant l'évaluation finale. Le nouveau repère de 11 700 DT est une proposition pour un prochain cycle, pas un critère appliqué rétroactivement.
-- **Résultat :** le verdict reste « Améliorer d'abord » avec les deux seuils; l'équipe doit valider un critère métier avant la prochaine évaluation.
+## ADR-007 — Configurer A1 sans utiliser la référence du holdout
+- **Décision :** centraliser `MAX_RELATIVE_MAE=0,15` et la médiane de référence dans `evaluation_criteria.json`. Utiliser provisoirement la médiane de l'entraînement seul (75 500 DT), soit un seuil de 11 325 DT; laisser le statut en attente d'approbation.
+- **Alternatives considérées :** conserver le seuil historique de 8 775 DT ou utiliser la médiane globale de 78 000 DT, qui comprend les observations réservées au holdout.
+- **Motif :** le seuil de 11 325 DT découle exclusivement de l'entraînement (split déterministe 372/125), ce qui évite d'utiliser les cibles du test pour définir A1. Le seuil est une règle de projet, pas une norme universelle; le choix métier revient à l'équipe.
+- **Résultat :** la MAE CV de 20 264,97 DT et la MAE holdout enregistrée de 21 209,13 DT dépassent le seuil. Acceptation non atteinte; prototype démontrable avec avertissements.
+
+## ADR-009 — Ne pas réévaluer le holdout enregistré
+- **Décision :** protéger le résultat existant contre une seconde évaluation. `evaluation.py` refuse le mode normal si `data/resultats_modeles.csv` existe; `--classify-saved-baseline` ne fait que classer les métriques sauvegardées.
+- **Alternatives considérées :** relancer les prédictions sur le même split ou remplacer le CSV précédent par les résultats du pipeline réentraîné.
+- **Motif :** préserver l'indépendance du holdout et son résultat historique. Une prochaine évaluation complète exige un holdout neuf et un critère défini en amont (Ch.2).
+- **Résultat :** les valeurs MAE/RMSE/R² du holdout restent inchangées; l'état A1 et le statut de démonstration sont explicites et distincts.
 
 ## ADR-008 — Traiter les annonces récentes comme contrôle complémentaire
 - **Décision :** conserver les cinq prédictions récentes dans `mockups/` et `reports/`, séparées du test holdout et des données d'entraînement.

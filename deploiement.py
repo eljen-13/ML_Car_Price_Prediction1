@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -68,6 +69,16 @@ REQUIRED_FEATURES = [
 CURRENT_YEAR = pd.Timestamp.now().year
 
 
+def _sha256_file(path: Path) -> str:
+    """Calculer l'empreinte SHA-256 d'un artefact."""
+
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 # ---------------------------------------------------------------------
 # Artifact loading
 # ---------------------------------------------------------------------
@@ -78,16 +89,32 @@ def load_model():
 
     if not MODEL_PATH.is_file():
         raise FileNotFoundError(
-            f"Trained model not found: {MODEL_PATH}\n"
-            "Run 'python modelisation.py' before deployment."
+            f"Modèle entraîné introuvable : {MODEL_PATH}\n"
+            "Exécutez « python modelisation.py » avant le déploiement."
         )
 
     try:
-        return joblib.load(MODEL_PATH)
+        pipeline = joblib.load(MODEL_PATH)
     except Exception as exc:
         raise RuntimeError(
-            f"Unable to load the trained model: {exc}"
+            f"Impossible de charger le modèle entraîné : {exc}"
         ) from exc
+
+    card = load_model_card()
+    estimator = getattr(pipeline, "named_steps", {}).get("model")
+    if estimator is None:
+        raise RuntimeError(
+            "Le pipeline chargé ne contient pas l'étape de modèle attendue."
+        )
+    if type(estimator).__name__ != card["selected_model_class"]:
+        raise RuntimeError(
+            "La classe du modèle dans le pipeline ne correspond pas à la fiche modèle."
+        )
+    if estimator.get_params(deep=False) != card["selected_hyperparameters"]:
+        raise RuntimeError(
+            "Les hyperparamètres du pipeline ne correspondent pas à la fiche modèle."
+        )
+    return pipeline
 
 
 @lru_cache(maxsize=1)
@@ -96,8 +123,8 @@ def load_model_card() -> dict[str, Any]:
 
     if not MODEL_CARD_PATH.is_file():
         raise FileNotFoundError(
-            f"Model metadata not found: {MODEL_CARD_PATH}\n"
-            "Run 'python modelisation.py' before deployment."
+            f"Fiche modèle introuvable : {MODEL_CARD_PATH}\n"
+            "Exécutez « python modelisation.py » avant le déploiement."
         )
 
     try:
@@ -105,13 +132,19 @@ def load_model_card() -> dict[str, Any]:
             card = json.load(file)
     except json.JSONDecodeError as exc:
         raise RuntimeError(
-            f"Invalid model_card.json: {exc}"
+            f"Le fichier model_card.json est invalide : {exc}"
         ) from exc
 
     required_metadata = [
         "selected_model",
+        "selected_model_class",
+        "selected_hyperparameters",
         "training_rows",
+        "feature_types",
+        "model_file",
         "categories_seen_in_training",
+        "numeric_feature_ranges",
+        "model_artifact_sha256",
     ]
 
     missing = [
@@ -121,7 +154,48 @@ def load_model_card() -> dict[str, Any]:
 
     if missing:
         raise RuntimeError(
-            "Model card is missing metadata: " + ", ".join(missing)
+            "La fiche modèle ne contient pas les métadonnées requises : "
+            + ", ".join(missing)
+        )
+
+    if (
+        isinstance(card["training_rows"], bool)
+        or not isinstance(card["training_rows"], int)
+        or card["training_rows"] <= 0
+    ):
+        raise RuntimeError("Le nombre de lignes d'entraînement est invalide.")
+    if not isinstance(card["selected_hyperparameters"], dict):
+        raise RuntimeError("Les hyperparamètres de la fiche modèle sont invalides.")
+    expected_features = {
+        "numeric": NUMERIC_FEATURES,
+        "categorical": CATEGORICAL_FEATURES,
+    }
+    if card["feature_types"] != expected_features:
+        raise RuntimeError(
+            "La liste des variables de la fiche modèle ne correspond pas au schéma attendu."
+        )
+    if card["model_file"] != "models/selected_price_pipeline.joblib":
+        raise RuntimeError(
+            "Le chemin de pipeline déclaré dans la fiche modèle est inattendu."
+        )
+
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(
+            f"Pipeline associé à la fiche modèle introuvable : {MODEL_PATH}"
+        )
+    expected_hash = card["model_artifact_sha256"]
+    if (
+        not isinstance(expected_hash, str)
+        or len(expected_hash) != 64
+        or any(character not in "0123456789abcdef" for character in expected_hash)
+    ):
+        raise RuntimeError(
+            "L'empreinte SHA-256 du pipeline est absente ou invalide dans la fiche modèle."
+        )
+    if _sha256_file(MODEL_PATH) != expected_hash:
+        raise RuntimeError(
+            "La fiche modèle ne correspond pas au pipeline sauvegardé "
+            "(empreinte SHA-256 différente). Relancez modelisation.py."
         )
 
     categories = card["categories_seen_in_training"]
@@ -129,7 +203,34 @@ def load_model_card() -> dict[str, Any]:
     for feature in CATEGORICAL_FEATURES:
         if feature not in categories:
             raise RuntimeError(
-                f"Model card does not contain training categories for '{feature}'."
+                f"La fiche modèle ne contient pas les catégories d'entraînement pour « {feature} »."
+            )
+        if not isinstance(categories[feature], list) or not all(
+            isinstance(value, str) for value in categories[feature]
+        ):
+            raise RuntimeError(
+                f"Les catégories d'entraînement de « {feature} » sont invalides."
+            )
+
+    numeric_ranges = card["numeric_feature_ranges"]
+    for feature in NUMERIC_FEATURES:
+        bounds = numeric_ranges.get(feature)
+        if not isinstance(bounds, dict) or set(bounds) != {"min", "max"}:
+            raise RuntimeError(
+                f"La plage d'entraînement de « {feature} » est absente ou invalide."
+            )
+        lower, upper = bounds["min"], bounds["max"]
+        if (
+            isinstance(lower, bool)
+            or isinstance(upper, bool)
+            or not isinstance(lower, Real)
+            or not isinstance(upper, Real)
+            or not math.isfinite(float(lower))
+            or not math.isfinite(float(upper))
+            or lower > upper
+        ):
+            raise RuntimeError(
+                f"La plage d'entraînement de « {feature} » est incohérente."
             )
 
     return card
@@ -149,7 +250,7 @@ def normalize_car(car: dict[str, Any]) -> dict[str, Any]:
     """
 
     if not isinstance(car, dict):
-        raise ValueError("Car input must be a JSON object.")
+        raise ValueError("L'entrée voiture doit être un objet JSON.")
 
     missing = [
         feature for feature in REQUIRED_FEATURES
@@ -158,7 +259,7 @@ def normalize_car(car: dict[str, Any]) -> dict[str, Any]:
 
     if missing:
         raise ValueError(
-            "Missing required fields: " + ", ".join(missing)
+            "Champs obligatoires manquants : " + ", ".join(missing)
         )
 
     normalized: dict[str, Any] = {}
@@ -171,7 +272,7 @@ def normalize_car(car: dict[str, Any]) -> dict[str, Any]:
 
         if not isinstance(value, str) or not value.strip():
             raise ValueError(
-                f"'{feature}' must be a non-empty string."
+                f"« {feature} » doit être une chaîne de caractères non vide."
             )
 
         value = value.strip()
@@ -193,16 +294,16 @@ def normalize_car(car: dict[str, Any]) -> dict[str, Any]:
     year = car["year"]
 
     if isinstance(year, bool) or not isinstance(year, Real):
-        raise ValueError("'year' must be an integer.")
+        raise ValueError("« year » doit être un entier.")
 
     if not math.isfinite(float(year)) or not float(year).is_integer():
-        raise ValueError("'year' must be a valid integer.")
+        raise ValueError("« year » doit être un entier valide.")
 
     year = int(year)
 
     if not 1950 <= year <= CURRENT_YEAR:
         raise ValueError(
-            f"'year' must be between 1950 and {CURRENT_YEAR}."
+            f"« year » doit être comprise entre 1950 et {CURRENT_YEAR}."
         )
 
     normalized["year"] = year
@@ -212,18 +313,18 @@ def normalize_car(car: dict[str, Any]) -> dict[str, Any]:
         value = car[feature]
 
         if isinstance(value, bool) or not isinstance(value, Real):
-            raise ValueError(f"'{feature}' must be numeric.")
+            raise ValueError(f"« {feature} » doit être numérique.")
 
         value = float(value)
 
         if not math.isfinite(value):
-            raise ValueError(f"'{feature}' must be a finite number.")
+            raise ValueError(f"« {feature} » doit être une valeur finie.")
 
         if feature == "mileage_km" and value < 0:
-            raise ValueError("'mileage_km' cannot be negative.")
+            raise ValueError("« mileage_km » ne peut pas être négatif.")
 
         if feature == "fiscal_power_cv" and value <= 0:
-            raise ValueError("'fiscal_power_cv' must be greater than zero.")
+            raise ValueError("« fiscal_power_cv » doit être strictement positive.")
 
         normalized[feature] = value
 
@@ -267,12 +368,12 @@ def predict_price(car: dict[str, Any]) -> dict[str, Any]:
         prediction = float(pipeline.predict(input_frame)[0])
     except Exception as exc:
         raise RuntimeError(
-            f"Prediction failed: {exc}"
+            f"Échec de la prédiction : {exc}"
         ) from exc
 
     if not math.isfinite(prediction):
         raise RuntimeError(
-            "The model returned an invalid prediction."
+            "Le modèle a renvoyé une prédiction invalide."
         )
 
     warnings: list[str] = []
@@ -283,8 +384,18 @@ def predict_price(car: dict[str, Any]) -> dict[str, Any]:
     for feature in CATEGORICAL_FEATURES:
         if normalized_car[feature] not in known_categories[feature]:
             warnings.append(
-                f"Unseen {feature}: '{normalized_car[feature]}'. "
-                "The prediction may be less reliable."
+                f"Valeur jamais observée pour « {feature} » : "
+                f"« {normalized_car[feature]} ». L'estimation est moins fiable."
+            )
+
+    for feature in NUMERIC_FEATURES:
+        bounds = card["numeric_feature_ranges"][feature]
+        value = float(normalized_car[feature])
+        if value < bounds["min"] or value > bounds["max"]:
+            warnings.append(
+                f"« {feature} » ({value:g}) est hors de la plage "
+                f"d'entraînement [{bounds['min']:g}, {bounds['max']:g}]. "
+                "L'estimation est moins fiable."
             )
 
     # Retrieve the selected model's cross-validation MAE.
@@ -304,8 +415,8 @@ def predict_price(car: dict[str, Any]) -> dict[str, Any]:
         )
     ):
         warnings.append(
-            "The predicted price is outside the price range observed "
-            "in the training dataset."
+            "Le prix estimé est hors de la plage de prix observée "
+            "dans les données d'entraînement."
         )
 
     return {
@@ -328,8 +439,8 @@ def get_sample_car() -> dict[str, Any]:
 
     if not DATA_PATH.is_file():
         raise FileNotFoundError(
-            f"Prepared dataset not found: {DATA_PATH}\n"
-            "Run 'python preparation.py' first."
+            f"Jeu préparé introuvable : {DATA_PATH}\n"
+            "Exécutez d'abord « python preparation.py »."
         )
 
     df = pd.read_csv(DATA_PATH)
@@ -341,7 +452,7 @@ def get_sample_car() -> dict[str, Any]:
 
     if missing_columns:
         raise ValueError(
-            "Prepared dataset is missing columns: "
+            "Colonnes absentes du jeu préparé : "
             + ", ".join(missing_columns)
         )
 
@@ -349,7 +460,7 @@ def get_sample_car() -> dict[str, Any]:
 
     if valid_rows.empty:
         raise ValueError(
-            "No complete car record is available for testing."
+            "Aucune annonce complète n'est disponible pour l'exemple."
         )
 
     return valid_rows.iloc[0][REQUIRED_FEATURES].to_dict()
@@ -369,40 +480,41 @@ def display_prediction(
         result = predict_price(car)
 
     print("\n" + "=" * 48)
-    print("       TUNISIAN USED-CAR PRICE ESTIMATION")
+    print("       ESTIMATION DU PRIX D'UNE VOITURE")
     print("=" * 48)
 
-    print(f"Brand        : {car['brand']}")
-    print(f"Model        : {car['model']}")
-    print(f"Year         : {car['year']}")
-    print(f"Mileage      : {car['mileage_km']} km")
-    print(f"Fuel         : {car['fuel']}")
-    print(f"Transmission : {car['transmission']}")
-    print(f"Fiscal power : {car['fiscal_power_cv']} CV")
-    print(f"Drivetrain   : {car['drivetrain']}")
+    print(f"Marque              : {car['brand']}")
+    print(f"Modèle              : {car['model']}")
+    print(f"Année               : {car['year']}")
+    print(f"Kilométrage         : {car['mileage_km']} km")
+    print(f"Carburant           : {car['fuel']}")
+    print(f"Transmission        : {car['transmission']}")
+    print(f"Puissance fiscale   : {car['fiscal_power_cv']} CV")
+    print(f"Motricité           : {car['drivetrain']}")
 
     print("-" * 48)
 
     print(
-        f"Estimated price : "
+        f"Prix estimé : "
         f"{result['prix_estime_dt']:,.0f} DT"
     )
 
     if result["erreur_typique_dt"] is not None:
         print(
-            f"Typical CV MAE  : "
+            f"MAE moyenne de validation croisée : "
             f"{result['erreur_typique_dt']:,.2f} DT"
         )
+        print("Cette erreur historique n'est pas un intervalle de prédiction garanti.")
 
-    print(f"Selected model  : {result['modele']}")
+    print(f"Modèle sélectionné : {result['modele']}")
 
     if result["avertissements"]:
-        print("\nWarnings:")
+        print("\nAvertissements :")
 
         for warning in result["avertissements"]:
             print(f"  - {warning}")
     else:
-        print("\nNo warnings.")
+        print("\nAucun avertissement.")
 
     print("=" * 48)
 
@@ -425,7 +537,7 @@ def save_prediction(
             indent=4,
         )
 
-    print(f"\nPrediction saved to: {output_path}")
+    print(f"\nPrédiction enregistrée dans : {output_path}")
 
 
 # ---------------------------------------------------------------------
@@ -435,29 +547,29 @@ def save_prediction(
 def run_model_check() -> None:
     """Verify model artifacts and execute a sample prediction."""
 
-    print("\n========== DEPLOYMENT HEALTH CHECK ==========")
+    print("\n========== VÉRIFICATION DU DÉPLOIEMENT ==========")
 
     pipeline = load_model()
     card = load_model_card()
 
     if not hasattr(pipeline, "predict"):
         raise RuntimeError(
-            "The loaded model does not expose a predict() method."
+            "Le modèle chargé ne fournit pas de méthode predict()."
         )
 
-    print("[OK] Model pipeline loaded.")
-    print("[OK] Model metadata loaded.")
-    print(f"[OK] Selected model: {card['selected_model']}")
-    print(f"[OK] Training samples: {card['training_rows']}")
-    print(f"[OK] Training date: {card.get('training_date', 'Unknown')}")
+    print("[OK] Pipeline du modèle chargé.")
+    print("[OK] Fiche modèle vérifiée.")
+    print(f"[OK] Modèle sélectionné : {card['selected_model']}")
+    print(f"[OK] Observations d'entraînement : {card['training_rows']}")
+    print(f"[OK] Date d'entraînement : {card.get('training_date', 'inconnue')}")
 
-    print("\nRunning sample prediction...")
+    print("\nPrédiction de contrôle...")
 
     sample_car = get_sample_car()
     result = predict_price(sample_car)
     display_prediction(sample_car, result)
 
-    print("\n[OK] DEPLOYMENT HEALTH CHECK PASSED")
+    print("\n[OK] VÉRIFICATION DU DÉPLOIEMENT RÉUSSIE")
 
 
 # ---------------------------------------------------------------------
@@ -470,9 +582,9 @@ def interactive_mode() -> None:
     card = load_model_card()
     known_categories = card["categories_seen_in_training"]
 
-    print("\n========== CAR PRICE PREDICTION ==========")
-    print("Enter the vehicle characteristics.")
-    print("Press Enter to use the suggested categorical value.\n")
+    print("\n========== ESTIMATION DU PRIX ==========")
+    print("Saisissez les caractéristiques du véhicule.")
+    print("Appuyez sur Entrée pour utiliser la catégorie proposée.\n")
 
     car: dict[str, Any] = {}
 
@@ -494,7 +606,7 @@ def interactive_mode() -> None:
                 car[feature] = float(value)
                 break
             except ValueError:
-                print("Invalid value. Please enter a number.")
+                print("Valeur invalide. Saisissez un nombre.")
 
     result = predict_price(car)
     display_prediction(car, result)
@@ -509,7 +621,7 @@ def parse_arguments() -> argparse.Namespace:
 
     parser = argparse.ArgumentParser(
         description=(
-            "Deploy the Tunisian used-car price prediction model."
+            "Utiliser le modèle local de prédiction des prix de voitures."
         )
     )
 
@@ -518,31 +630,31 @@ def parse_arguments() -> argparse.Namespace:
     modes.add_argument(
         "--check",
         action="store_true",
-        help="Run a deployment health check.",
+        help="Vérifier le modèle et réaliser une prédiction de contrôle.",
     )
 
     modes.add_argument(
         "--sample",
         action="store_true",
-        help="Predict the price of a real dataset example.",
+        help="Prédire le prix d'un exemple du jeu préparé.",
     )
 
     modes.add_argument(
         "--car",
         type=str,
-        help="Provide car characteristics as a JSON string.",
+        help="Fournir les caractéristiques du véhicule en JSON.",
     )
 
     modes.add_argument(
         "--input",
         type=Path,
-        help="Read car characteristics from a JSON file.",
+        help="Lire les caractéristiques du véhicule depuis un fichier JSON.",
     )
 
     modes.add_argument(
         "--interactive",
         action="store_true",
-        help="Start interactive prediction mode.",
+        help="Démarrer le mode interactif.",
     )
 
     parser.add_argument(
@@ -572,7 +684,7 @@ def main() -> int:
                 car = json.loads(args.car)
             except json.JSONDecodeError as exc:
                 raise ValueError(
-                    f"Invalid JSON supplied through --car: {exc}"
+                    f"JSON invalide dans --car : {exc}"
                 ) from exc
 
         elif args.input:
@@ -580,7 +692,7 @@ def main() -> int:
 
             if not input_path.is_file():
                 raise FileNotFoundError(
-                    f"Input JSON file not found: {input_path}"
+                    f"Fichier JSON d'entrée introuvable : {input_path}"
                 )
 
             try:
@@ -588,7 +700,7 @@ def main() -> int:
                     car = json.load(file)
             except json.JSONDecodeError as exc:
                 raise ValueError(
-                    f"Invalid JSON file '{input_path}': {exc}"
+                    f"Fichier JSON invalide « {input_path} » : {exc}"
                 ) from exc
 
         else:
@@ -604,7 +716,7 @@ def main() -> int:
         return 0
 
     except (ValueError, FileNotFoundError, RuntimeError, KeyError) as exc:
-        print(f"\n[ERROR] {exc}", file=sys.stderr)
+        print(f"\n[ERREUR] {exc}", file=sys.stderr)
         return 1
 
 

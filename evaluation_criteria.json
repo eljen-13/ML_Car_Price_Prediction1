@@ -1,0 +1,7 @@
+{
+  "MAX_RELATIVE_MAE": 0.15,
+  "REFERENCE_MEDIAN_PRICE_DT": 75500.0,
+  "approval_status": "provisional_pending_team_approval",
+  "reference_source": "Median price of the 372-row training partition from the deterministic 75/25 split (random_state=42); the reserved holdout is excluded.",
+  "criterion_note": "Project-defined acceptance criterion, not a universal machine-learning standard."
+}

@@ -20,6 +20,20 @@
     ]
   },
   "training_rows": 372,
+  "numeric_feature_ranges": {
+    "year": {
+      "min": 1974.0,
+      "max": 2026.0
+    },
+    "mileage_km": {
+      "min": 0.0,
+      "max": 536158.0
+    },
+    "fiscal_power_cv": {
+      "min": 4.0,
+      "max": 43.0
+    }
+  },
   "training_price_range_dt": [
     17900.0,
     470000.0
@@ -267,6 +281,7 @@
     ]
   },
   "selected_model": "Random Forest",
+  "selected_model_class": "RandomForestRegressor",
   "selected_hyperparameters": {
     "bootstrap": true,
     "ccp_alpha": 0.0,
@@ -320,15 +335,7 @@
       "r2": 0.777817519274749
     },
     "random_forest_oob_r2": 0.7686919276250023,
-    "holdout_test": {
-      "protocol": "CV 5 plis sur entraînement; test hold-out 25% évalué une seule fois après sélection",
-      "rows": 125,
-      "mae_dt": 21209.129999999997,
-      "rmse_dt": 41788.74744870501,
-      "mse_dt2": 1746299413.33165,
-      "r2": 0.7426868375369899,
-      "relative_mae_of_test_mean": 0.1962732610475192
-    }
+    "holdout_test": null
   },
   "random_forest_aggregated_importance": {
     "fiscal_power_cv": 0.34904777705364776,
@@ -348,6 +355,39 @@
     "Les performances peuvent évoluer avec le marché."
   ],
   "model_file": "models/selected_price_pipeline.joblib",
-  "evaluation_verdict": "Améliorer d'abord",
-  "a1_proposed_mae_threshold_dt": 8775.0
+  "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d",
+  "evaluation_criteria": {
+    "MAX_RELATIVE_MAE": 0.15,
+    "REFERENCE_MEDIAN_PRICE_DT": 75500.0,
+    "approval_status": "provisional_pending_team_approval",
+    "reference_source": "Median price of the 372-row training partition from the deterministic 75/25 split (random_state=42); the reserved holdout is excluded.",
+    "criterion_note": "Project-defined acceptance criterion, not a universal machine-learning standard.",
+    "A1_MAE_THRESHOLD_DT": 11325.0
+  },
+  "historical_holdout_baseline": {
+    "source": "data/resultats_modeles.csv",
+    "not_rescored": true,
+    "metrics_and_protocol": {
+      "modele": "Random Forest",
+      "protocole_evaluation": "CV 5 plis sur entraînement; test hold-out 25% évalué une seule fois après sélection",
+      "cv_mae_moyenne_dt": 20264.96517117117,
+      "cv_mae_ecart_type_dt": 2767.5955951422725,
+      "cv_rmse_moyenne_dt": 34893.89195513013,
+      "cv_rmse_ecart_type_dt": 5529.668145687723,
+      "cv_r2_moyenne": 0.761729818346232,
+      "loo_mae_dt": 19737.450515232977,
+      "oob_r2_random_forest": 0.7686919276250023,
+      "test_mae_dt": 21209.129999999997,
+      "test_rmse_dt": 41788.74744870501,
+      "test_mse_dt2": 1746299413.33165,
+      "test_r2": 0.7426868375369899,
+      "test_mae_relative_moyenne_pct": 19.62732610475192,
+      "verdict": "Améliorer d'abord"
+    },
+    "model_acceptance_status": "critere_non_respecte",
+    "prototype_deployment_status": "demonstrable_avec_avertissements"
+  },
+  "model_acceptance_status": "critere_non_respecte",
+  "prototype_deployment_status": "demonstrable_avec_avertissements",
+  "evaluation_verdict": "Critère A1 non atteint; prototype démontrable avec avertissements"
 }
