@@ -367,6 +367,8 @@
   "historical_holdout_baseline": {
     "source": "data/resultats_modeles.csv",
     "not_rescored": true,
+    "evaluation_model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d",
+    "artifact_attribution": "sha256_recorded_in_previous_model_card",
     "metrics_and_protocol": {
       "modele": "Random Forest",
       "protocole_evaluation": "CV 5 plis sur entraînement; test hold-out 25% évalué une seule fois après sélection",

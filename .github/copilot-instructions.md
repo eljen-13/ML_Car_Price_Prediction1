@@ -154,7 +154,7 @@ Goal (Ch.1): make the knowledge usable by an end user.
 
 ## 7. Code standards
 
-- Python 3.10+, `pathlib.Path` for paths, type hints, Google-style docstrings (purpose, args, returns, raises), small single-purpose functions, `if __name__ == "__main__":` guard. Identifiers in English; comments concise; user-facing messages and docs in French.
+- Python 3.12+ for the currently pinned project dependencies (the current snapshot was tested with Python 3.15.0), `pathlib.Path` for paths, type hints, Google-style docstrings (purpose, args, returns, raises), small single-purpose functions, `if __name__ == "__main__":` guard. Identifiers in English; comments concise; user-facing messages and docs in French.
 - All constants (seed, split ratio, CV folds, hyperparameter grids, column lists) in one block at the top of the file, each with a short justification comment.
 - Fixed `random_state=42` everywhere (split, CV, forest, any random step). Same seed → same numbers.
 - Fail fast: assertions on columns, dtypes and NaN right after loading.
@@ -266,5 +266,5 @@ A step is finished only if all of these hold:
 - Start each task with a 3 to 5 line plan, then implement, then report (files, run command, results, limits).
 - Explain the "why" briefly with course vocabulary: bias/variance, overfitting, bagging, OOB error, cross-validation, MAE/RMSE/R².
 - When something is ambiguous, state your assumption in one line and proceed.
-- Point out weaknesses of the current code honestly. Current snapshot: 497 rows, 372/125 split, five-fold CV, OOB Random Forest, six compared candidates and a persisted inference pipeline. Remaining gaps: A1 is unapproved and `evaluation.py` still uses the old 8,775 DT threshold; KNN candidates omit `sqrt(372) ≈ 19`; LOO runs on training only rather than the full prepared data requested above; deployment error messages are not all in French; the supplementary live-listing sample has only five records.
+- Point out weaknesses of the current code honestly. Current snapshot: 497 rows, 372/125 split, five-fold CV, OOB Random Forest, six compared candidates and a persisted inference pipeline. A1 is provisionally 15% of the training-only median (75,500 DT), or 11,325 DT, and awaits team approval; the historical holdout is not to be rescored. KNN candidates include `sqrt(372) ≈ 19`; LOO is training-only by design. The supplementary live-listing sample has five records from the same source and must remain separate from CV and holdout results.
 - Be concise; never pad answers; never pretend to have run code you did not run.

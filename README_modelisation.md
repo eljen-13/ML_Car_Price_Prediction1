@@ -4,10 +4,10 @@ Ce guide complète le [README général](./README.md) et décrit l'ordre d'exéc
 
 ## Pré-requis
 
-Python 3.10+ et les bibliothèques nécessaires :
+Python 3.12+; les versions testées dans cet environnement (Python 3.15.0) sont épinglées dans `requirements.txt` :
 
 ```bash
-python -m pip install pandas numpy scikit-learn joblib requests beautifulsoup4 matplotlib seaborn
+python -m pip install -r requirements.txt
 ```
 
 ## Ordre d'exécution
@@ -20,7 +20,7 @@ python visualisation.py
 python preparation.py
 python modelisation.py
 python evaluation.py --classify-saved-baseline
-python -m unittest -v
+python -m unittest discover -v
 python deploiement.py
 ```
 
@@ -51,7 +51,7 @@ La grille KNN inclut désormais k=19 (heuristique √372 arrondie). Son score CV
 
 Le script facultatif `scrape_and_test_mockups.py` scrape des annonces d'une plage de pages spécifiée et les compare aux prix demandés, sans modifier le modèle ni les données d'entraînement. Il vérifie les URLs contre `data/dataset_voitures_tunisie.csv` et échoue si cette vérification est impossible. Les entrées et sorties individuelles sont dans `mockups/`; les agrégats sont dans `reports/`.
 
-Résultat enregistré le 2 décembre 2026 sur cinq annonces distinctes : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408**, MAPE **32,62 %**, sans annonce ignorée ou en échec. Deux prédictions signalent une catégorie `model` jamais vue. Cinq observations sur automobile.tn restent un échantillon de diagnostic, pas une validation indépendante suffisante.
+Résultat enregistré le 2 décembre 2026 sur cinq annonces distinctes : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408**, MAPE **32,62 %**, sans annonce ignorée ou en échec. Deux prédictions signalent une catégorie `model` jamais vue. Cinq observations sur automobile.tn restent un échantillon de diagnostic, pas une validation indépendante suffisante. Le rapport JSON consigne l'empreinte SHA-256 du pipeline, la petite taille de l'échantillon et sa source unique.
 
 Pour collecter et évaluer une nouvelle plage, après avoir entraîné et sauvegardé le modèle :
 
@@ -59,7 +59,7 @@ Pour collecter et évaluer une nouvelle plage, après avoir entraîné et sauveg
 python scrape_and_test_mockups.py --start-page 110 --end-page 119
 ```
 
-La commande nécessite Internet. Les mockups existants sont réutilisés pour reconstruire le rapport lors d'une répétition; ils ne sont pas recalculés automatiquement si le modèle change. Pour évaluer un nouveau modèle, archivez ou retirez les anciens mockups avant de collecter un nouvel échantillon.
+La commande nécessite Internet pour collecter de nouvelles annonces. Les mockups existants sont réutilisés pour reconstruire le rapport; si le SHA-256 du pipeline a changé, leurs prédictions sont recalculées localement à partir des annonces enregistrées. Le rapport refuse de combiner des résultats issus de plusieurs versions du pipeline.
 
 ## Sorties principales
 
@@ -69,7 +69,7 @@ La commande nécessite Internet. Les mockups existants sont réutilisés pour re
 - `data/importance_random_forest.csv` : importances agrégées par variable d'origine.
 - `data/resultats_modeles.csv` : CV, LOO, OOB RF et métriques du test final du modèle sélectionné, avec le protocole.
 - `data/erreurs_test.csv` : cinq plus grandes erreurs du test.
-- `reports/real_listing_predictions.csv` et `reports/real_listing_evaluation.json` : prédictions et métriques des annonces récentes.
+- `reports/real_listing_predictions.csv` et `reports/real_listing_evaluation.json` : prédictions et métriques des annonces récentes; empreinte SHA-256 du pipeline et limites de l'échantillon.
 - `mockups/*.json` : données sources et résultats par annonce.
 - `models/selected_price_pipeline.joblib` : pipeline complet pour l'inférence.
 - `models/model_card.json` : caractéristiques, versions, catégories, plages numériques d'entraînement, métriques et limites; inclut l'empreinte SHA-256 du pipeline et sépare le holdout historique du nouvel entraînement.

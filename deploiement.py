@@ -93,6 +93,9 @@ def load_model():
             "Exécutez « python modelisation.py » avant le déploiement."
         )
 
+    # Validate the file digest before deserializing a pickle-based artifact.
+    card = load_model_card()
+
     try:
         pipeline = joblib.load(MODEL_PATH)
     except Exception as exc:
@@ -100,12 +103,44 @@ def load_model():
             f"Impossible de charger le modèle entraîné : {exc}"
         ) from exc
 
-    card = load_model_card()
-    estimator = getattr(pipeline, "named_steps", {}).get("model")
+    named_steps = getattr(pipeline, "named_steps", {})
+    estimator = named_steps.get("model")
     if estimator is None:
         raise RuntimeError(
             "Le pipeline chargé ne contient pas l'étape de modèle attendue."
         )
+
+    feature_names = getattr(pipeline, "feature_names_in_", None)
+    if feature_names is None or list(feature_names) != REQUIRED_FEATURES:
+        raise RuntimeError(
+            "Le schéma d'entrée du pipeline ne correspond pas aux variables requises."
+        )
+
+    preprocessor = named_steps.get("prep")
+    fitted_transformers = getattr(preprocessor, "transformers_", None)
+    if fitted_transformers is None:
+        raise RuntimeError(
+            "Le pipeline chargé ne contient pas le prétraitement attendu."
+        )
+    transformers = {
+        name: (transformer, columns)
+        for name, transformer, columns in fitted_transformers
+    }
+    expected_transformer_columns = {
+        "num": NUMERIC_FEATURES,
+        "cat": CATEGORICAL_FEATURES,
+    }
+    for name, expected_columns in expected_transformer_columns.items():
+        if name not in transformers or list(transformers[name][1]) != expected_columns:
+            raise RuntimeError(
+                f"Le schéma de prétraitement « {name} » ne correspond pas aux métadonnées."
+            )
+    categorical_encoder = transformers["cat"][0]
+    if getattr(categorical_encoder, "handle_unknown", None) != "ignore":
+        raise RuntimeError(
+            "Le prétraitement catégoriel ne tolère pas les valeurs inconnues."
+        )
+
     if type(estimator).__name__ != card["selected_model_class"]:
         raise RuntimeError(
             "La classe du modèle dans le pipeline ne correspond pas à la fiche modèle."
@@ -679,7 +714,7 @@ def main() -> int:
         if args.sample:
             car = get_sample_car()
 
-        elif args.car:
+        elif args.car is not None:
             try:
                 car = json.loads(args.car)
             except json.JSONDecodeError as exc:

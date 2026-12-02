@@ -64,7 +64,7 @@ Le résultat du test final antérieur (125 annonces), conservé dans [data/resul
 | LOO entraînement | 19 737,45 | 34 545,57 | — | 0,7778 |
 | Test réservé, 125 annonces | 21 209,13 | 41 788,75 | 1 746 299 413,33 | 0,7427 |
 
-La MAE du test équivaut à 19,63 % du prix moyen de ce test. CV, LOO, OOB et test ont des R² comparables; la RMSE test, supérieure à la RMSE CV, indique que quelques grandes erreurs pèsent davantage que l'erreur typique. La MAE est l'écart absolu moyen en DT, la RMSE pénalise plus fortement les grandes erreurs et R² exprime la part de variance expliquée, pas un taux de précision. Le holdout n'a pas été réévalué pendant cette mise à jour.
+La MAE du test équivaut à 19,63 % du prix moyen de ce test. CV, LOO, OOB et test ont des R² comparables; la RMSE test, supérieure à la RMSE CV, indique que quelques grandes erreurs pèsent davantage que l'erreur typique. La MAE est l'écart absolu moyen en DT, la RMSE pénalise plus fortement les grandes erreurs et R² exprime la part de variance expliquée, pas un taux de précision. Le holdout n'a pas été réévalué pendant cette mise à jour. La fiche modèle conserve le SHA-256 associé à l'évaluation antérieure; il correspond au pipeline actuel, et les métriques restent explicitement historiques.
 
 ### Critères A1 et verdict
 
@@ -78,7 +78,7 @@ Le CSV historique ne contient pas la médiane des erreurs absolues ni la distrib
 
 ### Contrôle complémentaire sur de nouvelles annonces
 
-Le script `scrape_and_test_mockups.py` a évalué cinq annonces récupérées sur automobile.tn le 2 décembre 2026. Leurs cinq URLs ne figurent pas dans le CSV d'entraînement; les prédictions enregistrées ont été recalculées localement avec le pipeline courant et correspondent aux valeurs du rapport. Les cinq annonces ont une prédiction réussie, sans ligne ignorée ou en échec.
+Le script `scrape_and_test_mockups.py` a évalué cinq annonces récupérées sur automobile.tn le 2 décembre 2026. Leurs cinq URLs ne figurent pas dans le CSV d'entraînement; les prédictions enregistrées ont été recalculées localement avec le pipeline courant et correspondent aux valeurs du rapport. Les cinq annonces ont une prédiction réussie, sans ligne ignorée ou en échec. Le CSV et le résumé JSON identifient l'artefact par son SHA-256; les résultats en cache sont recalculés si cette empreinte change, et un rapport mixant plusieurs empreintes est refusé.
 
 | Marque / modèle | Prix demandé (DT) | Prix estimé (DT) | Erreur absolue (DT) | Erreur absolue (%) |
 |---|---:|---:|---:|---:|
@@ -137,7 +137,7 @@ voiture = {
 print(predict_price(voiture))
 ```
 
-Les tests exécutés avec `python -m unittest -v` couvrent le rechargement dans un processus neuf, les champs manquants, années invalides, valeurs NaN/infinies, kilométrage négatif, catégories inconnues, avertissements de plage numérique, arrondi exact et incohérence entre la fiche modèle et le pipeline.
+Les tests exécutés avec `python -m unittest discover -v` couvrent le rechargement dans un processus neuf, les champs manquants, catégories vides, années invalides, valeurs NaN/infinies, kilométrage négatif, puissance fiscale non positive, catégories inconnues, avertissements de plage numérique, arrondi exact, intégrité avant désérialisation, rechargement des mockups périmés et rejet de rapports mélangeant les versions du modèle.
 
 ## Limites et prochaines étapes
 
@@ -151,6 +151,6 @@ Les tests exécutés avec `python -m unittest -v` couvrent le rechargement dans 
 
 La mise à jour des artefacts a utilisé uniquement les 372 lignes d'entraînement pour CV, tuning, LOO et ajustement final. Le holdout de 125 lignes n'a pas été relancé; ses métriques historiques sont conservées et classées sans recalcul avec `python evaluation.py --classify-saved-baseline`. Le mode normal de `evaluation.py` bloque une seconde évaluation lorsque le CSV holdout existe.
 
-Les **12 tests** de la suite passent. Le critère A1 provisoire n'est pas respecté; le statut de démonstration reste prototype avec avertissements. La LOO demeure limitée à l'entraînement afin de protéger le test. La validation complémentaire porte sur seulement cinq annonces de la même source; elle ne suffit pas à prouver la qualité commerciale.
+Les **20 tests** de la suite passent dans l'environnement vérifié (Python 3.15.0). Le critère A1 provisoire n'est pas respecté; le statut de démonstration reste prototype avec avertissements. La LOO demeure limitée à l'entraînement afin de protéger le test. La validation complémentaire porte sur seulement cinq annonces de la même source; elle ne suffit pas à prouver la qualité commerciale.
 
 Prochaine étape : faire approuver A1 par l'équipe, augmenter le nombre d'annonces (en priorité via `MAX_PAGES` dans `main.py`), puis établir un nouveau holdout avant une prochaine évaluation complète.

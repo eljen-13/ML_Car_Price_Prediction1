@@ -21,6 +21,7 @@
         "absolute_error_dt": 24500.0,
         "percentage_error": 84.48,
         "typical_cv_mae_dt": 20264.97,
-        "warnings": []
+        "warnings": [],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
     }
 }

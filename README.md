@@ -82,6 +82,7 @@ Le déploiement rend le modèle appelable localement : pipeline complet sauvegar
 ├── evaluation.py                   # Évaluation finale sur le test réservé et figures
 ├── evaluation_criteria.json        # Critère A1 configurable, provisoire
 ├── evaluation_criteria.py          # Validation et calcul du seuil A1
+├── requirements.txt                # Dépendances directes épinglées
 ├── deploiement.py                  # Validation des entrées et fonction de prédiction
 ├── test_deploiement.py             # Tests de déploiement
 ├── scrape_and_test_mockups.py      # Évaluation complémentaire sur des annonces récentes
@@ -105,10 +106,10 @@ Les fichiers `data/` et `figures/` contiennent les sorties de la collecte et des
 
 ## Installation et exécution
 
-Utiliser Python 3 et installer les bibliothèques nécessaires aux scripts :
+Utiliser Python 3.12 ou supérieur. Les versions exactes testées dans cet environnement (Python 3.15.0) sont listées dans `requirements.txt` :
 
 ```bash
-python -m pip install pandas numpy scikit-learn joblib requests beautifulsoup4 matplotlib seaborn
+python -m pip install -r requirements.txt
 ```
 
 Depuis la racine du dépôt, l’ordre de traitement est :
@@ -120,7 +121,7 @@ python visualisation.py
 python preparation.py
 python modelisation.py
 python evaluation.py --classify-saved-baseline
-python -m unittest -v
+python -m unittest discover -v
 python deploiement.py
 ```
 
@@ -136,7 +137,7 @@ Le holdout actuel a déjà été évalué et son résultat est conservé dans `d
 python scrape_and_test_mockups.py --start-page 110 --end-page 119
 ```
 
-Le relevé courant porte sur cinq annonces distinctes du jeu d'entraînement : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408** et erreur absolue en pourcentage moyenne (MAPE) **32,62 %**. Cet échantillon de cinq annonces, issu de la même source web, est uniquement un contrôle complémentaire et ne remplace ni la CV ni le holdout.
+Le relevé courant porte sur cinq annonces distinctes du jeu d'entraînement : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408** et erreur absolue en pourcentage moyenne (MAPE) **32,62 %**. Cet échantillon de cinq annonces, issu de la même source web, est uniquement un contrôle complémentaire et ne remplace ni la CV ni le holdout. Les rapports enregistrent l'empreinte SHA-256 du pipeline; une prédiction mise en cache est recalculée localement si cette empreinte change, et un rapport refuse de mélanger plusieurs versions du modèle.
 
 ### Faire une prédiction
 

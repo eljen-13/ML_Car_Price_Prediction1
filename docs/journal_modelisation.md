@@ -176,8 +176,21 @@ Ce journal décrit le snapshot courant de 497 lignes et les artefacts produits d
 - **Actions :** `deploiement.py` charge le pipeline et la fiche modèle; `test_deploiement.py` vérifie le contrat et les cas d'usage.
 - **Décisions et justification :** Pipeline complet sérialisé; validation des entrées; avertissements pour catégories inconnues et valeurs numériques hors plage; empreinte SHA-256, classe et hyperparamètres vérifiés au chargement; prix arrondi au 100 DT; la MAE CV est présentée comme erreur historique, non comme intervalle garanti (Ch.1).
 - **Paramètres :** Pipeline RF, 372 lignes d'entraînement; plages numériques `year` 1974–2026, `mileage_km` 0–536 158 km, `fiscal_power_cv` 4–43.
-- **Résultats :** Les 12 tests de la suite passent : validations de champs, valeurs négatives/invalides, NaN/infini, catégorie inconnue, avertissements hors plage, arrondi, cohérence fiche/pipeline et rechargement en processus neuf; les tests du rapport d'annonces passent aussi. La fonction renvoie `prix_estime_dt`, `erreur_typique_dt`, `avertissements` et `modele`.
+- **Résultats :** Les 20 tests de la suite passent : validations de champs, valeurs négatives/invalides, NaN/infini, catégories inconnues, avertissements hors plage, arrondi, vérification d'intégrité avant désérialisation, cohérence fiche/pipeline et rechargement en processus neuf; les tests hors ligne du rapport d'annonces passent aussi. La fonction renvoie `prix_estime_dt`, `erreur_typique_dt`, `avertissements` et `modele`.
 - **Interprétation :** Le pipeline est techniquement appelable localement, mais le verdict d'évaluation reste **Améliorer d'abord**; les tests de fonction ne valident pas la qualité métier.
 - **Risques / problèmes :** Les catégories jamais vues, les modèles rares, la dérive de marché et l'absence d'extrapolation limitent l'usage.
 - **Pistes hors cours :** Aucune.
 - **Prochaine étape :** Faire valider les critères A1, élargir les données (augmenter `MAX_PAGES` dans `main.py`) puis reprendre un nouveau cycle CRISP-DM.
+
+## Étape C1 : audit de l'intégrité et de la traçabilité
+- **Date / commit :** 2026-12-02 / audit local de `32d230b5e4ca0ad21b400d5da306c398fbba3e4e`
+- **Phase CRISP-DM :** Evaluation et Deployment
+- **Objectif :** Vérifier l'attribution des résultats enregistrés aux artefacts exacts et empêcher qu'une version de modèle soit confondue avec une autre.
+- **Actions :** Vérification du hash avant le chargement joblib et du schéma du pipeline; ajout du SHA-256 aux prédictions et rapports d'annonces; recalcul hors ligne des mockups anciens; attribution du holdout historique à l'empreinte sauvegardée dans la fiche précédente; ajout de `requirements.txt` avec les versions installées dans l'environnement vérifié.
+- **Décisions et justification :** Le pipeline actuel a le même SHA-256 que celui de la fiche du commit parent qui contenait les métriques de holdout. Cette empreinte est enregistrée avec le holdout historique. Les cinq mockups ont été recalculés depuis leurs données locales; aucun scraping, réentraînement ou rescoring du holdout n'a été effectué.
+- **Paramètres :** Environnement de vérification : Python 3.15.0; dépendances directes épinglées dans `requirements.txt`; pipeline SHA-256 `91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d`.
+- **Résultats :** `python -m unittest discover -v` : 20 tests réussis. `python -m compileall -q .` et `git diff --check` se terminent avec le code 0. Dataset : 497 lignes, split 372/125, médiane train 75 500 DT; A1 11 325 DT. CV RF : MAE 20 264,97 ± 2 767,60 DT, RMSE 34 893,89 ± 5 529,67 DT, R² 0,7617 ± 0,0682. Holdout historique non rescored : MAE 21 209,13 DT, RMSE 41 788,75 DT, R² 0,7427. Annonces récentes séparées : 5/5, MAE 10 460 DT, RMSE 13 691,38 DT, R² 0,5408.
+- **Interprétation :** Le critère A1 reste non respecté (`critere_non_respecte`), alors que le prototype demeure démontrable avec avertissements. L'écart entre MAE train (7 649,56 DT) et CV (20 264,97 DT) signale un risque de variance, sans suffire à lui seul à prouver le surapprentissage.
+- **Risques / problèmes :** Les cinq annonces proviennent d'automobile.tn et forment un petit contrôle complémentaire; les dépendances sont épinglées mais n'ont été exercées que sur Python 3.15.0. Le seuil A1 reste en attente d'approbation de l'équipe.
+- **Pistes hors cours :** Aucune.
+- **Prochaine étape :** Faire approuver A1, élargir les annonces, puis définir un protocole et un nouveau holdout avant une prochaine évaluation complète.

@@ -831,9 +831,32 @@ def load_existing_holdout_baseline():
             serialized[key] = value.item()
         else:
             serialized[key] = value
+
+    evaluation_model_hash = None
+    model_card_path = MODELS_DIR / "model_card.json"
+    if model_card_path.is_file():
+        try:
+            with model_card_path.open(encoding="utf-8") as file:
+                previous_card = json.load(file)
+            candidate_hash = previous_card.get("model_artifact_sha256")
+            if (
+                isinstance(candidate_hash, str)
+                and len(candidate_hash) == 64
+                and all(character in "0123456789abcdef" for character in candidate_hash)
+            ):
+                evaluation_model_hash = candidate_hash
+        except (OSError, json.JSONDecodeError):
+            evaluation_model_hash = None
+
     return {
         "source": "data/resultats_modeles.csv",
         "not_rescored": True,
+        "evaluation_model_artifact_sha256": evaluation_model_hash,
+        "artifact_attribution": (
+            "sha256_recorded_in_previous_model_card"
+            if evaluation_model_hash is not None
+            else "unknown_previous_model_card_hash_unavailable"
+        ),
         "metrics_and_protocol": serialized,
     }
 

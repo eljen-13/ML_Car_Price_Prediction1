@@ -1,6 +1,7 @@
 """Focused deployment checks; run after modelisation.py and evaluation.py."""
 
 import json
+import sys
 import tempfile
 import subprocess
 import sys
@@ -10,6 +11,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
+import deploiement
 from deploiement import (
     CURRENT_YEAR,
     REQUIRED_FEATURES,
@@ -41,11 +43,27 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fuel"):
             predict_price(car)
 
+    def test_empty_categorical_fields_are_rejected(self) -> None:
+        for value in ("", "   "):
+            with self.subTest(value=value):
+                car = self.example.copy()
+                car["fuel"] = value
+                with self.assertRaisesRegex(ValueError, "fuel"):
+                    normalize_car(car)
+
     def test_negative_mileage_is_rejected(self) -> None:
         car = self.example.copy()
         car["mileage_km"] = -1
         with self.assertRaisesRegex(ValueError, "négatif"):
             normalize_car(car)
+
+    def test_non_positive_fiscal_power_is_rejected(self) -> None:
+        for value in (0, -1):
+            with self.subTest(value=value):
+                car = self.example.copy()
+                car["fiscal_power_cv"] = value
+                with self.assertRaisesRegex(ValueError, "strictement positive"):
+                    normalize_car(car)
 
     def test_invalid_year_is_rejected(self) -> None:
         for year in (1949, CURRENT_YEAR + 1, 2020.5):
@@ -130,6 +148,14 @@ class DeploymentTests(unittest.TestCase):
         actual = json.loads(completed.stdout)
         self.assertEqual(actual, expected)
 
+    def test_empty_json_argument_returns_an_error_instead_of_starting_prompt(self) -> None:
+        with (
+            patch.object(sys, "argv", ["deploiement.py", "--car", ""]),
+            patch("deploiement.interactive_mode") as interactive_mode,
+        ):
+            self.assertEqual(deploiement.main(), 1)
+            interactive_mode.assert_not_called()
+
     def test_model_card_pipeline_hash_mismatch_fails_clearly(self) -> None:
         card = load_model_card().copy()
         card["model_artifact_sha256"] = "0" * 64
@@ -145,6 +171,27 @@ class DeploymentTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "ne correspond pas"):
                     load_model_card()
                 load_model_card.cache_clear()
+
+    def test_hash_is_checked_before_pipeline_deserialization(self) -> None:
+        card = load_model_card().copy()
+        card["model_artifact_sha256"] = "0" * 64
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            card_path = Path(temporary_directory) / "model_card.json"
+            card_path.write_text(json.dumps(card), encoding="utf-8")
+            with (
+                patch.object(deploiement, "MODEL_CARD_PATH", card_path),
+                patch("deploiement.joblib.load") as joblib_load,
+            ):
+                load_model.cache_clear()
+                load_model_card.cache_clear()
+                try:
+                    with self.assertRaisesRegex(RuntimeError, "ne correspond pas"):
+                        load_model()
+                    joblib_load.assert_not_called()
+                finally:
+                    load_model.cache_clear()
+                    load_model_card.cache_clear()
 
 
 if __name__ == "__main__":

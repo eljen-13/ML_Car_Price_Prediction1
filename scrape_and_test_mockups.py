@@ -22,7 +22,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import main as scraper
 
 # Reuse the existing deployment/prediction functions.
-from deploiement import predict_price, REQUIRED_FEATURES
+from deploiement import load_model_card, predict_price, REQUIRED_FEATURES
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -47,7 +47,11 @@ def load_training_urls():
             "Training dataset does not contain a 'source_url' column."
         )
 
-    urls = set(df["source_url"].dropna().astype(str))
+    urls = {
+        url.strip()
+        for url in df["source_url"].dropna().astype(str)
+        if url.strip()
+    }
 
     if not urls:
         raise ValueError(
@@ -201,6 +205,7 @@ def process_mockups(cars):
 
     print("\n========== MODEL TESTING ==========")
 
+    model_hash = load_model_card()["model_artifact_sha256"]
     MOCKUPS_DIR.mkdir(parents=True, exist_ok=True)
 
     results = []
@@ -235,8 +240,20 @@ def process_mockups(cars):
             car = mockup["listing"]
             test_result = mockup["model_test"]
 
+            if test_result.get("model_artifact_sha256") != model_hash:
+                print(
+                    f"Recalculating cached prediction with current model: {filename}"
+                )
+                test_result = test_car(car)
+                test_result["model_artifact_sha256"] = model_hash
+                save_json(
+                    {"listing": car, "model_test": test_result},
+                    json_path,
+                )
+
         else:
             test_result = test_car(car)
+            test_result["model_artifact_sha256"] = model_hash
 
             mockup = {
                 "listing": car,
@@ -279,6 +296,7 @@ def report_row(filename, car, test_result):
         "predicted_price_dt": test_result.get("predicted_price_dt"),
         "absolute_error_dt": test_result.get("absolute_error_dt"),
         "percentage_error": test_result.get("percentage_error"),
+        "model_artifact_sha256": test_result.get("model_artifact_sha256"),
         "status": test_result["status"],
         "reason": test_result.get("reason"),
         "warnings": " | ".join(test_result.get("warnings", []))
@@ -290,6 +308,24 @@ def generate_report(results):
 
     if not results:
         raise ValueError("No listing results are available for the report.")
+
+    model_hashes = {
+        row.get("model_artifact_sha256")
+        for row in results
+    }
+    if len(model_hashes) != 1:
+        raise ValueError(
+            "Cannot combine real-listing results from different model artifacts."
+        )
+    model_hash = next(iter(model_hashes))
+    if (
+        not isinstance(model_hash, str)
+        or len(model_hash) != 64
+        or any(character not in "0123456789abcdef" for character in model_hash)
+    ):
+        raise ValueError(
+            "Real-listing results must identify their model artifact by SHA-256."
+        )
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -317,6 +353,9 @@ def generate_report(results):
 
     report = {
         "evaluation_date": datetime.now().isoformat(),
+        "report_scope": "supplementary_demonstration_not_holdout",
+        "model_artifact_sha256": model_hash,
+        "total_listings": int(len(df)),
         "successful_predictions": int(len(successful)),
         "skipped_or_failed": int(len(df) - len(successful)),
         "mae_dt": round(float(mae), 2),
@@ -333,7 +372,14 @@ def generate_report(results):
         ),
         "worst_prediction_error_dt": round(
             float(successful["absolute_error_dt"].max()), 2
-        )
+        ),
+        "sample_size_note": (
+            f"Small supplementary sample (n={len(successful)} successful listings); "
+            "not a substitute for cross-validation or the reserved holdout."
+        ),
+        "source_limitation_note": (
+            "All listings come from automobile.tn, the same source as the training data."
+        ),
     }
 
     json_path = REPORT_DIR / "real_listing_evaluation.json"

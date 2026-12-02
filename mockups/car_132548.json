@@ -22,7 +22,8 @@
         "percentage_error": 26.67,
         "typical_cv_mae_dt": 20264.97,
         "warnings": [
-            "Unseen model: 'Transit Custom'. The prediction may be less reliable."
-        ]
+            "Valeur jamais observée pour « model » : « Transit Custom ». L'estimation est moins fiable."
+        ],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
     }
 }

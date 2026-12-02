@@ -51,3 +51,9 @@
 - **Alternatives considérées :** fusionner ces annonces aux données d'entraînement avant leur évaluation, ou présenter cinq résultats comme une mesure de généralisation définitive.
 - **Motif :** les URLs vérifiées ne se trouvent pas dans le CSV brut d'entraînement; elles apportent un contrôle sur des annonces récentes sans réentraîner le modèle. Leur petit nombre et leur source unique limitent cependant les conclusions.
 - **Résultat :** 5/5 prédictions réussies; MAE 10 460 DT, RMSE 13 691,38 DT, R² 0,5408 et MAPE 32,62 %. Ces chiffres ne remplacent pas le holdout ni la CV.
+
+## ADR-010 — Attribuer chaque résultat au pipeline exact
+- **Décision :** conserver le SHA-256 du pipeline avec le holdout historique et chaque prédiction d'annonce récente. Recalculer les mockups locaux lorsque leur empreinte est ancienne et refuser les rapports qui mélangent plusieurs versions.
+- **Alternatives considérées :** réutiliser toute prédiction enregistrée sans vérifier sa version ou supprimer manuellement les anciens mockups après chaque entraînement.
+- **Motif :** rendre les résultats historiques auditables et éviter de présenter des prédictions d'un ancien modèle comme celles du modèle courant.
+- **Résultat :** le holdout historique est attribué à son empreinte d'origine; les cinq mockups existants sont recalculés hors ligne et le rapport identifie l'artefact utilisé.

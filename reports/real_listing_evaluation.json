@@ -1,5 +1,8 @@
 {
-    "evaluation_date": "2026-12-02T21:34:18.759936",
+    "evaluation_date": "2026-12-02T22:31:59.949225",
+    "report_scope": "supplementary_demonstration_not_holdout",
+    "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d",
+    "total_listings": 5,
     "successful_predictions": 5,
     "skipped_or_failed": 0,
     "mae_dt": 10460.0,
@@ -8,5 +11,7 @@
     "mean_percentage_error": 32.62,
     "median_absolute_error_dt": 10100.0,
     "best_prediction_error_dt": 600.0,
-    "worst_prediction_error_dt": 24500.0
+    "worst_prediction_error_dt": 24500.0,
+    "sample_size_note": "Small supplementary sample (n=5 successful listings); not a substitute for cross-validation or the reserved holdout.",
+    "source_limitation_note": "All listings come from automobile.tn, the same source as the training data."
 }

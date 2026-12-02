@@ -1,6 +1,6 @@
-﻿filename,source_url,brand,model,year,mileage_km,actual_price_dt,predicted_price_dt,absolute_error_dt,percentage_error,status,reason,warnings
-car_132550.json,https://www.automobile.tn/fr/occasion/volkswagen/t-roc/132550,Volkswagen,T Roc,2021,162000,74000.0,74600,600.0,0.81,SUCCESS,,
-car_132548.json,https://www.automobile.tn/fr/occasion/ford/transit-custom/132548,Ford,Transit Custom,2017,90000,57000.0,72200,15200.0,26.67,SUCCESS,,Unseen model: 'Transit Custom'. The prediction may be less reliable.
-car_132265.json,https://www.automobile.tn/fr/occasion/nissan/juke/132265,Nissan,Juke,2021,113000,62000.0,60100,1900.0,3.06,SUCCESS,,
-car_132406.json,https://www.automobile.tn/fr/occasion/volkswagen/passat/132406,Volkswagen,Passat,2008,144000,29000.0,53500,24500.0,84.48,SUCCESS,,
-car_132547.json,https://www.automobile.tn/fr/occasion/peugeot/301/132547,Peugeot,301,2013,290000,21000.0,31100,10100.0,48.1,SUCCESS,,Unseen model: '301'. The prediction may be less reliable.
+﻿filename,source_url,brand,model,year,mileage_km,actual_price_dt,predicted_price_dt,absolute_error_dt,percentage_error,model_artifact_sha256,status,reason,warnings
+car_132265.json,https://www.automobile.tn/fr/occasion/nissan/juke/132265,Nissan,Juke,2021,113000,62000.0,60100,1900.0,3.06,91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d,SUCCESS,,
+car_132406.json,https://www.automobile.tn/fr/occasion/volkswagen/passat/132406,Volkswagen,Passat,2008,144000,29000.0,53500,24500.0,84.48,91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d,SUCCESS,,
+car_132547.json,https://www.automobile.tn/fr/occasion/peugeot/301/132547,Peugeot,301,2013,290000,21000.0,31100,10100.0,48.1,91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d,SUCCESS,,Valeur jamais observée pour « model » : « 301 ». L'estimation est moins fiable.
+car_132548.json,https://www.automobile.tn/fr/occasion/ford/transit-custom/132548,Ford,Transit Custom,2017,90000,57000.0,72200,15200.0,26.67,91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d,SUCCESS,,Valeur jamais observée pour « model » : « Transit Custom ». L'estimation est moins fiable.
+car_132550.json,https://www.automobile.tn/fr/occasion/volkswagen/t-roc/132550,Volkswagen,T Roc,2021,162000,74000.0,74600,600.0,0.81,91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d,SUCCESS,,
