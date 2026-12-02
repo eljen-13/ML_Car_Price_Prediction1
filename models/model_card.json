@@ -1,0 +1,162 @@
+{
+  "training_date": "2026-12-02",
+  "library_versions": {
+    "python": "3.15.0",
+    "pandas": "3.1.0",
+    "scikit_learn": "1.9.1"
+  },
+  "feature_types": {
+    "numeric": [
+      "year",
+      "mileage_km",
+      "fiscal_power_cv"
+    ],
+    "categorical": [
+      "brand",
+      "model",
+      "fuel",
+      "transmission",
+      "drivetrain"
+    ]
+  },
+  "training_rows": 27,
+  "training_price_range_dt": [
+    23000.0,
+    165000.0
+  ],
+  "categories_seen_in_training": {
+    "brand": [
+      "Audi",
+      "Bmw",
+      "Chevrolet",
+      "Dacia",
+      "Fiat",
+      "Great Wall",
+      "Hyundai",
+      "Jeep",
+      "Kia",
+      "Mercedes Benz",
+      "Mg",
+      "Nissan",
+      "Peugeot",
+      "Renault",
+      "Ssangyong",
+      "Volkswagen",
+      "Volvo"
+    ],
+    "model": [
+      "3 Hybride",
+      "3008",
+      "Actyon Sports",
+      "C30",
+      "Captur",
+      "Classe E",
+      "Classe S",
+      "Compass",
+      "Duster",
+      "Fiorino",
+      "I20",
+      "Landtrek Double Cabine",
+      "Malibu",
+      "Passat",
+      "Picanto",
+      "Q2",
+      "Q3 Sportback",
+      "Qashqai",
+      "Serie 1 5P",
+      "Serie 3",
+      "Tucson",
+      "Xc40"
+    ],
+    "fuel": [
+      "Diesel",
+      "Essence",
+      "Hybride essence",
+      "Hybride léger essence",
+      "Hybride rechargeable essence"
+    ],
+    "transmission": [
+      "Automatique",
+      "Manuelle"
+    ],
+    "drivetrain": [
+      "Intégrale",
+      "Propulsion",
+      "Traction"
+    ]
+  },
+  "selected_model": "KNN",
+  "selected_hyperparameters": {
+    "algorithm": "auto",
+    "leaf_size": 30,
+    "metric": "minkowski",
+    "metric_params": null,
+    "n_jobs": null,
+    "n_neighbors": 2,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "random_forest_best_hyperparameters": {
+    "model__max_depth": null,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 1,
+    "model__n_estimators": 300
+  },
+  "validation": {
+    "train_test_split": {
+      "test_size": 0.25,
+      "random_state": 42,
+      "training_rows": 27,
+      "reserved_test_rows": 9
+    },
+    "cv_folds": 5,
+    "cv_random_state": 42,
+    "loo_scope": "training_only"
+  },
+  "metrics": {
+    "selected_cv": {
+      "mae_mean_dt": 12598.333333333334,
+      "mae_std_dt": 5505.306530975365,
+      "rmse_mean_dt": 17180.263600904156,
+      "rmse_std_dt": 7934.586269624549,
+      "r2_mean": 0.25062169143621765,
+      "r2_std": 0.8682661137068389,
+      "train_mae_mean_dt": 9098.593073593072
+    },
+    "selected_loo_training": {
+      "mae_dt": 14100.0,
+      "rmse_dt": 19514.38690546788,
+      "r2": 0.6321631812207005
+    },
+    "random_forest_oob_r2": 0.3772378549956975,
+    "holdout_test": {
+      "protocol": "CV 5 plis sur entraînement; test hold-out 25% évalué une seule fois après sélection",
+      "rows": 9,
+      "mae_dt": 25316.666666666668,
+      "rmse_dt": 35317.78352803773,
+      "mse_dt2": 1247345833.3333333,
+      "r2": 0.40561758816372306,
+      "relative_mae_of_test_mean": 0.3141025641025641
+    }
+  },
+  "random_forest_aggregated_importance": {
+    "model": 0.2053852597624121,
+    "fuel": 0.17264012212700688,
+    "brand": 0.17017340132133338,
+    "mileage_km": 0.1294353760750291,
+    "year": 0.11224286803154918,
+    "fiscal_power_cv": 0.10376194340282101,
+    "transmission": 0.06773676779946375,
+    "drivetrain": 0.038624261480384614
+  },
+  "known_limits": [
+    "Jeu de données de petite taille, issu d'une seule source.",
+    "Les prix sont des prix demandés et non des prix de vente.",
+    "Les marques et modèles rares sont peu représentés.",
+    "Les performances peuvent évoluer avec le marché.",
+    "Un modèle basé sur les arbres ne peut pas extrapoler au-delà des prix observés."
+  ],
+  "model_file": "models\\selected_price_pipeline.joblib",
+  "evaluation_verdict": "Améliorer d'abord",
+  "a1_proposed_mae_threshold_dt": 8775.0
+}

@@ -48,25 +48,25 @@ Les contrôles du journal signalent des valeurs atypiques avec la règle IQR, ma
 
 ### 4. Modélisation (*Modeling*)
 
-`modelisation.py` compare actuellement une régression linéaire et une forêt aléatoire (*Random Forest*). Le script sépare les données avec un jeu de test de 25 % (`random_state=42`), applique une standardisation aux variables numériques et un encodage one-hot aux variables catégorielles à l’intérieur d’un pipeline, puis ajuste chaque modèle sur l’ensemble d’entraînement.
+`modelisation.py` vérifie le jeu préparé puis sépare les données avec un jeu de test de 25 % (`random_state=42`). Les modèles sont comparés sur cinq plis K-fold dans le seul jeu d’entraînement. Les transformations sont intégrées aux pipelines et donc ajustées à l’intérieur des plis : standardisation pour les modèles linéaires, Min-Max pour KNN, aucune mise à l’échelle pour les arbres et la forêt. Les catégories sont encodées par one-hot avec prise en charge des catégories inconnues.
 
-Cette version est une base de travail : elle n’effectue pas encore de validation croisée, de recherche systématique d’hyperparamètres ni d’estimation OOB de la forêt. Le petit nombre d’annonces rend ces compléments importants avant de tirer des conclusions.
+Les candidats comparés sont DummyRegressor, régression linéaire et polynomiale de degré 2, KNN, arbre de décision et Random Forest. KNN, arbre et forêt sont réglés par recherche en grille sur les plis d’entraînement. La grille complète de la forêt est enregistrée. Un Leave-One-Out secondaire est calculé uniquement sur l’entraînement pour garder le jeu de test indépendant. Le script choisit parmi les modèles dont la MAE CV est à un écart-type du meilleur, en privilégiant la famille la plus simple. La forêt utilise le bootstrap, un sous-ensemble aléatoire d’attributs par séparation, la moyenne des prédictions et le score OOB.
 
 ### 5. Évaluation (*Evaluation*)
 
-Le script actuel calcule la **MAE**, la **RMSE** et le **R²** sur le jeu de test, puis enregistre les résultats dans `data/resultats_modeles.csv`.
+`evaluation.py` charge le pipeline sélectionné et évalue ses prédictions sur le test réservé, une fois la modélisation terminée. Il rapporte CV, LOO, OOB pour la forêt et les métriques du test, puis enregistre les résultats dans `data/resultats_modeles.csv`. Le test ne sert pas au choix du modèle ou de ses hyperparamètres.
 
 - **MAE (DT)** : moyenne des écarts absolus entre prédictions et prix observés.
 - **RMSE (DT)** : erreur quadratique moyenne ramenée à la même unité; elle pénalise davantage les grandes erreurs.
 - **R²** : part de la variation des prix expliquée par le modèle; ce n’est pas un taux de précision.
 
-Une seule séparation avec peu d’observations de test donne une mesure très variable. Le protocole visé pour la suite est d’utiliser la validation croisée pour comparer les modèles, de rapporter la variabilité entre plis, puis de n’évaluer le test final qu’une seule fois. La section A1 du journal propose aussi un seuil de MAE à valider avec l’équipe; ce n’est pas encore un objectif métier approuvé.
+Une seule séparation avec peu d’observations de test donne une mesure très variable. Le protocole A2 réserve neuf observations au test final et utilise la validation croisée sur les 27 observations d’entraînement pour comparer les modèles. La section A1 propose un seuil de MAE relative de 15 % à valider avec l’équipe; ce n’est pas encore un objectif métier approuvé.
 
 ### 6. Déploiement (*Deployment*)
 
 Le déploiement rendrait le modèle utilisable : sauvegarde du pipeline complet, fonction de prédiction, validation des entrées, documentation des limites et vérifications de reproductibilité.
 
-**État actuel :** aucun modèle sauvegardé ni script de prédiction utilisateur n’est encore fourni. La sortie actuelle de `modelisation.py` est un fichier de métriques, pas une application de prédiction. Il faudra éviter toute promesse d’utilisation opérationnelle avant d’avoir complété cette phase et évalué la robustesse.
+`deploiement.py` charge le pipeline sauvegardé, valide les champs et valeurs d’entrée, prévient si une catégorie n’a pas été vue à l’entraînement et renvoie le prix arrondi au 100 DT le plus proche avec la MAE CV comme erreur typique. `test_deploiement.py` vérifie les cas d’entrée et le rechargement dans un nouveau processus. Cette estimation reste indicative, vu la taille et la couverture limitées des données.
 
 ## Structure du dépôt
 
@@ -76,13 +76,19 @@ Le déploiement rendrait le modèle utilisable : sauvegarde du pipeline complet,
 ├── analyse.py                      # Contrôles et statistiques descriptives
 ├── visualisation.py                # Graphiques exploratoires
 ├── preparation.py                  # Nettoyage et création du jeu préparé
-├── modelisation.py                 # Pipelines, entraînement et comparaison initiale
+├── modelisation.py                 # Comparaison CV, réglage et sauvegarde du pipeline
+├── evaluation.py                   # Évaluation finale sur le test réservé et figures
+├── deploiement.py                  # Validation des entrées et fonction de prédiction
+├── test_deploiement.py             # Tests de déploiement
+├── README_modelisation.md          # Guide d'exécution des phases Modeling–Deployment
 ├── data/
 │   ├── dataset_voitures_tunisie.csv # Données brutes collectées
 │   └── dataset_prepare.csv          # Données pour la modélisation
+├── models/                          # Pipeline entraîné et fiche modèle
 ├── figures/                         # Graphiques générés
 └── docs/
-    └── journal_modelisation.md      # Journal des étapes A0 et A1
+    ├── journal_modelisation.md      # Journal de modélisation, évaluation et déploiement
+    └── decisions.md                 # Décisions principales du projet
 ```
 
 Les fichiers `data/` et `figures/` contiennent les sorties de la collecte et des analyses; une nouvelle exécution peut les remplacer ou les mettre à jour.
@@ -92,7 +98,7 @@ Les fichiers `data/` et `figures/` contiennent les sorties de la collecte et des
 Utiliser Python 3 et installer les bibliothèques nécessaires aux scripts :
 
 ```bash
-python -m pip install pandas numpy scikit-learn requests beautifulsoup4 matplotlib seaborn
+python -m pip install pandas numpy scikit-learn joblib requests beautifulsoup4 matplotlib seaborn
 ```
 
 Depuis la racine du dépôt, l’ordre de traitement est :
@@ -103,22 +109,52 @@ python analyse.py
 python visualisation.py
 python preparation.py
 python modelisation.py
+python evaluation.py
+python -m unittest test_deploiement.py
+python deploiement.py
 ```
 
 `main.py` nécessite une connexion Internet et interroge automobile.tn. Il réécrit le fichier brut lorsqu’il collecte des annonces; ne le lancer que si une nouvelle collecte est voulue. Pour travailler sur les CSV déjà présents sans relancer la collecte, commencer par `python analyse.py`, puis exécuter les scripts suivants dans l’ordre.
+
+Les étapes `evaluation.py`, les tests et `deploiement.py` nécessitent que `modelisation.py` ait créé le pipeline et la fiche modèle.
+
+### Faire une prédiction
+
+La fonction `predict_price` de `deploiement.py` accepte un dictionnaire avec `brand`, `model`, `year`, `mileage_km`, `fuel`, `transmission`, `fiscal_power_cv` et `drivetrain`. Exemple d’appel en Python :
+
+```python
+from deploiement import predict_price
+
+voiture = {
+    "brand": "Volkswagen",
+    "model": "Passat",
+    "year": 2017,
+    "mileage_km": 400000,
+    "fuel": "Essence",
+    "transmission": "Manuelle",
+    "fiscal_power_cv": 7,
+    "drivetrain": "Traction",
+}
+print(predict_price(voiture))
+```
+
+Le résultat contient `prix_estime_dt`, `erreur_typique_dt` (MAE CV) et `avertissements`. Une catégorie absente de l’entraînement produit un avertissement. Ne pas se fier à l’estimation pour un modèle rare, une voiture hors des caractéristiques observées, ou une décision de vente sans vérification indépendante.
 
 ### Fichiers produits
 
 - `main.py` : `data/dataset_voitures_tunisie.csv`
 - `preparation.py` : `data/dataset_prepare.csv`
 - `visualisation.py` : graphiques exploratoires `figures/01_distribution_prix.png`, `figures/02_annee_prix.png`, `figures/03_kilometrage_prix.png` et `figures/04_repartition_carburant.png`
-- `modelisation.py` : `data/resultats_modeles.csv` et les métriques affichées dans le terminal
+- `modelisation.py` : `data/comparaison_cv.csv`, `data/grille_random_forest.csv`, `data/importance_random_forest.csv`, `models/selected_price_pipeline.joblib` et `models/model_card.json`
+- `evaluation.py` : `data/resultats_modeles.csv`, `data/erreurs_test.csv`, `figures/prix_reel_vs_estime.png`, `figures/erreur_absolue_test.png`, `figures/mae_validation_croisee.png` et `figures/importance_random_forest.png`
 
 ## État d’avancement
 
 - **A0 — contrôle préliminaire :** documenté dans `docs/journal_modelisation.md`; les constats sont attachés au fichier préparé examiné.
 - **A1 — critères de succès :** proposition de MAE relative à valider avec l’équipe, consignée dans le journal.
-- **A2 et phases suivantes :** protocole de validation, comparaison renforcée, évaluation complète et déploiement restent à réaliser.
+- **A2 — stratégie de validation :** séparation et protocoles CV documentés dans le journal et vérifiés par `modelisation.py`.
+- **A3 à C — modélisation, évaluation et déploiement :** implémentés, vérifiés et documentés. Le modèle retenu est KNN (`k=2`), avec MAE CV de **12 598 ± 5 505 DT** et MAE test de **25 317 DT** sur 9 annonces. Le verdict est **Améliorer d'abord** : le seuil A1 proposé de 8 775 DT n’est pas atteint, et l’échantillon est trop petit pour une mise en production fiable.
+- **Amélioration prioritaire :** recueillir davantage d’annonces (augmenter `MAX_PAGES` dans `main.py`) puis refaire le protocole de validation.
 
 ## Limites à garder en tête
 

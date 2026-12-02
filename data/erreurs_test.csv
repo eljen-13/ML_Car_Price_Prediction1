@@ -1,0 +1,6 @@
+brand,model,year,prix_reel_dt,prix_predit_dt,erreur_absolue_dt
+Bmw,Serie 3,2024,139500,53500.0,86000.0
+Mercedes Benz,Classe C,2022,175000,131500.0,43500.0
+Peugeot,3008,2022,70000,45500.0,24500.0
+Volkswagen,Golf 8,2021,90000,113950.0,23950.0
+Ssangyong,Tivoli,2018,42000,65000.0,23000.0
