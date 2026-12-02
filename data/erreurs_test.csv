@@ -1,6 +1,6 @@
 brand,model,year,prix_reel_dt,prix_predit_dt,erreur_absolue_dt
-Bmw,Serie 3,2024,139500,53500.0,86000.0
-Mercedes Benz,Classe C,2022,175000,131500.0,43500.0
-Peugeot,3008,2022,70000,45500.0,24500.0
-Volkswagen,Golf 8,2021,90000,113950.0,23950.0
-Ssangyong,Tivoli,2018,42000,65000.0,23000.0
+Bmw,Xm,2026,615000,262963.5,352036.5
+Audi,A5 Berline,2026,185000,328060.0,143060.0
+Land Rover,Range Rover Evoque,2021,205000,119684.0,85316.0
+Volkswagen,Id.4,2025,125000,201570.0,76570.0
+Audi,Q3 Sportback,2026,210000,143604.9,66395.1

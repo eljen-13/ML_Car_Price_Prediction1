@@ -1,0 +1,26 @@
+{
+    "listing": {
+        "brand": "Volkswagen",
+        "model": "T Roc",
+        "year": 2021,
+        "mileage_km": 162000,
+        "fuel": "Essence",
+        "transmission": "Manuelle",
+        "fiscal_power_cv": 6,
+        "drivetrain": "Intégrale",
+        "price_dt": 74000,
+        "source_url": "https://www.automobile.tn/fr/occasion/volkswagen/t-roc/132550",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T21:12:10.967457"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 74000.0,
+        "predicted_price_dt": 74600,
+        "absolute_error_dt": 600.0,
+        "percentage_error": 0.81,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": []
+    }
+}

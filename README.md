@@ -18,7 +18,7 @@ La cible à prédire est `price_dt`. Les variables explicatives sont :
 | `drivetrain` | Catégorielle | Type de transmission aux roues |
 | `price_dt` | Cible numérique | Prix demandé, en DT |
 
-Le périmètre actuel est un petit jeu d’annonces collectées sur une seule source. Le nombre d’observations et leur composition peuvent changer lors d’une nouvelle collecte. Les valeurs extrêmes et les modèles rares sont donc à interpréter avec prudence.
+Le snapshot actuellement préparé contient 497 annonces, issues d’un seul site; le fichier brut en contient 500. Le nombre d’observations et leur composition peuvent changer lors d’une nouvelle collecte. La médiane du prix demandé est de 78 000 DT (étendue : 17 900 à 615 000 DT). Malgré cet enrichissement, les modèles rares et les valeurs extrêmes restent à interpréter avec prudence.
 
 ## Parcours CRISP-DM
 
@@ -48,9 +48,9 @@ Les contrôles du journal signalent des valeurs atypiques avec la règle IQR, ma
 
 ### 4. Modélisation (*Modeling*)
 
-`modelisation.py` vérifie le jeu préparé puis sépare les données avec un jeu de test de 25 % (`random_state=42`). Les modèles sont comparés sur cinq plis K-fold dans le seul jeu d’entraînement. Les transformations sont intégrées aux pipelines et donc ajustées à l’intérieur des plis : standardisation pour les modèles linéaires, Min-Max pour KNN, aucune mise à l’échelle pour les arbres et la forêt. Les catégories sont encodées par one-hot avec prise en charge des catégories inconnues.
+`modelisation.py` vérifie le jeu préparé puis sépare les données avec un jeu de test de 25 % (`random_state=42`), soit 372 lignes d’entraînement et 125 de test pour le snapshot actuel. Les modèles sont comparés sur cinq plis K-fold dans le seul jeu d’entraînement. Les transformations sont intégrées aux pipelines et donc ajustées à l’intérieur des plis : standardisation pour les modèles linéaires, Min-Max pour KNN, aucune mise à l’échelle pour les arbres et la forêt. Les catégories sont encodées par one-hot avec prise en charge des catégories inconnues.
 
-Les candidats comparés sont DummyRegressor, régression linéaire et polynomiale de degré 2, KNN, arbre de décision et Random Forest. KNN, arbre et forêt sont réglés par recherche en grille sur les plis d’entraînement. La grille complète de la forêt est enregistrée. Un Leave-One-Out secondaire est calculé uniquement sur l’entraînement pour garder le jeu de test indépendant. Le script choisit parmi les modèles dont la MAE CV est à un écart-type du meilleur, en privilégiant la famille la plus simple. La forêt utilise le bootstrap, un sous-ensemble aléatoire d’attributs par séparation, la moyenne des prédictions et le score OOB.
+Les candidats comparés sont DummyRegressor, régression linéaire et polynomiale de degré 2, KNN, arbre de décision et Random Forest. KNN, arbre et forêt sont réglés par recherche en grille sur les plis d’entraînement. Un Leave-One-Out secondaire est calculé uniquement sur l’entraînement pour garder le jeu de test indépendant. Le choix du modèle suit la règle à un écart-type implémentée dans le script; le résultat actuel retient le Random Forest. Sa recherche exportée contient 16 configurations. La forêt utilise le bootstrap, un sous-ensemble d’attributs par séparation, la moyenne des prédictions et le score OOB.
 
 ### 5. Évaluation (*Evaluation*)
 
@@ -60,11 +60,11 @@ Les candidats comparés sont DummyRegressor, régression linéaire et polynomial
 - **RMSE (DT)** : erreur quadratique moyenne ramenée à la même unité; elle pénalise davantage les grandes erreurs.
 - **R²** : part de la variation des prix expliquée par le modèle; ce n’est pas un taux de précision.
 
-Une seule séparation avec peu d’observations de test donne une mesure très variable. Le protocole A2 réserve neuf observations au test final et utilise la validation croisée sur les 27 observations d’entraînement pour comparer les modèles. La section A1 propose un seuil de MAE relative de 15 % à valider avec l’équipe; ce n’est pas encore un objectif métier approuvé.
+Le test hold-out actuel contient 125 annonces; la mesure reste dépendante d’une seule séparation. La section A1 avait proposé 8 775 DT à partir de la médiane de l’ancien snapshot (58 500 DT). Après l’extension des données, 15 % de la médiane actuelle (78 000 DT) correspond à 11 700 DT; ce nouveau repère doit être validé avant une prochaine évaluation et n’a pas remplacé rétroactivement le seuil utilisé pour les résultats présents.
 
 ### 6. Déploiement (*Deployment*)
 
-Le déploiement rendrait le modèle utilisable : sauvegarde du pipeline complet, fonction de prédiction, validation des entrées, documentation des limites et vérifications de reproductibilité.
+Le déploiement rend le modèle appelable localement : pipeline complet sauvegardé, fonction de prédiction, validation des entrées, avertissements sur les modalités inconnues et vérifications de reproductibilité.
 
 `deploiement.py` charge le pipeline sauvegardé, valide les champs et valeurs d’entrée, prévient si une catégorie n’a pas été vue à l’entraînement et renvoie le prix arrondi au 100 DT le plus proche avec la MAE CV comme erreur typique. `test_deploiement.py` vérifie les cas d’entrée et le rechargement dans un nouveau processus. Cette estimation reste indicative, vu la taille et la couverture limitées des données.
 
@@ -80,15 +80,20 @@ Le déploiement rendrait le modèle utilisable : sauvegarde du pipeline complet,
 ├── evaluation.py                   # Évaluation finale sur le test réservé et figures
 ├── deploiement.py                  # Validation des entrées et fonction de prédiction
 ├── test_deploiement.py             # Tests de déploiement
+├── scrape_and_test_mockups.py      # Évaluation complémentaire sur des annonces récentes
 ├── README_modelisation.md          # Guide d'exécution des phases Modeling–Deployment
+├── test_real_listing_report.py     # Tests hors ligne du rapport d'annonces
 ├── data/
 │   ├── dataset_voitures_tunisie.csv # Données brutes collectées
 │   └── dataset_prepare.csv          # Données pour la modélisation
+├── mockups/                         # Annonces récentes et résultats individuels
+├── reports/                         # Résultats agrégés sur ces annonces
 ├── models/                          # Pipeline entraîné et fiche modèle
 ├── figures/                         # Graphiques générés
 └── docs/
     ├── journal_modelisation.md      # Journal de modélisation, évaluation et déploiement
-    └── decisions.md                 # Décisions principales du projet
+    ├── decisions.md                 # Décisions principales du projet
+    └── rapport_modelisation.md      # Rapport des résultats actuels
 ```
 
 Les fichiers `data/` et `figures/` contiennent les sorties de la collecte et des analyses; une nouvelle exécution peut les remplacer ou les mettre à jour.
@@ -110,13 +115,23 @@ python visualisation.py
 python preparation.py
 python modelisation.py
 python evaluation.py
-python -m unittest test_deploiement.py
+python -m unittest -v test_deploiement test_real_listing_report
 python deploiement.py
 ```
 
 `main.py` nécessite une connexion Internet et interroge automobile.tn. Il réécrit le fichier brut lorsqu’il collecte des annonces; ne le lancer que si une nouvelle collecte est voulue. Pour travailler sur les CSV déjà présents sans relancer la collecte, commencer par `python analyse.py`, puis exécuter les scripts suivants dans l’ordre.
 
-Les étapes `evaluation.py`, les tests et `deploiement.py` nécessitent que `modelisation.py` ait créé le pipeline et la fiche modèle.
+`evaluation.py` doit être exécuté une seule fois après la sélection du modèle : il réutilise le même split hold-out déterministe et ne possède pas de garde empêchant une nouvelle consultation du test. Les tests et `deploiement.py` nécessitent que `modelisation.py` ait créé le pipeline et la fiche modèle.
+
+### Évaluation complémentaire sur annonces récentes
+
+`scrape_and_test_mockups.py` collecte des annonces de pages choisies (par défaut 110–119), évite les URLs présentes dans le jeu d'entraînement, puis teste le modèle sauvegardé sans le réentraîner. Cette commande nécessite Internet et écrit dans `mockups/` et `reports/`; elle ne modifie pas les CSV d'entraînement :
+
+```bash
+python scrape_and_test_mockups.py --start-page 110 --end-page 119
+```
+
+Le relevé courant porte sur cinq annonces distinctes du jeu d'entraînement : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408** et erreur absolue en pourcentage moyenne (MAPE) **32,62 %**. Cet échantillon de cinq annonces, issu de la même source web, est uniquement un contrôle complémentaire et ne remplace ni la CV ni le holdout.
 
 ### Faire une prédiction
 
@@ -138,7 +153,7 @@ voiture = {
 print(predict_price(voiture))
 ```
 
-Le résultat contient `prix_estime_dt`, `erreur_typique_dt` (MAE CV) et `avertissements`. Une catégorie absente de l’entraînement produit un avertissement. Ne pas se fier à l’estimation pour un modèle rare, une voiture hors des caractéristiques observées, ou une décision de vente sans vérification indépendante.
+Le résultat contient `prix_estime_dt` (arrondi au 100 DT), `erreur_typique_dt` (MAE CV), `avertissements` et `modele`. Une catégorie absente de l’entraînement produit un avertissement. Ne pas se fier à l’estimation pour un modèle rare, une voiture hors des caractéristiques observées, ou une décision de vente sans vérification indépendante.
 
 ### Fichiers produits
 
@@ -150,15 +165,17 @@ Le résultat contient `prix_estime_dt`, `erreur_typique_dt` (MAE CV) et `avertis
 
 ## État d’avancement
 
-- **A0 — contrôle préliminaire :** documenté dans `docs/journal_modelisation.md`; les constats sont attachés au fichier préparé examiné.
-- **A1 — critères de succès :** proposition de MAE relative à valider avec l’équipe, consignée dans le journal.
-- **A2 — stratégie de validation :** séparation et protocoles CV documentés dans le journal et vérifiés par `modelisation.py`.
-- **A3 à C — modélisation, évaluation et déploiement :** implémentés, vérifiés et documentés. Le modèle retenu est KNN (`k=2`), avec MAE CV de **12 598 ± 5 505 DT** et MAE test de **25 317 DT** sur 9 annonces. Le verdict est **Améliorer d'abord** : le seuil A1 proposé de 8 775 DT n’est pas atteint, et l’échantillon est trop petit pour une mise en production fiable.
-- **Amélioration prioritaire :** recueillir davantage d’annonces (augmenter `MAX_PAGES` dans `main.py`) puis refaire le protocole de validation.
+- **A0 — contrôle préliminaire :** le snapshot préparé compte 497 lignes; aucun manque, doublon exact ou violation des contrôles de validité ne subsiste. Les constats IQR sont dans le journal.
+- **A1 — critères de succès :** 8 775 DT est le seuil historique présent dans `evaluation.py`, issu de l’ancien snapshot; le seuil indicatif recalculé sur la médiane actuelle est 11 700 DT et reste à valider par l’équipe.
+- **A2 — stratégie de validation :** split 372/125, K-fold à cinq plis et LOO sur l’entraînement, graine 42.
+- **A3 à C — modélisation, évaluation et déploiement :** le Random Forest est retenu (200 arbres, profondeur non limitée, `min_samples_leaf=1`, `max_features=None`). MAE CV **20 264,97 ± 2 767,60 DT**, MAE LOO **19 737,45 DT**, R² OOB **0,7687** et MAE test **21 209,13 DT** sur 125 annonces. Le verdict est **Améliorer d'abord**; l’écart d’entraînement-CV est important et les erreurs restent élevées pour certains véhicules coûteux.
+- **Vérification complémentaire :** cinq nouvelles annonces ont été testées sans réentraînement; les métriques sont enregistrées sous `reports/`. La taille de l'échantillon ne permet pas de conclure à une performance générale.
+- **État de finalisation :** le pipeline et les tests de déploiement fonctionnent, mais le projet n'est pas entièrement terminé selon les critères définis. Le seuil A1 doit être validé; l'heuristique KNN `sqrt(N)` n'est pas présente dans la grille actuelle; la LOO est calculée sur l'entraînement au lieu de tout le jeu préparé; et les erreurs utilisateur de `deploiement.py` sont encore en anglais. Voir les écarts et prochaines étapes dans le rapport.
+- **Amélioration prioritaire :** élargir la collecte (le scraper est configuré avec `MAX_PAGES=100`) et documenter les critères A1 avec l’équipe avant un prochain cycle complet.
 
 ## Limites à garder en tête
 
-- Jeu de données de petite taille, issu d’un seul site; les résultats peuvent varier fortement selon les annonces présentes.
+- Jeu de taille encore limitée (497 lignes), issu d’un seul site; les résultats peuvent varier selon les annonces présentes et le découpage.
 - Les prix observés sont des prix demandés et peuvent différer des prix de vente.
 - Les marques et modèles rares sont peu représentés; leur prédiction n’est pas étayée par beaucoup d’exemples.
 - Le marché évolue avec le temps, ce qui peut rendre les données historiques moins représentatives.

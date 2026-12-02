@@ -26,7 +26,8 @@ from modelisation import (
 )
 
 
-# A1 proposal: 15% of the observed 58,500 DT median; pending team approval.
+# Historical A1 proposal from the 36-row snapshot. Keep this value for the
+# recorded evaluation; agree on a new criterion before evaluating a new holdout.
 A1_MAE_THRESHOLD_DT = 8775.0
 MODEL_PATH = MODELS_DIR / "selected_price_pipeline.joblib"
 MODEL_CARD_PATH = MODELS_DIR / "model_card.json"

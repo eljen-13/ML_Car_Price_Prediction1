@@ -1,0 +1,12 @@
+{
+    "evaluation_date": "2026-12-02T21:12:19.787716",
+    "successful_predictions": 5,
+    "skipped_or_failed": 0,
+    "mae_dt": 10460.0,
+    "rmse_dt": 13691.38,
+    "r2": 0.5408,
+    "mean_percentage_error": 32.62,
+    "median_absolute_error_dt": 10100.0,
+    "best_prediction_error_dt": 600.0,
+    "worst_prediction_error_dt": 24500.0
+}

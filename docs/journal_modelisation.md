@@ -1,155 +1,168 @@
 # Journal de modélisation
 
-## Étape A0 : contrôle préliminaire du jeu de données
-- **Date / commit :** 2026-12-02 / non applicable
+## État du journal
+
+Ce journal décrit le snapshot courant de 497 lignes et les résultats des artefacts actuels. Les métriques de l'ancien snapshot de 36 lignes et du modèle KNN ont été remplacées dans le rapport courant; le dépôt conserve leur historique Git. Le seuil A1 de 8 775 DT reste celui inscrit dans le code d'évaluation pour les résultats présents. Le seuil indicatif recalculé sur le snapshot actuel (11 700 DT) est signalé, mais n'est pas appliqué rétroactivement.
+
+## Étape A0 : contrôle préliminaire du jeu de données actuel
+- **Date / commit :** 2026-12-02 / snapshot de travail courant
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Vérifier le fichier préparé avant toute modélisation et identifier les limites de qualité qui pourraient influencer l'évaluation.
-- **Actions :** Lecture seule de `data/dataset_prepare.csv`; vérification du schéma, des types, des valeurs manquantes, des doublons, des contraintes simples, des statistiques numériques, des modalités catégorielles et des valeurs atypiques par la règle IQR.
-- **Décisions et justification :** Aucun enregistrement n'est supprimé sur la seule base d'une valeur extrême. L'IQR sert à signaler des observations à examiner, pas à prouver une erreur (Ch.3 : qualité des données et effets des valeurs aberrantes).
-- **Paramètres :** Fichier de 36 lignes et 9 colonnes. Colonnes attendues : `brand`, `model`, `year`, `mileage_km`, `fuel`, `transmission`, `fiscal_power_cv`, `drivetrain`, `price_dt`. `year`, `mileage_km`, `fiscal_power_cv` et `price_dt` sont des entiers; les cinq variables catégorielles sont textuelles.
+- **Objectif :** Vérifier les dimensions, le schéma et les contrôles de qualité du fichier préparé avant d'interpréter les résultats du modèle.
+- **Actions :** Contrôle lecture seule de `data/dataset_voitures_tunisie.csv`, `data/dataset_prepare.csv` et du code de `preparation.py`.
+- **Décisions et justification :** Les valeurs IQR sont signalées, pas supprimées automatiquement; une valeur extrême n'est pas nécessairement une erreur (Ch.3).
+- **Paramètres :** Brut : 500 lignes, 11 colonnes. Après préparation : 497 lignes et 9 colonnes. Types préparés : catégories textuelles, `year`, `mileage_km`, `price_dt` entiers et `fiscal_power_cv` flottant.
 - **Résultats :**
-  - 0 valeur manquante, 0 ligne dupliquée, 0 prix nul/négatif, 0 année hors de 1950–2026, 0 kilométrage négatif et 0 puissance fiscale non positive.
-  - Descriptif numérique (n = 36) :
+  - Le brut contient une ligne avec une valeur manquante; aucune URL dupliquée. Les contrôles numériques n'ont rejeté aucune ligne. Deux doublons exacts sur les variables ML sont retirés; le jeu final a 0 valeur manquante, 0 doublon et 0 violation des bornes testées.
+  - Descriptif des variables numériques :
 
     | Variable | Moyenne | Écart-type | Min. | Q1 | Médiane | Q3 | Max. |
     |---|---:|---:|---:|---:|---:|---:|---:|
-    | `year` | 2018,03 | 5,37 | 2001 | 2016 | 2019,5 | 2022 | 2025 |
-    | `mileage_km` | 149 972,58 | 82 241,12 | 20 000 | 99 125 | 140 500 | 175 500 | 400 000 |
-    | `fiscal_power_cv` | 7,58 | 2,32 | 4 | 6 | 7 | 9 | 15 |
-    | `price_dt` | 67 411,11 DT | 37 388,59 DT | 23 000 DT | 40 000 DT | 58 500 DT | 78 875 DT | 175 000 DT |
+    | `year` | 2019,48 | 5,08 | 1974 | 2017 | 2021 | 2023 | 2026 |
+    | `mileage_km` | 116 984,65 | 83 995,99 | 0 | 56 000 | 99 000 | 160 000 | 536 158 |
+    | `fiscal_power_cv` | 9,09 | 5,02 | 4 | 6 | 8 | 10 | 43 |
+    | `price_dt` | 103 212,44 DT | 75 806,94 DT | 17 900 DT | 48 000 DT | 78 000 DT | 136 000 DT | 615 000 DT |
 
-  - Cardinalités : `brand` 17, `model` 28, `fuel` 5, `transmission` 2, `drivetrain` 3. La variable `model` est de cardinalité élevée par rapport à 36 annonces.
-  - Bornes IQR : `price_dt` [-18 312,5; 137 187,5] DT, avec 3 valeurs supérieures (Mercedes Benz Classe C 2022 : 175 000 DT; BMW Serie 3 2024 : 139 500 DT; Volvo Xc40 2024 : 165 000 DT); `mileage_km` [-15 437,5; 290 062,5], avec 400 000 km (Volkswagen Passat 2017) et 291 000 km (BMW Serie 3 2001); `year` [2007; 2031], avec l'année 2001 (BMW Serie 3, 28 000 DT).
-- **Interprétation :** La complétude, l'unicité et les contraintes de validité vérifiées sont satisfaisantes dans ce fichier. Les observations signalées sont plausibles à première vue, mais restent à confirmer; notamment, une voiture ancienne à prix bas n'est pas automatiquement une erreur. La cohérence sémantique et l'exactitude des annonces ne peuvent pas être garanties à partir du CSV seul.
-- **Risques / problèmes :** Échantillon très petit, forte cardinalité de `model`, modalités possiblement représentées par une seule annonce. Les prix sont des prix demandés et non des prix de vente; la provenance automobile.tn ne suffit pas à vérifier l'exactitude de chaque champ.
+  - Cardinalités : `brand` 43, `model` 200, `fuel` 8, `transmission` 2, `drivetrain` 3.
+  - Bornes IQR : `price_dt` [-84 000; 268 000] DT, avec 17 valeurs hautes; `mileage_km` [-100 000; 316 000], avec 11 valeurs hautes; `year` [2008; 2032], avec 9 années basses. Exemple signalé : Bmw Xm 2026 à 615 000 DT; il n'est pas supprimé pour son seul caractère extrême.
+- **Interprétation :** Complétude, unicité et validité des champs testés sont satisfaisantes dans le fichier préparé. La variable `model` a une cardinalité élevée pour 497 lignes. La cohérence sémantique et l'exactitude des annonces ne sont pas vérifiables à partir des seuls CSV.
+- **Risques / problèmes :** Une seule source de prix demandés; les annonces et les valeurs atypiques ne sont pas confirmées auprès des vendeurs. Certaines modalités restent rares.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A1 — proposer et faire valider les critères de succès avant de consulter le jeu de test.
+- **Prochaine étape :** A1 — clarifier la portée du seuil historique et proposer un repère pour un prochain cycle.
 
-## Étape A1 : proposition des critères de succès
-- **Date / commit :** 2026-12-02 / non applicable
+## Étape A1 : critères de succès et seuil historique
+- **Date / commit :** 2026-12-02 / critères hérités de l'ancien snapshot
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Définir les critères d'évaluation avant toute consultation du jeu de test, afin que le choix final soit fondé sur une règle annoncée à l'avance.
-- **Actions :** Proposition de critères à valider avec l'équipe; aucune métrique de modèle n'a été calculée et le jeu de test n'a pas été consulté.
-- **Décisions et justification :** Utiliser la MAE comme mesure principale, car elle exprime l'erreur typique directement en DT (Ch.4). Comparer les modèles sur la même validation croisée, avec moyenne et écart-type, et conserver le DummyRegressor comme référence minimale (Ch.2 : validation croisée; Ch.4 : métriques et modèles de régression). Le test sera évalué une seule fois à la fin.
-- **Paramètres :** Proposition de seuil de MAE ≤ 15 % de la médiane observée, soit 8 775 DT (0,15 × 58 500 DT). Ce seuil est une recommandation de travail, **à valider avec l'équipe**, et non une exigence métier déjà approuvée.
-- **Résultats :** Aucun résultat de modèle à cette étape. Critères proposés :
-  1. La MAE moyenne en CV doit être inférieure à celle du DummyRegressor; les modèles du cours sont comparés selon le même protocole.
-  2. La MAE doit être interprétée en DT et en pourcentage de la médiane; le seuil indicatif de 8 775 DT sert de repère de précision à confirmer par l'équipe.
-  3. Rapporter l'écart-type des plis CV. Examiner les résultats OOB du Random Forest et le test final pour repérer les désaccords; un écart marqué doit entraîner une réserve ou une décision d'améliorer le modèle, pas une affirmation de bonne généralisation.
-  4. Ne conclure à un déploiement qu'en tenant compte des critères validés, des baselines et de l'incertitude liée au petit échantillon; le Random Forest n'a pas à gagner si les résultats ne le justifient pas.
-- **Interprétation :** Ces critères mesurent à la fois une précision compréhensible et un gain par rapport à une prédiction triviale. La dispersion CV et les estimations OOB aident à interpréter la stabilité, tandis que le très petit test final ne doit pas décider seul.
-- **Risques / problèmes :** Le seuil de MAE doit être confirmé par l'équipe métier; le niveau d'erreur acceptable dépend de l'usage prévu. Les résultats restent fragiles avec 36 annonces et ne démontreront pas la performance sur les marques/modèles rares.
+- **Objectif :** Définir comment interpréter les métriques et distinguer un seuil métier validé d'un repère exploratoire.
+- **Actions :** Comparaison du seuil conservé dans `evaluation.py` avec la distribution actuelle; aucune réévaluation du jeu de test n'a été effectuée pendant cette mise à jour documentaire.
+- **Décisions et justification :** MAE comme erreur principale en DT; comparaison à Dummy et rapport de l'écart-type CV. Le test ne doit pas servir à choisir le seuil ou les hyperparamètres (Ch.2 et Ch.4).
+- **Paramètres :** Seuil présent dans le code : 8 775 DT, correspondant à 15 % de la médiane de l'ancien snapshot (58 500 DT). Sur le snapshot courant, 15 % de la médiane de 78 000 DT donne 11 700 DT.
+- **Résultats :** Aucun critère A1 n'est validé par l'équipe. Le résultat actuel utilise le seuil historique de 8 775 DT. Le seuil de 11 700 DT est un repère à confirmer avant le prochain cycle; les MAE CV (20 264,97 DT) et test (21 209,13 DT) dépassent les deux.
+- **Interprétation :** Le verdict « Améliorer d'abord » demeure sous l'un ou l'autre seuil, mais le seuil actuel doit être validé avant toute nouvelle évaluation. Le chiffre de 11 700 DT n'est pas appliqué rétroactivement.
+- **Risques / problèmes :** Déplacer un seuil après examen des résultats du test introduirait une décision post hoc. Le niveau d'erreur acceptable dépend de l'usage métier.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A2 — appliquer le protocole de validation sans utiliser le test pour sélectionner les modèles ou hyperparamètres.
+- **Prochaine étape :** A2 — documenter le protocole de validation courant.
 
 ## Étape A2 : stratégie de validation
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / snapshot de travail courant
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Réserver une séparation finale indépendante et définir les validations utilisées pour comparer les modèles, en limitant le biais d'une estimation fondée sur un unique petit test.
-- **Actions :** `modelisation.py` fixe la séparation, construit les stratégies K-fold et Leave-One-Out sur les seules lignes d'entraînement, puis affiche leurs effectifs. Aucun modèle n'est ajusté et aucune métrique n'est calculée à cette étape.
-- **Décisions et justification :** Séparation aléatoire 75/25 avec `random_state=42`, comme prescrit par le protocole (Ch.2). La comparaison et le réglage ultérieurs se feront sur cinq plis K-fold mélangés avec la même graine, uniquement dans les données d'entraînement. La LOO est également limitée à l'entraînement : faire la LOO sur le jeu complet utiliserait des observations réservées au test avant l'évaluation finale, en contradiction avec la règle de garder le test intact jusqu'à la fin (Ch.2 : hold-out, K-fold et Leave-One-Out).
-- **Paramètres :** `test_size=0.25`, `random_state=42`, `KFold(n_splits=5, shuffle=True, random_state=42)`, `LeaveOneOut()` sur les lignes d'entraînement.
-- **Résultats :** 36 lignes au total; 27 lignes d'entraînement et 9 lignes réservées au test final. Les cinq plis CV de l'entraînement ont des jeux de validation de tailles `[6, 6, 5, 5, 5]`; la LOO d'entraînement comporte 27 plis. Ces résultats décrivent les tailles de partition, pas la performance d'un modèle.
-- **Interprétation :** La séparation permet d'évaluer ultérieurement la généralisation sur des observations non utilisées pour la sélection. La validation croisée donne plusieurs évaluations sur l'entraînement, mais les plis restent petits; la variabilité des métriques devra être rapportée. Le test demeure réservé à l'étape d'évaluation finale.
-- **Risques / problèmes :** Avec seulement 27 observations d'entraînement, chaque pli de validation n'en contient que 5 ou 6. La LOO est une estimation secondaire sur l'entraînement et ne remplace ni la CV de sélection ni le test final.
+- **Objectif :** Garder un test indépendant et estimer la stabilité sur l'entraînement par validation croisée.
+- **Actions :** `modelisation.py` effectue le split et définit KFold et Leave-One-Out sur l'entraînement.
+- **Décisions et justification :** Split aléatoire 75/25, KFold à cinq plis mélangés et LOO uniquement sur l'entraînement (Ch.2). Le test est réservé à l'étape Evaluation.
+- **Paramètres :** `test_size=0.25`, `random_state=42`, KFold `n_splits=5`, `shuffle=True`, `random_state=42`; LOO sur 372 lignes.
+- **Résultats :** 497 lignes au total : 372 entraînement et 125 test. Les plis CV valident respectivement 75, 75, 74, 74 et 74 lignes. L'évaluation du test est consignée dans les sorties courantes.
+- **Interprétation :** Le test de 125 lignes est plus informatif que l'ancien test de 9, mais ne supprime pas l'incertitude d'une seule séparation.
+- **Risques / problèmes :** Une seule source et de nombreuses modalités catégorielles limitent la représentativité.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A3 — construire le prétraitement dans des pipelines pour ajuster les transformations séparément dans chaque pli et éviter les fuites de données.
+- **Prochaine étape :** A3 — décrire les transformations apprises à l'intérieur des pipelines.
 
-## Étape A3 : prétraitement sans fuite de données
-- **Date / commit :** 2026-12-02 / non applicable
+## Étape A3 : prétraitement sans fuite
+- **Date / commit :** 2026-12-02 / snapshot de travail courant
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Intégrer le traitement des variables dans les modèles afin que chaque pli ajuste ses transformations uniquement sur ses propres données d'entraînement.
-- **Actions :** `modelisation.py` définit `build_pipeline` avec `ColumnTransformer` et `Pipeline`; l'encodage catégoriel et la transformation numérique sont ainsi réajustés à chaque pli CV.
-- **Décisions et justification :** `OneHotEncoder(handle_unknown="ignore")` recode les catégories et tolère les catégories absentes d'un pli (Ch.1 et Ch.3). La régression linéaire et le polynomial utilisent `StandardScaler`; KNN utilise `MinMaxScaler` car il dépend des distances; l'arbre et la forêt ne mettent pas les nombres à l'échelle car leurs séparations sont par seuils (Ch.3 et Ch.4). Le polynomial est limité au degré 2 pour réduire le risque de surapprentissage avec peu d'observations (Ch.4).
-- **Paramètres :** Variables numériques : `year`, `mileage_km`, `fiscal_power_cv`; catégorielles : `brand`, `model`, `fuel`, `transmission`, `drivetrain`. Validation à 5 plis, sur 27 lignes d'entraînement seulement.
-- **Résultats :** Les pipelines ont été ajustés par `cross_validate` et `GridSearchCV` sans erreur; le test de 9 lignes n'a pas été utilisé dans cette phase.
-- **Interprétation :** Les encodeurs et scalers sont ajustés à l'intérieur des plis, ce qui empêche que les statistiques du pli de validation influencent son entraînement. Les modalités inconnues sont ignorées par l'encodeur au lieu de faire échouer la prédiction.
-- **Risques / problèmes :** Les variables `model` et `brand` ont beaucoup de modalités par rapport à la taille de l'échantillon; le one-hot peut donc produire des colonnes très peu représentées.
+- **Objectif :** Ajuster les transformations dans les plis d'entraînement plutôt qu'avant le split.
+- **Actions :** Pipelines `ColumnTransformer` + `Pipeline` dans `modelisation.py`.
+- **Décisions et justification :** One-hot pour les catégories; standardisation pour les modèles linéaires/polynomiaux, Min-Max pour KNN et pas de mise à l'échelle pour arbre/forêt (Ch.3 et Ch.4).
+- **Paramètres :** Numériques : `year`, `mileage_km`, `fiscal_power_cv`; catégorielles : `brand`, `model`, `fuel`, `transmission`, `drivetrain`. `OneHotEncoder(handle_unknown="ignore")`.
+- **Résultats :** Les transformations sont intégrées aux pipelines de comparaison et réglage; le test n'est pas utilisé pour les ajuster.
+- **Interprétation :** Les statistiques de mise à l'échelle et les modalités sont apprises au sein de chaque pli.
+- **Risques / problèmes :** Le nombre de modalités rares augmente la dimension encodée par one-hot.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A4 — comparer les modèles de régression autorisés avec les mêmes métriques et plis.
+- **Prochaine étape :** A4 — comparer les six candidats et retenir selon la MAE CV.
 
 ## Étape A4 : comparaison des modèles
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / sorties actuelles de `modelisation.py`
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Comparer des baselines et des candidats du cours sur une validation identique et sélectionner un modèle selon les résultats, sans consulter le test.
-- **Actions :** `modelisation.py` compare DummyRegressor, régression linéaire, régression polynomiale degré 2, KNN, arbre de décision et Random Forest. Les résultats complets sont enregistrés dans `data/comparaison_cv.csv`.
-- **Décisions et justification :** MAE est le critère principal, car son unité est le DT; RMSE pénalise davantage les grandes erreurs et R² décrit la variance expliquée, pas une « précision » (Ch.4). La sélection retient le modèle le plus simple parmi ceux dont la MAE CV se trouve à un écart-type du meilleur score; cette règle évite de surinterpréter de petits écarts avec cinq plis. Tous les candidats utilisent le même KFold entraînement (Ch.2).
-- **Paramètres :** `KFold(n_splits=5, shuffle=True, random_state=42)`, 27 lignes d'entraînement. KNN essaie `k` = 2, 3, 5, 6, 9 et 12; le `k=5` est proche de √27. L'arbre explore `max_depth` = 3, 5, 8 ou illimité et `min_samples_leaf` = 1, 2, 3 ou 5.
-- **Résultats :** Moyenne ± écart-type entre plis :
+- **Objectif :** Comparer les baselines et candidats du cours sur les mêmes plis.
+- **Actions :** Export de `data/comparaison_cv.csv`; candidats : Dummy, linéaire, polynomial degré 2, KNN, arbre et Random Forest.
+- **Décisions et justification :** MAE comme critère principal; RMSE et R² en mesures complémentaires. R² n'est pas un taux de précision (Ch.4). La règle de sélection à un écart-type est celle codée dans `modelisation.py`.
+- **Paramètres :** Cinq plis CV sur 372 lignes d'entraînement; graine 42.
+- **Résultats :** Moyenne ± écart-type :
 
   | Modèle | MAE CV (DT) | RMSE CV (DT) | R² CV |
   |---|---:|---:|---:|
-  | Dummy moyenne | 26 475,13 ± 4 905,05 | 32 196,31 ± 10 095,02 | -0,62 ± 0,75 |
-  | Régression linéaire | 20 929,27 ± 6 267,69 | 25 519,09 ± 6 418,80 | -0,30 ± 0,99 |
-  | Polynôme degré 2 | 21 059,81 ± 7 246,14 | 25 464,95 ± 7 400,92 | -0,24 ± 0,91 |
-  | KNN | **12 598,33 ± 5 505,31** | **17 180,26 ± 7 934,59** | **0,25 ± 0,87** |
-  | Arbre de décision | 19 174,00 ± 4 369,81 | 26 481,48 ± 5 324,86 | -0,22 ± 0,75 |
-  | Random Forest | 17 485,17 ± 3 582,03 | 24 077,18 ± 8 769,05 | -0,05 ± 0,75 |
+  | Dummy moyenne | 55 620,55 ± 3 120,35 | 73 038,06 ± 7 609,23 | -0,01 ± 0,01 |
+  | Régression linéaire | 28 039,68 ± 2 443,60 | 43 080,11 ± 6 407,77 | 0,65 ± 0,05 |
+  | Polynôme degré 2 | 27 068,88 ± 6 371,99 | 47 852,42 ± 22 213,25 | 0,53 ± 0,39 |
+  | KNN | 26 227,69 ± 4 533,27 | 41 329,73 ± 8 056,35 | 0,67 ± 0,09 |
+  | Arbre de décision | 26 063,21 ± 1 708,26 | 42 566,83 ± 3 895,31 | 0,65 ± 0,06 |
+  | Random Forest | **20 264,97 ± 2 767,60** | **34 893,89 ± 5 529,67** | **0,76 ± 0,07** |
 
-  La limite de sélection « meilleur + un écart-type » est 18 103,64 DT. KNN est retenu plutôt que la forêt, car sa MAE CV est la meilleure et il est classé plus simple dans cette zone de scores proches. Ses hyperparamètres retenus sont `n_neighbors=2`, `weights="uniform"` et la distance Minkowski (`p=2`).
-- **Interprétation :** KNN améliore la MAE CV par rapport au Dummy, mais son écart-type (5 505 DT) est important et le R² varie fortement entre plis. Le Random Forest, candidat principal, ne gagne pas selon la MAE CV; il n'est pas retenu au seul motif qu'il est le modèle demandé.
-- **Risques / problèmes :** Cinq plis de seulement 5 ou 6 observations produisent des métriques instables. Le réglage et l'estimation de sélection utilisent les mêmes plis; les scores CV restent une estimation incertaine, pas une garantie de performance.
+  Le Random Forest est retenu; sa MAE CV est inférieure à la baseline Dummy et aux autres candidats.
+- **Interprétation :** Le RF gagne sur la MAE CV dans ce snapshot; cela ne suffit pas à démontrer sa performance sur le marché futur.
+- **Risques / problèmes :** Les scores restent dépendants du découpage, des annonces collectées et du réglage testé.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A5 — documenter la grille, l'OOB et le diagnostic biais-variance de la forêt.
+- **Prochaine étape :** A5 — documenter la grille RF et les indicateurs OOB.
 
 ## Étape A5 : réglage et diagnostic du Random Forest
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / sorties actuelles de `modelisation.py`
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Évaluer en détail la forêt aléatoire, ses hyperparamètres de cours et son estimation OOB, même si elle n'est pas retenue.
-- **Actions :** `modelisation.py` effectue une recherche par grille, exporte les 144 configurations dans `data/grille_random_forest.csv` et rapporte le score OOB.
-- **Décisions et justification :** Chaque arbre est entraîné sur un échantillon bootstrap tiré avec remise; à chaque nœud, la forêt considère un sous-ensemble aléatoire de variables, puis moyenne les prédictions des arbres en régression (Ch.4). La CV choisit la configuration par MAE négative, exprimée en DT; le score OOB fournit une estimation supplémentaire issue des observations non retenues dans les bootstraps.
-- **Paramètres :** `n_estimators` = 100, 300, 500; `max_depth` = 3, 5, 8, None; `min_samples_leaf` = 1, 2, 3, 5; `max_features` = `"sqrt"`, 0,33, None; `random_state=42`; `oob_score=True`. Meilleure configuration CV : 300 arbres, profondeur sans limite, `min_samples_leaf=1`, `max_features="sqrt"`.
-- **Résultats :** Meilleure configuration RF : MAE CV 17 485,17 ± 3 582,03 DT, RMSE CV 24 077,18 ± 8 769,05 DT, R² CV -0,0527 ± 0,7503 et R² OOB 0,3772. Sa MAE moyenne d'entraînement est 6 778,99 DT, soit environ 10 706,18 DT sous la MAE CV.
-- **Interprétation :** L'écart train-CV élevé est un signe de variance/surapprentissage pour la configuration RF retenue par la grille. Le R² OOB positif ne concorde pas avec le R² CV moyen négatif; avec 27 observations, cet écart invite à la prudence. La forêt ne surpasse pas KNN sur la MAE CV.
-- **Risques / problèmes :** Le score OOB est lui aussi estimé sur très peu d'observations. Les hyperparamètres gagnants dans une petite grille ne constituent pas une preuve de généralisation.
+- **Objectif :** Régler les paramètres de la forêt et comparer CV, OOB et score d'entraînement.
+- **Actions :** Recherche sur grille et export dans `data/grille_random_forest.csv`.
+- **Décisions et justification :** Bootstrap avec remise, sous-ensemble de caractéristiques pour les séparations et moyenne des prédictions des arbres; l'OOB donne une estimation complémentaire (Ch.4).
+- **Paramètres :** 16 configurations : arbres 100/200; profondeur 5/None; feuille minimale 1/3; `max_features` `"sqrt"`/None; `random_state=42`; OOB activé. Meilleur réglage : 200 arbres, profondeur None, feuille 1, `max_features=None`.
+- **Résultats :** RF CV MAE 20 264,97 ± 2 767,60 DT, RMSE 34 893,89 ± 5 529,67 DT, R² 0,7617 ± 0,0682; R² OOB 0,7687. MAE train moyenne 7 649,56 DT.
+- **Interprétation :** L'écart train-CV d'environ 12 615,40 DT indique un risque de variance/surapprentissage. Les R² CV et OOB sont proches, mais la cohérence de ces indicateurs n'annule pas ce gap.
+- **Risques / problèmes :** La grille actuelle est de 16 configurations, moins large que les 144 valeurs envisagées initialement; le meilleur réglage n'est donc qu'un optimum dans cette grille.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** A6 — agréger les importances one-hot par variable originale et préparer l'évaluation finale.
+- **Prochaine étape :** A6 — agréger les importances one-hot par variable originale.
 
 ## Étape A6 : importance des variables
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / sorties actuelles de `modelisation.py`
 - **Phase CRISP-DM :** Modeling
-- **Objectif :** Rendre l'importance de la forêt interprétable au niveau des variables d'origine, malgré l'encodage one-hot.
-- **Actions :** `modelisation.py` agrège les importances des colonnes encodées et écrit `data/importance_random_forest.csv`; `evaluation.py` produit `figures/importance_random_forest.png`.
-- **Décisions et justification :** L'importance par réduction d'impureté est une méthode embarquée étudiée au cours (Ch.3). Les importances des modalités one-hot sont additionnées par variable source avant interprétation. Aucun attribut n'est retiré en fonction du test.
-- **Paramètres :** Importances du meilleur RF ajusté sur les seules 27 observations d'entraînement; valeurs agrégées de 0 à 1.
-- **Résultats :** Importances agrégées : `model` 0,2054; `fuel` 0,1726; `brand` 0,1702; `mileage_km` 0,1294; `year` 0,1122; `fiscal_power_cv` 0,1038; `transmission` 0,0677; `drivetrain` 0,0386.
-- **Interprétation :** Ces valeurs décrivent les réductions d'impureté de cette forêt, pas un effet causal ni une importance universelle. Les modalités rares et la petite taille limitent la stabilité de ce classement.
-- **Risques / problèmes :** Le grand nombre de modalités de `model` et `brand` peut favoriser leur importance; ces scores ne justifient pas de supprimer une caractéristique sans nouvelle validation.
+- **Objectif :** Lire l'importance de la forêt au niveau des variables initiales plutôt que des colonnes one-hot.
+- **Actions :** Agrégation dans `data/importance_random_forest.csv`; figure dans `figures/importance_random_forest.png`.
+- **Décisions et justification :** Méthode embarquée par réduction d'impureté, avec importances des modalités regroupées par variable d'origine (Ch.3).
+- **Paramètres :** Forêt ajustée sur les seules 372 lignes d'entraînement.
+- **Résultats :** `fiscal_power_cv` 0,3490; `mileage_km` 0,3271; `year` 0,0752; `model` 0,0705; `fuel` 0,0574; `drivetrain` 0,0433; `transmission` 0,0396; `brand` 0,0379.
+- **Interprétation :** Les deux premières variables dominent l'importance impurity-based de cette forêt; ce classement n'est ni causal ni nécessairement stable.
+- **Risques / problèmes :** Catégories peu représentées et importances de réduction d'impureté peuvent rendre le classement fragile.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** B — évaluer une seule fois le pipeline sélectionné sur les neuf lignes réservées.
+- **Prochaine étape :** B — interpréter le résultat du test réservé et les erreurs enregistrées.
 
 ## Étape B : évaluation finale
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / sorties courantes de `evaluation.py`
 - **Phase CRISP-DM :** Evaluation
-- **Objectif :** Mesurer une dernière fois la performance du pipeline choisi sur des annonces qui n'ont servi ni au réglage ni à la sélection.
-- **Actions :** `evaluation.py` charge le pipeline KNN entraîné, calcule ses prédictions sur le test réservé, enregistre `data/resultats_modeles.csv` et `data/erreurs_test.csv`, met à jour la fiche modèle et crée les graphiques d'évaluation. Le script d'évaluation a été exécuté une fois.
-- **Décisions et justification :** Le test n'est évalué qu'après sélection, conformément au hold-out du cours (Ch.2). MAE, RMSE, MSE et R² sont rapportés (Ch.4). La décision est comparée à la proposition A1 de 8 775 DT (15 % de la médiane 58 500 DT), qui reste à valider avec l'équipe.
-- **Paramètres :** 27 lignes d'entraînement, 9 lignes de test; même split `test_size=0.25`, `random_state=42`. Le modèle retenu est KNN avec `n_neighbors=2`.
-- **Résultats :** CV entraînement : MAE 12 598,33 ± 5 505,31 DT; RMSE 17 180,26 ± 7 934,59 DT; R² 0,2506 ± 0,8683. LOO entraînement : MAE 14 100,00 DT, RMSE 19 514,39 DT, R² 0,6322. OOB du RF : R² 0,3772. Test final : MAE 25 316,67 DT, RMSE 35 317,78 DT, MSE 1 247 345 833,33 DT², R² 0,4056; MAE / moyenne des prix test = 31,4 %.
-- **Interprétation :** La MAE CV dépasse le repère A1 de 8 775 DT, même si KNN améliore la baseline Dummy en CV. La MAE de test est nettement supérieure à la MAE CV et à la LOO; neuf lignes rendent le test très variable, mais cet écart ne permet pas de revendiquer une bonne généralisation. La MAE est l'écart absolu moyen en DT; la RMSE accentue les grosses erreurs; le R² exprime la part de variance expliquée et n'est pas une précision. Pour KNN, l'écart entre MAE train CV (9 098,59 DT) et MAE validation CV (12 598,33 DT) est d'environ 3 499,74 DT; le test révèle en plus des erreurs élevées sur des annonces chères.
-- **Risques / problèmes :** Les cinq plus grandes erreurs du test sont :
+- **Objectif :** Mesurer une fois le modèle retenu sur les 125 annonces réservées après la sélection.
+- **Actions :** Résultats repris de `data/resultats_modeles.csv` et `data/erreurs_test.csv`; aucune nouvelle exécution de `evaluation.py` pendant cette mise à jour documentaire.
+- **Décisions et justification :** Rapport MAE, RMSE, MSE et R² (Ch.4); comparaison au CV/LOO/OOB et au critère A1 (Ch.2).
+- **Paramètres :** Random Forest retenu; 372 entraînement, 125 test; protocole et graine inchangés.
+- **Résultats :** CV MAE 20 264,97 ± 2 767,60 DT, RMSE 34 893,89 ± 5 529,67 DT, R² 0,7617 ± 0,0682. LOO entraînement : MAE 19 737,45 DT, RMSE 34 545,57 DT, R² 0,7778. OOB RF : R² 0,7687. Test : MAE 21 209,13 DT, RMSE 41 788,75 DT, MSE 1 746 299 413,33 DT², R² 0,7427; MAE / prix moyen du test = 19,63 %.
+- **Interprétation :** CV, LOO, OOB et test ont des R² proches. La RMSE test supérieure à la RMSE CV et les erreurs extrêmes montrent que quelques annonces difficiles pénalisent davantage la RMSE. Le verdict enregistré est **Améliorer d'abord**.
+- **Risques / problèmes :** Cinq plus grandes erreurs :
 
   | Marque / modèle | Année | Prix réel (DT) | Prix prédit (DT) | Erreur absolue (DT) |
   |---|---:|---:|---:|---:|
-  | BMW Serie 3 | 2024 | 139 500 | 53 500 | 86 000 |
-  | Mercedes Benz Classe C | 2022 | 175 000 | 131 500 | 43 500 |
-  | Peugeot 3008 | 2022 | 70 000 | 45 500 | 24 500 |
-  | Volkswagen Golf 8 | 2021 | 90 000 | 113 950 | 23 950 |
-  | Ssangyong Tivoli | 2018 | 42 000 | 65 000 | 23 000 |
+  | Bmw Xm | 2026 | 615 000 | 262 963,50 | 352 036,50 |
+  | Audi A5 Berline | 2026 | 185 000 | 328 060,00 | 143 060,00 |
+  | Land Rover Range Rover Evoque | 2021 | 205 000 | 119 684,00 | 85 316,00 |
+  | Volkswagen Id.4 | 2025 | 125 000 | 201 570,00 | 76 570,00 |
+  | Audi Q3 Sportback | 2026 | 210 000 | 143 604,90 | 66 395,10 |
 
-  L'erreur BMW est particulièrement élevée; quelques exemples ne suffisent pas à apprendre les configurations coûteuses. Le test de neuf lignes est trop petit pour stabiliser le verdict.
+  Le prix BMW XM dépasse le maximum des cibles d'entraînement (470 000 DT); le Random Forest ne peut pas extrapoler au-delà de sa plage d'apprentissage.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** C — rendre le pipeline accessible par une fonction locale et tester son chargement et ses entrées.
+- **Prochaine étape :** B2 — documenter le contrôle sur de nouvelles annonces hors du CSV d'entraînement.
+
+## Étape B2 : contrôle sur annonces récentes
+- **Date / commit :** 2026-12-02 / rapport externe local
+- **Phase CRISP-DM :** Evaluation
+- **Objectif :** Comparer le pipeline déjà entraîné à des prix demandés sur des annonces récentes qui n'appartiennent pas au CSV utilisé pour l'entraînement.
+- **Actions :** `scrape_and_test_mockups.py` enregistre les annonces et résultats dans `mockups/` et `reports/`; les cinq URLs ont été vérifiées absentes du jeu brut d'entraînement. Les prédictions ont été recalculées localement avec le pipeline sauvegardé et correspondent au CSV.
+- **Décisions et justification :** Traiter ces observations comme une vérification complémentaire, sans réentraînement et sans les confondre avec le holdout; elles proviennent de la même source et restent peu nombreuses (Ch.2).
+- **Paramètres :** 5 annonces d'automobile.tn, page de collecte 110, date du rapport 2026-12-02; modèle Random Forest existant.
+- **Résultats :** 5 prédictions réussies, 0 ignorée/échouée; MAE 10 460 DT, RMSE 13 691,38 DT, R² 0,5408, MAPE 32,62 %, médiane d'erreur absolue 10 100 DT. Erreurs absolues : 600 DT (T Roc), 15 200 DT (Transit Custom), 1 900 DT (Juke), 24 500 DT (Passat), 10 100 DT (Peugeot 301). Deux avertissements de modèle jamais vu : `Transit Custom` et `301`.
+- **Interprétation :** La MAE est inférieure à celle du holdout, mais cinq exemples ne suffisent pas à établir une meilleure généralisation. La MAPE élevée vient des erreurs relatives importantes sur plusieurs prix bas.
+- **Risques / problèmes :** Même site source, n=5 et annonces de prix demandés. Le rapport est un diagnostic externe, pas une validation métier; les résultats doivent rester séparés de la CV et du holdout.
+- **Pistes hors cours :** Aucune.
+- **Prochaine étape :** C — vérifier le déploiement local, puis compléter les critères A1 et les choix de protocole avant un nouveau cycle.
 
 ## Étape C : déploiement local
-- **Date / commit :** 2026-12-02 / non applicable
+- **Date / commit :** 2026-12-02 / tests après alignement du contrat de sortie
 - **Phase CRISP-DM :** Deployment
-- **Objectif :** Fournir une interface locale simple à la prédiction et rendre les limites et catégories d'entraînement visibles.
-- **Actions :** Pipeline sauvegardé dans `models/selected_price_pipeline.joblib`; fiche créée dans `models/model_card.json`; `deploiement.py` expose `load_model`, `validate_car` et `predict_price`; tests dans `test_deploiement.py`; guide d'utilisation dans `README.md`.
-- **Décisions et justification :** Sérialiser preprocessing et estimateur ensemble pour assurer la cohérence entre entraînement et inférence. Les champs obligatoires, types et bornes sont validés en français; toute catégorie non vue pendant l'entraînement déclenche un avertissement. Aucun service web ni conteneur n'est ajouté (Ch.1 : rendre la connaissance utilisable).
-- **Paramètres :** Estimation arrondie à 100 DT; erreur typique affichée = MAE CV du modèle retenu, 12 598,33 DT; avertissements comparés aux modalités vues dans les 27 lignes d'entraînement.
-- **Résultats :** Les quatre tests de déploiement passent : rechargement dans un nouveau processus avec prédiction identique, message clair pour champ manquant, avertissement sur une marque inconnue, et estimation d'un exemple d'entraînement dans l'étendue des prix d'entraînement. La démonstration a produit 37 500 DT pour Volkswagen Passat 2017 et 45 500 DT pour Fiat Fiorino 2020.
-- **Interprétation :** Le pipeline est techniquement utilisable localement, mais le verdict d'évaluation reste **Améliorer d'abord**; les démonstrations ne constituent pas une validation métier.
-- **Risques / problèmes :** Jeu minuscule, annonces issues d'une seule source, prix demandés et non transactions, catégories rares, dérive du marché et erreurs importantes sur des annonces chères. Les prédictions ne doivent pas être utilisées comme expertise ou décision commerciale autonome.
+- **Objectif :** Fournir une fonction locale de prédiction avec validation d'entrée, avertissements et artefacts reproductibles.
+- **Actions :** `deploiement.py` charge le pipeline et la fiche modèle; `test_deploiement.py` vérifie le contrat et les cas d'usage.
+- **Décisions et justification :** Pipeline complet sérialisé; entrée validée; prédiction arrondie au 100 DT; erreur typique issue de la MAE CV; catégories non vues signalées (Ch.1).
+- **Paramètres :** Pipeline RF, 372 lignes d'entraînement, prix d'entraînement de 17 900 à 470 000 DT.
+- **Résultats :** Les cinq tests de déploiement passent : rechargement dans un processus neuf, erreur pour champ manquant, avertissement de marque inconnue, prédiction dans la plage d'entraînement et arrondi au 100 DT. Deux tests hors ligne du rapport d'annonces vérifient le fail-fast si les URLs d'entraînement manquent et la réutilisation des mockups lors d'une répétition. La fonction renvoie `prix_estime_dt`, `erreur_typique_dt`, `avertissements` et `modele`.
+- **Interprétation :** Le pipeline est techniquement appelable localement, mais le verdict d'évaluation reste **Améliorer d'abord**; les tests de fonction ne valident pas la qualité métier.
+- **Risques / problèmes :** Les catégories jamais vues, les modèles rares, la dérive de marché et l'absence d'extrapolation limitent l'usage.
 - **Pistes hors cours :** Aucune.
-- **Prochaine étape :** Augmenter la collecte (notamment `MAX_PAGES` dans `main.py`), puis reprendre la validation et l'évaluation avec davantage d'annonces.
+- **Prochaine étape :** Faire valider les critères A1, élargir les données (augmenter `MAX_PAGES` dans `main.py`) puis reprendre un nouveau cycle CRISP-DM.

@@ -2,96 +2,116 @@
 
 ## Objectif
 
-Estimer le prix demandé, en dinars tunisiens (DT), d'une voiture d'occasion à partir de ses caractéristiques. La prédiction est indicative : le prix d'annonce n'est pas nécessairement le prix final de vente.
+Estimer le prix demandé, en dinars tunisiens (DT), d'une voiture d'occasion en Tunisie à partir des informations de son annonce. La sortie est indicative : un prix demandé n'est pas nécessairement le prix final de vente.
 
-## Données utilisées
+## Données et contrôles
 
-Le jeu préparé `data/dataset_prepare.csv` compte 36 annonces et neuf colonnes : huit variables explicatives (`brand`, `model`, `year`, `mileage_km`, `fuel`, `transmission`, `fiscal_power_cv`, `drivetrain`) et la cible `price_dt`. Les vérifications A0 n'ont trouvé ni valeurs manquantes ni doublons, et les contraintes de validité vérifiées sont respectées. `model` a 28 modalités, ce qui est élevé au regard des 36 lignes.
+Le snapshot de [data/dataset_prepare.csv](../data/dataset_prepare.csv) contient 497 lignes et neuf colonnes : huit variables explicatives (`brand`, `model`, `year`, `mileage_km`, `fuel`, `transmission`, `fiscal_power_cv`, `drivetrain`) et la cible `price_dt`. Le fichier brut compte 500 lignes; la préparation a retiré une ligne incomplète et deux doublons exacts du jeu de variables ML. Aucun doublon d'URL ni enregistrement numérique invalide n'a été relevé. Le jeu préparé ne contient ni valeur manquante, ni doublon, ni violation des contrôles de validité.
 
-La médiane des prix est 58 500 DT et leur étendue est de 23 000 à 175 000 DT. L'IQR signale trois prix hauts, deux kilométrages élevés et une année basse (2001); ces observations n'ont pas été retirées automatiquement. Les données proviennent d'un seul site et les champs n'ont pas été confirmés indépendamment auprès des vendeurs.
+Les cardinalités des variables catégorielles sont : `brand` 43, `model` 200, `fuel` 8, `transmission` 2 et `drivetrain` 3. La cardinalité de `model` reste élevée relativement à 497 observations. Le prix médian est de 78 000 DT, la moyenne de 103 212,44 DT et l'étendue de 17 900 à 615 000 DT.
+
+La règle IQR signale 17 prix au-dessus de 268 000 DT, 11 kilométrages au-dessus de 316 000 km et 9 années sous 2008. Ces signalements ne sont pas des preuves d'erreur : aucune ligne n'a été supprimée pour la seule raison qu'elle était atypique. Les contrôles couvrent la complétude, la validité et l'unicité; l'exactitude et la cohérence sémantique des annonces ne peuvent pas être confirmées sans vérifier les pages sources.
 
 ## Validation et pipeline
 
-La séparation fixe (`test_size=0.25`, `random_state=42`) donne 27 lignes d'entraînement et 9 lignes réservées au test final. Comparaison et réglage utilisent un KFold à cinq plis (`shuffle=True`, graine 42) sur l'entraînement; les plis de validation ont 6, 6, 5, 5 et 5 annonces. Une LOO secondaire est également limitée aux 27 lignes d'entraînement afin de ne pas réutiliser le test.
-
-Schéma du traitement :
+Le split déterministe (`test_size=0.25`, `random_state=42`) donne 372 lignes d'entraînement et 125 lignes réservées au test final. La comparaison et le réglage utilisent un KFold à cinq plis (`shuffle=True`, graine 42) uniquement sur l'entraînement; la LOO rapportée est également limitée aux 372 lignes d'entraînement. Le test a été évalué après la sélection du modèle. La présente mise à jour documentaire reprend les sorties enregistrées et ne relance pas cette évaluation.
 
 ```text
-Variables numériques ──┬── StandardScaler (régression linéaire)
-                       ├── MinMaxScaler (KNN)
-                       ├── PolynomialFeatures degré 2 + StandardScaler
-                       └── passthrough (arbre, Random Forest, Dummy)
+Variables numériques ─┬─ StandardScaler (linéaire et polynomial)
+                      ├─ MinMaxScaler (KNN)
+                      └─ passthrough (Dummy, arbre, Random Forest)
 Variables catégorielles ── OneHotEncoder(handle_unknown="ignore")
                                       │
                          ColumnTransformer + modèle
                                       │
-                       Pipeline ajusté dans chaque pli
+               Pipeline ajusté dans chaque pli de validation
 ```
 
-Les transformations sont dans le pipeline; elles sont donc ajustées uniquement sur les données d'entraînement de chaque pli. Aucun résultat du jeu de test n'a servi au choix du modèle ou des hyperparamètres.
+Le prétraitement est dans les pipelines afin que chaque pli ajuste ses transformations sur ses seules données d'entraînement. Les modèles comparés sont DummyRegressor, régression linéaire, polynomial degré 2, KNN, arbre de décision et Random Forest. La MAE est le critère principal de comparaison; RMSE et R² sont également rapportés.
 
-## Modèles comparés
+## Comparaison des modèles
 
-Les résultats sont la moyenne ± l'écart-type des cinq plis. MAE et RMSE sont en DT.
+Les valeurs sont la moyenne ± l'écart-type des cinq plis. Les erreurs sont en DT.
 
 | Modèle | MAE CV (DT) | RMSE CV (DT) | R² CV |
 |---|---:|---:|---:|
-| Dummy moyenne | 26 475,13 ± 4 905,05 | 32 196,31 ± 10 095,02 | -0,62 ± 0,75 |
-| Régression linéaire | 20 929,27 ± 6 267,69 | 25 519,09 ± 6 418,80 | -0,30 ± 0,99 |
-| Polynôme degré 2 | 21 059,81 ± 7 246,14 | 25 464,95 ± 7 400,92 | -0,24 ± 0,91 |
-| KNN (`k=2`) | **12 598,33 ± 5 505,31** | **17 180,26 ± 7 934,59** | **0,25 ± 0,87** |
-| Arbre de décision | 19 174,00 ± 4 369,81 | 26 481,48 ± 5 324,86 | -0,22 ± 0,75 |
-| Random Forest | 17 485,17 ± 3 582,03 | 24 077,18 ± 8 769,05 | -0,05 ± 0,75 |
+| Dummy moyenne | 55 620,55 ± 3 120,35 | 73 038,06 ± 7 609,23 | -0,01 ± 0,01 |
+| Régression linéaire | 28 039,68 ± 2 443,60 | 43 080,11 ± 6 407,77 | 0,65 ± 0,05 |
+| Polynôme degré 2 | 27 068,88 ± 6 371,99 | 47 852,42 ± 22 213,25 | 0,53 ± 0,39 |
+| KNN | 26 227,69 ± 4 533,27 | 41 329,73 ± 8 056,35 | 0,67 ± 0,09 |
+| Arbre de décision | 26 063,21 ± 1 708,26 | 42 566,83 ± 3 895,31 | 0,65 ± 0,06 |
+| **Random Forest** | **20 264,97 ± 2 767,60** | **34 893,89 ± 5 529,67** | **0,76 ± 0,07** |
 
-La sélection applique une règle de simplicité : retenir la famille la plus simple dont la MAE CV est à un écart-type du meilleur score. Le seuil obtenu est 18 103,64 DT; KNN est retenu avec `n_neighbors=2`, Min-Max, `weights="uniform"` et distance Minkowski (`p=2`). Il bat le Dummy en CV. La forêt aléatoire n'est pas la meilleure et n'a pas été choisie par préférence a priori.
+Le Random Forest a la plus faible MAE CV et bat la baseline Dummy. Avec la règle de sélection à un écart-type du code courant, aucun autre candidat n'entre dans la zone de tolérance du meilleur score; la forêt est donc retenue.
 
 ## Réglage du Random Forest
 
-`data/grille_random_forest.csv` contient les 144 configurations essayées. La grille couvre `n_estimators` = 100, 300, 500; `max_depth` = 3, 5, 8, None; `min_samples_leaf` = 1, 2, 3, 5; `max_features` = `"sqrt"`, 0,33, None. Meilleure configuration CV : 300 arbres, profondeur sans limite, `min_samples_leaf=1`, `max_features="sqrt"`.
+[data/grille_random_forest.csv](../data/grille_random_forest.csv) contient les 16 configurations présentes dans le code : `n_estimators` = 100 ou 200; `max_depth` = 5 ou None; `min_samples_leaf` = 1 ou 3; `max_features` = `"sqrt"` ou None. Cette grille est plus étroite que les 144 configurations envisagées initialement; ses résultats ne couvrent donc pas toutes ces alternatives.
 
-En régression, chaque arbre est entraîné sur un échantillon bootstrap; chaque séparation examine un sous-ensemble aléatoire de variables; la forêt moyenne les prédictions. Son R² OOB est 0,3772. Sa MAE CV est 17 485,17 ± 3 582,03 DT, contre une MAE d'entraînement moyenne de 6 778,99 DT : l'écart d'environ 10 706 DT suggère une forte variance. Le R² OOB positif diffère du R² CV moyen négatif (-0,0527), ce qui souligne l'instabilité du résultat sur ce petit échantillon.
+Configuration retenue : 200 arbres, profondeur non limitée, `min_samples_leaf=1`, `max_features=None`, bootstrap activé, `oob_score=True` et `random_state=42`. En régression, chaque arbre est ajusté sur un échantillon bootstrap, les séparations utilisent le nombre d'attributs permis par `max_features`, et les prédictions des arbres sont moyennées. La MAE CV est 20 264,97 ± 2 767,60 DT; le R² OOB est 0,7687. Le R² OOB, le R² CV (0,7617) et le R² LOO (0,7778) sont proches, sans constituer une garantie de performance future.
 
-## Résultats finaux
+La MAE moyenne d'entraînement est 7 649,56 DT, soit environ 12 615,40 DT de moins que la MAE CV. Cet écart est un indice de variance/surapprentissage. Il coexiste avec des estimations CV, OOB et LOO proches; le diagnostic doit donc rester nuancé.
 
-Le pipeline KNN a été choisi uniquement à partir des données d'entraînement, puis évalué une fois sur les neuf lignes réservées :
+## Évaluation finale
+
+Le résultat du test final (125 annonces), extrait de [data/resultats_modeles.csv](../data/resultats_modeles.csv), est :
 
 | Protocole | MAE (DT) | RMSE (DT) | MSE (DT²) | R² |
 |---|---:|---:|---:|---:|
-| KFold CV, moyenne ± écart-type | 12 598,33 ± 5 505,31 | 17 180,26 ± 7 934,59 | — | 0,2506 ± 0,8683 |
-| LOO sur entraînement | 14 100,00 | 19 514,39 | — | 0,6322 |
-| Test final (9 annonces) | 25 316,67 | 35 317,78 | 1 247 345 833,33 | 0,4056 |
+| CV entraînement, moyenne ± écart-type | 20 264,97 ± 2 767,60 | 34 893,89 ± 5 529,67 | — | 0,7617 ± 0,0682 |
+| LOO entraînement | 19 737,45 | 34 545,57 | — | 0,7778 |
+| Test réservé, 125 annonces | 21 209,13 | 41 788,75 | 1 746 299 413,33 | 0,7427 |
 
-La MAE du test représente 31,4 % du prix moyen de ces neuf annonces. La MAE CV dépasse le repère proposé A1 de 8 775 DT (15 % de la médiane observée); ce repère doit encore être validé par l'équipe. Le test et la CV/LOO divergent fortement. Le test de neuf lignes est très variable, mais ses erreurs ne permettent pas de conclure à une généralisation suffisamment robuste.
+La MAE du test équivaut à 19,63 % du prix moyen de ce test. CV, LOO, OOB et test ont des R² comparables; la RMSE test, supérieure à la RMSE CV, indique que quelques grandes erreurs pèsent davantage que l'erreur typique. La MAE est l'écart absolu moyen en DT, la RMSE pénalise plus fortement les grandes erreurs et R² exprime la part de variance expliquée, pas un taux de précision.
+
+### Critères A1 et verdict
+
+Le seuil de 8 775 DT encore utilisé par `evaluation.py` provenait de 15 % de la médiane de l'ancien snapshot (58 500 DT). Sur le snapshot actuel, 15 % de la médiane de 78 000 DT correspond à 11 700 DT. Ce dernier chiffre est un repère recalculé à valider avec l'équipe avant un prochain cycle; il n'a pas été appliqué rétroactivement après l'évaluation du test. La MAE CV et la MAE test dépassent les deux seuils, et la conclusion ne change pas.
+
+**Verdict : Améliorer d'abord.** Le modèle améliore nettement le Dummy en CV et les estimations de validation sont cohérentes entre elles, mais l'erreur absolue reste importante, le gap entraînement-CV est marqué et les performances dépendent d'annonces issues d'une seule source.
+
+### Contrôle complémentaire sur de nouvelles annonces
+
+Le script `scrape_and_test_mockups.py` a évalué cinq annonces récupérées sur automobile.tn le 2 décembre 2026. Leurs cinq URLs ne figurent pas dans le CSV d'entraînement; les prédictions enregistrées ont été recalculées localement avec le pipeline courant et correspondent aux valeurs du rapport. Les cinq annonces ont une prédiction réussie, sans ligne ignorée ou en échec.
+
+| Marque / modèle | Prix demandé (DT) | Prix estimé (DT) | Erreur absolue (DT) | Erreur absolue (%) |
+|---|---:|---:|---:|---:|
+| Volkswagen T Roc | 74 000 | 74 600 | 600 | 0,81 |
+| Ford Transit Custom | 57 000 | 72 200 | 15 200 | 26,67 |
+| Nissan Juke | 62 000 | 60 100 | 1 900 | 3,06 |
+| Volkswagen Passat | 29 000 | 53 500 | 24 500 | 84,48 |
+| Peugeot 301 | 21 000 | 31 100 | 10 100 | 48,10 |
+
+Métriques agrégées : MAE **10 460 DT**, RMSE **13 691,38 DT**, R² **0,5408**, erreur absolue en pourcentage moyenne (MAPE) **32,62 %**, médiane des erreurs absolues **10 100 DT**. Deux lignes ont un avertissement de modèle jamais vu (`Transit Custom`, `301`). Les résultats complets sont dans [reports/real_listing_predictions.csv](../reports/real_listing_predictions.csv), [reports/real_listing_evaluation.json](../reports/real_listing_evaluation.json) et les fichiers correspondants de [mockups/](../mockups/).
+
+Ce contrôle est une vérification complémentaire sur seulement cinq annonces récentes et issues de la même source; il ne remplace ni la CV ni le holdout et ne permet pas une conclusion stable sur la généralisation. La MAPE élevée, malgré une MAE inférieure à celle du holdout, reflète notamment de grandes erreurs relatives sur les annonces moins chères.
 
 ### Figures
 
-- `figures/prix_reel_vs_estime.png` — prix estimés contre prix observés sur le test; la diagonale représente une prédiction parfaite.
-- `figures/erreur_absolue_test.png` — erreur absolue en DT en fonction du prix réel.
-- `figures/importance_random_forest.png` — importances RF agrégées par variable d'origine, après regroupement des modalités one-hot.
-- `figures/mae_validation_croisee.png` — MAE moyenne CV par modèle avec écart-type entre plis.
+- [figures/prix_reel_vs_estime.png](../figures/prix_reel_vs_estime.png) — prix estimés contre prix observés sur le test; la diagonale indique une prédiction parfaite.
+- [figures/erreur_absolue_test.png](../figures/erreur_absolue_test.png) — erreurs absolues du test en DT selon le prix réel.
+- [figures/mae_validation_croisee.png](../figures/mae_validation_croisee.png) — MAE moyenne CV de chaque candidat.
+- [figures/importance_random_forest.png](../figures/importance_random_forest.png) — importances RF agrégées au niveau des variables d'origine.
 
-Les importances RF les plus élevées sont `model` (0,2054), `fuel` (0,1726) et `brand` (0,1702). Elles mesurent la réduction d'impureté de cette forêt; elles ne démontrent ni causalité ni importance universelle.
+Les importances agrégées les plus élevées sont `fiscal_power_cv` (0,3490) et `mileage_km` (0,3271), suivies de `year` (0,0752) et `model` (0,0705). Elles décrivent la réduction d'impureté de cette forêt; elles ne prouvent ni causalité ni importance universelle.
 
-### Analyse des erreurs et biais-variance
+### Analyse des erreurs
 
-Les cinq plus grandes erreurs absolues du test sont enregistrées dans `data/erreurs_test.csv`. La plus élevée concerne une BMW Serie 3 de 2024 : prix réel 139 500 DT, prédiction 53 500 DT, erreur 86 000 DT. Viennent ensuite une Mercedes Benz Classe C (43 500 DT d'erreur), une Peugeot 3008 (24 500 DT), une Volkswagen Golf 8 (23 950 DT) et une Ssangyong Tivoli (23 000 DT). Ces écarts sont compatibles avec une représentation insuffisante de voitures chères et de certaines combinaisons marque/modèle/année, mais neuf erreurs ne permettent pas d'en identifier la cause avec certitude.
+Les cinq plus grandes erreurs, enregistrées dans [data/erreurs_test.csv](../data/erreurs_test.csv), sont :
 
-Pour KNN, la MAE d'entraînement moyenne (9 098,59 DT) est inférieure à la MAE CV (12 598,33 DT) d'environ 3 499,74 DT. L'écart n'est pas nul, mais le test beaucoup plus mauvais et la dispersion élevée des plis signalent une généralisation incertaine. Pour le RF, l'écart train-CV est plus grand et constitue un indice de surapprentissage. La petite taille des plis empêche un diagnostic ferme de biais-variance.
+| Marque / modèle | Année | Prix réel (DT) | Prix prédit (DT) | Erreur absolue (DT) |
+|---|---:|---:|---:|---:|
+| Bmw Xm | 2026 | 615 000 | 262 963,50 | 352 036,50 |
+| Audi A5 Berline | 2026 | 185 000 | 328 060,00 | 143 060,00 |
+| Land Rover Range Rover Evoque | 2021 | 205 000 | 119 684,00 | 85 316,00 |
+| Volkswagen Id.4 | 2025 | 125 000 | 201 570,00 | 76 570,00 |
+| Audi Q3 Sportback | 2026 | 210 000 | 143 604,90 | 66 395,10 |
 
-## Verdict
+La BMW XM à 615 000 DT dépasse le prix maximal observé en entraînement (470 000 DT). Une forêt d'arbres ne peut pas extrapoler au-delà de la plage de cibles apprise; cette prédiction illustre cette limite. Les erreurs importantes sur des annonces haut de gamme et les modalités rares suggèrent un manque d'exemples comparables, sans permettre d'attribuer chaque erreur à une cause unique.
 
-**Améliorer d'abord.** KNN est meilleur que la baseline Dummy en CV, mais il ne respecte pas le repère A1 proposé et sa MAE sur le test est élevée. Le Random Forest ne gagne pas selon la MAE CV et montre un important écart train-CV. Le verdict n'est pas une affirmation de qualité prédictive : la cible, la tolérance métier et le repère doivent être validés avec l'équipe.
+## Déploiement local
 
-## Guide de déploiement local
-
-Après avoir entraîné et évalué le modèle, exécuter :
-
-```bash
-python -m unittest test_deploiement.py
-python deploiement.py
-```
-
-Ou utiliser la fonction Python :
+Le pipeline complet est sauvegardé dans `models/selected_price_pipeline.joblib`; `models/model_card.json` décrit les variables, catégories d'entraînement, hyperparamètres, métriques et limites. La fonction `predict_price` de `deploiement.py` renvoie `prix_estime_dt` (arrondi au 100 DT), `erreur_typique_dt` (MAE CV), `avertissements` et le nom du modèle (`modele`). Elle valide les champs et avertit lorsqu'une catégorie n'a pas été vue à l'entraînement.
 
 ```python
 from deploiement import predict_price
@@ -100,17 +120,34 @@ voiture = {
     "brand": "Volkswagen",
     "model": "Passat",
     "year": 2017,
-    "mileage_km": 400000,
+    "mileage_km": 160000,
     "fuel": "Essence",
     "transmission": "Manuelle",
     "fiscal_power_cv": 7,
     "drivetrain": "Traction",
 }
-resultat = predict_price(voiture)
+print(predict_price(voiture))
 ```
 
-La fonction renvoie `prix_estime_dt` (arrondi à 100 DT), `erreur_typique_dt` (MAE CV) et `avertissements` pour les catégories jamais vues à l'entraînement. Les tests vérifient les champs manquants, une catégorie inconnue, la fourchette de prix pour un exemple d'entraînement et le rechargement du pipeline dans un processus neuf.
+Exécuter `python -m unittest -v test_deploiement` pour vérifier le rechargement dans un processus neuf, les champs manquants, les catégories inconnues, la plage des prix et l'arrondi. L'interface CLI est disponible par `python deploiement.py --sample` ou `python deploiement.py --check`.
 
-## Limites et suites
+## Limites et prochaines étapes
 
-Le jeu n'a que 36 annonces (27 pour l'entraînement), provient d'un seul site et contient de nombreuses modalités rares; il s'agit de prix demandés et non de prix de transaction. Le marché peut dériver. Les prédictions sont des estimations ponctuelles et ne remplacent pas une expertise. L'amélioration prioritaire est d'élargir la collecte, notamment en augmentant `MAX_PAGES` dans `main.py`, puis de refaire la validation et l'évaluation sur le jeu enrichi.
+- 497 annonces provenant d'une seule source; plusieurs marques et modèles restent rares.
+- Les données représentent des prix demandés et non des prix de transaction.
+- Le marché peut évoluer, et l'échantillon peut ne pas représenter les annonces futures.
+- Le modèle n'extrapole pas au-delà des prix observés pendant l'entraînement et une catégorie jamais vue rend la prédiction moins fiable.
+- La priorité est d'élargir la collecte (scraper actuellement configuré avec `MAX_PAGES=100`), puis de fixer les critères A1 avec l'équipe avant un nouveau cycle de modélisation et d'évaluation.
+
+## État de finalisation
+
+Le pipeline, l'évaluation enregistrée, le modèle persistant et le déploiement local fonctionnent; les sept tests actuels passent. Le projet reste toutefois **incomplet au regard de toutes les exigences initiales** :
+
+1. Aucun seuil A1 n'a été validé par l'équipe. `evaluation.py` utilise encore 8 775 DT, calculé sur l'ancien snapshot; le seuil indicatif actuel de 11 700 DT n'a pas été appliqué après coup.
+2. `KNN_GRID` teste `k` = 2, 3, 5, 6, 9 et 12; l'heuristique actuelle `sqrt(372) ≈ 19` n'y figure pas.
+3. La LOO est calculée sur les 372 lignes d'entraînement, pas sur tout le jeu préparé comme le demandait le protocole initial. Ce choix protège le holdout, mais reste une divergence à arbitrer/documenter avec l'équipe.
+4. Les messages d'erreur et une partie de l'interface de `deploiement.py` sont encore en anglais, alors que les messages destinés à l'utilisateur doivent être en français.
+5. `evaluation.py` ne bloque pas une seconde exécution sur le même holdout. Ne pas la relancer pour ce contrôle documentaire; au prochain cycle, définir A1 avant le test et traiter le holdout une seule fois.
+6. La validation sur annonces récentes ne porte que sur cinq observations; elle ne suffit pas à démontrer une qualité commerciale.
+
+La suite recommandée est de faire valider A1 et le protocole LOO, d'ajouter le candidat KNN correspondant à `sqrt(N)`, de franciser les messages utilisateur, puis de lancer un nouveau cycle complet avec un test réservé neuf et davantage d'annonces.

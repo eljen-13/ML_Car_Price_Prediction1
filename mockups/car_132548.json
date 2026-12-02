@@ -1,0 +1,28 @@
+{
+    "listing": {
+        "brand": "Ford",
+        "model": "Transit Custom",
+        "year": 2017,
+        "mileage_km": 90000,
+        "fuel": "Diesel",
+        "transmission": "Manuelle",
+        "fiscal_power_cv": 7,
+        "drivetrain": "Traction",
+        "price_dt": 57000,
+        "source_url": "https://www.automobile.tn/fr/occasion/ford/transit-custom/132548",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T21:12:12.701730"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 57000.0,
+        "predicted_price_dt": 72200,
+        "absolute_error_dt": 15200.0,
+        "percentage_error": 26.67,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [
+            "Unseen model: 'Transit Custom'. The prediction may be less reliable."
+        ]
+    }
+}

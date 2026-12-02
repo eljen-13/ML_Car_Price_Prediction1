@@ -1,0 +1,26 @@
+{
+    "listing": {
+        "brand": "Nissan",
+        "model": "Juke",
+        "year": 2021,
+        "mileage_km": 113000,
+        "fuel": "Essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 6,
+        "drivetrain": "Traction",
+        "price_dt": 62000,
+        "source_url": "https://www.automobile.tn/fr/occasion/nissan/juke/132265",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T21:12:14.437439"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 62000.0,
+        "predicted_price_dt": 60100,
+        "absolute_error_dt": 1900.0,
+        "percentage_error": 3.06,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": []
+    }
+}

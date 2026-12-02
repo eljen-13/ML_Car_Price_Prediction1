@@ -1,0 +1,26 @@
+{
+    "listing": {
+        "brand": "Volkswagen",
+        "model": "Passat",
+        "year": 2008,
+        "mileage_km": 144000,
+        "fuel": "Essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 9,
+        "drivetrain": "Traction",
+        "price_dt": 29000,
+        "source_url": "https://www.automobile.tn/fr/occasion/volkswagen/passat/132406",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T21:12:16.207659"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 29000.0,
+        "predicted_price_dt": 53500,
+        "absolute_error_dt": 24500.0,
+        "percentage_error": 84.48,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": []
+    }
+}

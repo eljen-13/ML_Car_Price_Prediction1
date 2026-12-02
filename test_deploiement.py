@@ -43,6 +43,10 @@ class DeploymentTests(unittest.TestCase):
         self.assertGreaterEqual(result["prix_estime_dt"], self.price_range[0])
         self.assertLessEqual(result["prix_estime_dt"], self.price_range[1])
 
+    def test_prediction_is_rounded_to_nearest_100_dt(self) -> None:
+        result = predict_price(self.example)
+        self.assertEqual(result["prix_estime_dt"] % 100, 0)
+
     def test_fresh_process_reloads_same_prediction(self) -> None:
         expected = predict_price(self.example)
         payload = json.dumps(self.example, ensure_ascii=False)

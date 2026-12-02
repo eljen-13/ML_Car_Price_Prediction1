@@ -11,12 +11,12 @@ Never output a result, number or claim you did not actually compute or verify.
 
 - Subject: *House/Car Price Prediction*, estimate the price of a used car on the Tunisian market. The project must follow **CRISP-DM**.
 - Problem type: **supervised regression** (numeric target, see course Ch.2 "Classification vs Régression").
-- Data: scraped from automobile.tn (BeautifulSoup), cleaned into `data/dataset_prepare.csv` (~35 rows today).
+- Data: scraped from automobile.tn (BeautifulSoup), cleaned into `data/dataset_prepare.csv` (500 raw and 497 prepared rows in the current snapshot; counts may change after a new scrape).
   - Target `y`: `price_dt` (Tunisian dinars)
   - Numerical features: `year`, `mileage_km`, `fiscal_power_cv`
   - Categorical features: `brand`, `model`, `fuel`, `transmission`, `drivetrain`
 - Existing code you may read and reuse: `main.py` (scraping), `preparation.py`, `analyse.py`, `visualisation.py`, `modelisation.py`.
-- The dataset is **very small**. Every conclusion must be formulated with that limitation (section 8).
+- The dataset is still **limited** and comes from one source. Every conclusion must be formulated with that limitation (section 8).
 
 ## 2. Scope: the three CRISP-DM phases
 
@@ -82,9 +82,9 @@ Do the steps in order. After each step, write the journal entry (section 9) befo
 
 **A2. Validation strategy** (Ch.2)
 - Hold-out split `train_test_split(test_size=0.25, random_state=42)`. Write down `n_train` and `n_test`.
-- With ~35 rows the test set has ~9 rows, so a single hold-out is **very noisy**. Therefore:
+- In the current 497-row snapshot, a 25% hold-out has 125 rows. A single split can still be variable. Therefore:
   - tuning and model selection use **K-fold CV on the training set only** (K = 5, `shuffle=True`, `random_state=42`; try K = 3 if folds become too small);
-  - additionally report **Leave-One-Out CV** on the full prepared data as a low-bias estimate, since it is feasible on 35 rows;
+  - additionally report **Leave-One-Out CV** on the full prepared data as a low-bias estimate; clearly distinguish it from the current implementation's training-only LOO;
   - the **test set is touched once**, at the end.
 
 **A3. Preprocessing inside a Pipeline** (prevents leakage)
@@ -99,7 +99,7 @@ Do the steps in order. After each step, write the journal entry (section 9) befo
 - KNN Regressor (min-max scaled; try odd and even K, apply the course's sqrt(N) heuristic as one candidate, remember small K → overfitting and large K → underfitting).
 - Decision-Tree Regressor (control depth and `min_samples_leaf`: pre-pruning).
 - **Random Forest Regressor** (primary).
-- Polynomial regression only as an experiment with degree 2 (maybe 3), with a warning about overfitting on 35 rows.
+- Polynomial regression only as an experiment with degree 2 (maybe 3), with a warning about overfitting on a limited dataset.
 - Compare all with the **same CV protocol** and the same metrics. Present one table.
 
 **A5. Random Forest in detail** (Ch.4)
@@ -122,8 +122,8 @@ Do the steps in order. After each step, write the journal entry (section 9) befo
 ## 5. Phase B: Evaluation
 
 1. **Final fit** the selected pipeline on the whole training set; evaluate **once** on the test set.
-2. Report for each model: **MAE (DT), RMSE (DT), R²**, and MSE if useful. Add the **relative error** `MAE / mean(price)` so the error is understandable (prices range roughly 23,000 to 175,000 DT).
-3. Report three views side by side: CV mean ± std, OOB (forest), hold-out test. If they disagree strongly, say so and trust the CV/LOO/OOB over the 9-row hold-out.
+2. Report for each model: **MAE (DT), RMSE (DT), R²**, and MSE if useful. Add the **relative error** `MAE / mean(price)` so the error is understandable (current prepared snapshot: 17,900–615,000 DT).
+3. Report three views side by side: CV mean ± std, OOB (forest), hold-out test. If they disagree strongly, say so and interpret CV/LOO/OOB alongside the 125-row hold-out; no single estimate is definitive.
 4. Explain the metrics in plain terms:
    - MAE = average absolute error in DT;
    - RMSE = penalizes large errors more (compare to MAE; a big gap means a few large misses);
@@ -192,12 +192,12 @@ scores = cross_validate(build_pipeline(RandomForestRegressor(random_state=RANDOM
 
 ## 8. Reliability rules for a tiny dataset
 
-- Always print `n_train` and `n_test` and say that metrics have high variance.
+- Always print `n_train` and `n_test`; state that metrics remain uncertain because the sample is limited and the hold-out is one split.
 - Prefer CV / LOO / OOB over the single hold-out when they disagree.
 - If Random Forest does not beat the Linear Regression or KNN baseline, **report that honestly**; do not keep tweaking until it wins.
 - Never tune or choose anything using the test set.
 - A tree-based model **cannot extrapolate** beyond the price range it saw; mention it for very new or very old cars.
-- Known limits to state in the final report: asking prices rather than sale prices, a single source website, few rows, rare brands/models represented by one example, possible market drift over time.
+- Known limits to state in the final report: asking prices rather than sale prices, a single source website, a limited number of rows, rare brands/models represented by few examples, possible market drift over time.
 - Recommend, in the journal, to enlarge the dataset (`MAX_PAGES` in `main.py`) as the single most effective improvement.
 
 ## 9. Documentation system (mandatory)
@@ -266,5 +266,5 @@ A step is finished only if all of these hold:
 - Start each task with a 3 to 5 line plan, then implement, then report (files, run command, results, limits).
 - Explain the "why" briefly with course vocabulary: bias/variance, overfitting, bagging, OOB error, cross-validation, MAE/RMSE/R².
 - When something is ambiguous, state your assumption in one line and proceed.
-- Point out weaknesses of the current code honestly. As of now: single hold-out with ~9 test rows, no CV, no OOB score, only one baseline, no model persistence, no inference script.
+- Point out weaknesses of the current code honestly. Current snapshot: 497 rows, 372/125 split, five-fold CV, OOB Random Forest, six compared candidates and a persisted inference pipeline. Remaining gaps: A1 is unapproved and `evaluation.py` still uses the old 8,775 DT threshold; KNN candidates omit `sqrt(372) ≈ 19`; LOO runs on training only rather than the full prepared data requested above; deployment error messages are not all in French; the supplementary live-listing sample has only five records.
 - Be concise; never pad answers; never pretend to have run code you did not run.
