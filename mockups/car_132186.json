@@ -1,0 +1,27 @@
+{
+    "listing": {
+        "brand": "Bmw",
+        "model": "Serie 5",
+        "year": 2019,
+        "mileage_km": 196000,
+        "fuel": "Essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 10,
+        "drivetrain": "Propulsion",
+        "price_dt": 110000,
+        "source_url": "https://www.automobile.tn/fr/occasion/bmw/serie-5/132186",
+        "collection_date": "2026-12-02",
+        "scraped_page": 118,
+        "scraped_at": "2026-12-02T22:46:10.796582"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 110000.0,
+        "predicted_price_dt": 77800,
+        "absolute_error_dt": 32200.0,
+        "percentage_error": 29.27,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
+    }
+}

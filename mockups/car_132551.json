@@ -1,0 +1,29 @@
+{
+    "listing": {
+        "brand": "Kia",
+        "model": "Xceed",
+        "year": 2022,
+        "mileage_km": 85000,
+        "fuel": "Hybride rechargeable essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 5,
+        "drivetrain": "Traction",
+        "price_dt": 76000,
+        "source_url": "https://www.automobile.tn/fr/occasion/kia/xceed/132551",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T22:45:17.592309"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 76000.0,
+        "predicted_price_dt": 61300,
+        "absolute_error_dt": 14700.0,
+        "percentage_error": 19.34,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [
+            "Valeur jamais observée pour « model » : « Xceed ». L'estimation est moins fiable."
+        ],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
+    }
+}

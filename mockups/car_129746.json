@@ -1,0 +1,27 @@
+{
+    "listing": {
+        "brand": "Nissan",
+        "model": "Qashqai",
+        "year": 2019,
+        "mileage_km": 130000,
+        "fuel": "Essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 6,
+        "drivetrain": "Traction",
+        "price_dt": 64000,
+        "source_url": "https://www.automobile.tn/fr/occasion/nissan/qashqai/129746",
+        "collection_date": "2026-12-02",
+        "scraped_page": 118,
+        "scraped_at": "2026-12-02T22:46:12.592627"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 64000.0,
+        "predicted_price_dt": 54900,
+        "absolute_error_dt": 9100.0,
+        "percentage_error": 14.22,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
+    }
+}

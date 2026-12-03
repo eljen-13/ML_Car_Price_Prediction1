@@ -1,0 +1,27 @@
+{
+    "listing": {
+        "brand": "Mercedes Benz",
+        "model": "Classe E",
+        "year": 2015,
+        "mileage_km": 200000,
+        "fuel": "Essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 9,
+        "drivetrain": "Propulsion",
+        "price_dt": 72000,
+        "source_url": "https://www.automobile.tn/fr/occasion/mercedes-benz/classe-e/132553",
+        "collection_date": "2026-12-02",
+        "scraped_page": 110,
+        "scraped_at": "2026-12-02T22:45:15.739079"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 72000.0,
+        "predicted_price_dt": 68500,
+        "absolute_error_dt": 3500.0,
+        "percentage_error": 4.86,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
+    }
+}

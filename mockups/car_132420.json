@@ -1,0 +1,27 @@
+{
+    "listing": {
+        "brand": "Land Rover",
+        "model": "Range Rover Sport",
+        "year": 2020,
+        "mileage_km": 94500,
+        "fuel": "Hybride rechargeable essence",
+        "transmission": "Automatique",
+        "fiscal_power_cv": 19,
+        "drivetrain": "Intégrale",
+        "price_dt": 185000,
+        "source_url": "https://www.automobile.tn/fr/occasion/land-rover/range-rover-sport/132420",
+        "collection_date": "2026-12-02",
+        "scraped_page": 118,
+        "scraped_at": "2026-12-02T22:46:14.392371"
+    },
+    "model_test": {
+        "status": "SUCCESS",
+        "actual_price_dt": 185000.0,
+        "predicted_price_dt": 163200,
+        "absolute_error_dt": 21800.0,
+        "percentage_error": 11.78,
+        "typical_cv_mae_dt": 20264.97,
+        "warnings": [],
+        "model_artifact_sha256": "91f611333b603a7039b483561c7854a46381437f04339c1a40b5b10663cb622d"
+    }
+}
